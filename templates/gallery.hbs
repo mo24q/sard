@@ -1,0 +1,15 @@
+<div class="sheet" dir="rtl">
+  <div class="tiles">
+    {{#each images}}
+    <figure class="tile{{#if portrait}} portrait-now{{/if}}{{#if token}} token-now{{/if}}" data-src="{{src}}"><img src="{{src}}" alt="">
+      {{#if @root.editable}}<figcaption>
+        <button type="button" class="pill{{#if portrait}} on{{/if}}" data-action="portrait" data-tooltip="صورة الورقة وشريط اللعب">الورقة</button>
+        <button type="button" class="pill{{#if token}} on{{/if}}" data-action="token" data-tooltip="صورة رمزها على الخريطة">الرمز</button>
+        {{#if kept}}<button type="button" class="glyph danger" data-action="drop" data-tooltip="أزلها من القائمة، ويبقى ملفها" aria-label="إزالة"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+      </figcaption>{{/if}}
+    </figure>
+    {{/each}}
+    {{#if canUpload}}<label class="tile add"><i class="fa-solid fa-image"></i><b>أسقط صورًا هنا</b><small>أو انقر لاختيارها من جهازك</small><input type="file" accept="{{accept}}" multiple></label>{{/if}}
+  </div>
+  {{#if editable}}<footer><button type="button" class="pill" data-action="browse"><i class="fa-solid fa-folder-open"></i> من ملفات فاوندري</button><small>أثناء اللعب، انقر الرمز بالزر الأيمن لتبديل صورته.</small></footer>{{/if}}
+</div>

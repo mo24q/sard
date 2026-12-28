@@ -1,0 +1,6567 @@
+[
+  {
+    "name": "قدرات",
+    "color": "#5b4a3a",
+    "items": [
+      {
+        "name": "إلقاء",
+        "type": "ability",
+        "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+        "system": {
+          "description": "تجمع غائرة وإيماءة، وتضيف ما شئت من المتغيرات، وتقرر كم تشدها بالمانا.",
+          "tags": "سحر",
+          "weave": {
+            "mode": "open"
+          }
+        },
+        "effects": []
+      },
+      {
+        "name": "فنون القتال",
+        "type": "ability",
+        "img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
+        "system": {
+          "description": "تجمع فنًا وسلاحًا وتقنية، وتضيف ما تعلمته من المتغيرات، وتقرر كم تضع فيها من المانا.",
+          "tags": "فن",
+          "weave": {
+            "mode": "drill"
+          }
+        },
+        "effects": []
+      },
+      {
+        "name": "إبطال",
+        "type": "ability",
+        "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+        "system": {
+          "description": "تفك سحر خصم لحظة إلقائه فيزول أثره كله. لك أفضلية إن كنت تعرف الغائرة المضادة، وأخرى إن كنت تعرف الإيماءة نفسها.",
+          "tags": "سحر",
+          "action": "reaction",
+          "trigger": "cast",
+          "costs": [
+            {
+              "resource": "mana",
+              "amount": 2
+            }
+          ],
+          "target": {
+            "kind": "single",
+            "range": 60
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السحر",
+            "stat": "mind",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "dispel",
+              "when": "success"
+            }
+          ],
+          "motion": "none"
+        },
+        "effects": []
+      },
+      {
+        "name": "ضربة المتربص",
+        "type": "ability",
+        "img": "icons/skills/melee/strike-blade-hooked-white-red.webp",
+        "system": {
+          "description": "تُعرض عليه حين يلقي خصم بجانبه سحرًا، فيعاجله بضربة. متغير المباغتة يمنعها.",
+          "tags": "قريب",
+          "action": "reaction",
+          "trigger": "cast",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد] / 2",
+              "type": "قاطع"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "كرة نارية",
+        "type": "ability",
+        "img": "icons/magic/fire/explosion-fireball-large-orange.webp",
+        "system": {
+          "description": "كرة لهب تنفجر في دائرة، فتؤذي كل من فيها وتحرق من أصابته.",
+          "tags": "سحر، نار",
+          "costs": [
+            {
+              "resource": "mana",
+              "amount": 3
+            }
+          ],
+          "target": {
+            "kind": "circle",
+            "range": 60,
+            "size": 10,
+            "spareSelf": false
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السحر",
+            "stat": "mind",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "graze",
+              "amount": "12",
+              "type": "نار"
+            },
+            {
+              "kind": "effect",
+              "when": "success",
+              "effect": {
+                "name": "احتراق",
+                "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+                "description": "نار تأكله كل دور حتى تنطفئ: 1d6 لكل درجة.",
+                "status": "burning",
+                "timing": "start",
+                "stack": 10,
+                "rounds": 2,
+                "look": {
+                  "light": 10,
+                  "color": "#ff8a3c"
+                },
+                "shake": {
+                  "on": false
+                },
+                "ticks": [
+                  {
+                    "on": "turn",
+                    "kind": "damage",
+                    "amount": "1d6",
+                    "type": "نار"
+                  }
+                ],
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "شفاء ذاتي",
+        "type": "ability",
+        "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+        "system": {
+          "description": "تستعيد جزءًا من صحتك، ثم تنتظر دورين.",
+          "tags": "سحر، شفاء",
+          "action": "bonus",
+          "costs": [
+            {
+              "resource": "mana",
+              "amount": 2
+            }
+          ],
+          "cooldown": {
+            "rounds": 2
+          },
+          "target": {
+            "kind": "self"
+          },
+          "steps": [
+            {
+              "kind": "heal",
+              "amount": "2d4 + [الروح]"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "ضربة قوسية",
+        "type": "ability",
+        "img": "icons/skills/melee/strike-blade-hooked-white-red.webp",
+        "system": {
+          "description": "قوس من السيف يدفع من يصيبه ويعيد لك نصف الضرر الفعلي.",
+          "tags": "قتال، قريب",
+          "target": {
+            "kind": "cone",
+            "size": 10,
+            "angle": 90
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "graze",
+              "amount": "1d8",
+              "type": "قاطع"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6",
+              "type": "روحي"
+            },
+            {
+              "kind": "push",
+              "when": "success",
+              "amount": "5"
+            },
+            {
+              "kind": "heal",
+              "to": "self",
+              "amount": "[الضرر] / 2"
+            }
+          ],
+          "motion": "spin"
+        },
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "أسلحة",
+    "color": "#6b2b35",
+    "items": [
+      {
+        "name": "خنجر",
+        "type": "ability",
+        "img": "icons/weapons/daggers/dagger-straight-blue.webp",
+        "system": {
+          "description": "خفيف يُخفى في الكم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4 + [الجسد]",
+              "type": "ثاقب"
+            }
+          ],
+          "action": "bonus",
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "سيف",
+        "type": "ability",
+        "img": "icons/weapons/swords/sword-guard.webp",
+        "system": {
+          "description": "سلاح متوازن يصلح لكل موقف.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "قاطع"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "رمح",
+        "type": "ability",
+        "img": "icons/weapons/polearms/spear-simple-barbed.webp",
+        "system": {
+          "description": "يصيب من خطوتين ويبقي الخصم بعيدًا.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 10
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "ثاقب"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "فأس ثقيلة",
+        "type": "ability",
+        "img": "icons/weapons/axes/axe-double-black.webp",
+        "system": {
+          "description": "ضربتها تدفع من تصيبه.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d12 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "push",
+              "when": "success",
+              "amount": "5"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "هراوة",
+        "type": "ability",
+        "img": "icons/weapons/maces/mace-cube-spiked-steel.webp",
+        "system": {
+          "description": "تتباطأ الضحية بعدها.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "ساحق"
+            },
+            {
+              "kind": "effect",
+              "when": "success",
+              "effect": {
+                "name": "بطيء",
+                "img": "icons/magic/control/debuff-chains-blue.webp",
+                "description": "نصف سرعته، ثم ربعها، ثم لا يتحرك.",
+                "status": "slow",
+                "timing": "end",
+                "stack": 3,
+                "mods": [
+                  {
+                    "kind": "pace",
+                    "value": 50,
+                    "flat": true
+                  },
+                  {
+                    "kind": "pace",
+                    "value": 50,
+                    "flat": true,
+                    "at": 2
+                  },
+                  {
+                    "kind": "pace",
+                    "value": 0,
+                    "flat": true,
+                    "at": 3
+                  }
+                ],
+                "rounds": 1,
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "قوس",
+        "type": "ability",
+        "img": "icons/weapons/bows/shortbow-leather.webp",
+        "system": {
+          "description": "صامت وبعيد المدى.",
+          "tags": "سلاح، بعيد",
+          "target": {
+            "kind": "single",
+            "range": 80
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "ثاقب"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "قوس ثقيل",
+        "type": "ability",
+        "img": "icons/weapons/crossbows/crossbow-heavy-black.webp",
+        "system": {
+          "description": "طلقة واحدة قوية ثم إعادة شد.",
+          "tags": "سلاح، بعيد",
+          "target": {
+            "kind": "single",
+            "range": 60
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "2d8 + [الجسد]",
+              "type": "ثاقب"
+            }
+          ],
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "bonus",
+            "rest": "short"
+          },
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "مسدس",
+        "type": "ability",
+        "img": "icons/weapons/guns/gun-worn-steel.webp",
+        "system": {
+          "description": "ست طلقات، ثم إعادة تعشيق.",
+          "tags": "سلاح، بعيد",
+          "target": {
+            "kind": "single",
+            "range": 60
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "ثاقب"
+            }
+          ],
+          "uses": {
+            "value": 6,
+            "max": 6,
+            "reload": "bonus",
+            "rest": "short"
+          },
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "سيف قصير",
+        "type": "ability",
+        "img": "icons/weapons/swords/shortsword-guard-brown.webp",
+        "system": {
+          "description": "خفيف ودقيق: +1 على الهجوم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "aim": 1,
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "ثاقب"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "سيف عظيم",
+        "type": "ability",
+        "img": "icons/weapons/swords/greatsword-guard.webp",
+        "system": {
+          "description": "يُحمل باليدين. ضربته ثقيلة وبطيئة: −1 على الهجوم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "aim": -1,
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "2d6 + [الجسد]",
+              "type": "قاطع"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "سيف معقوف",
+        "type": "ability",
+        "img": "icons/weapons/swords/scimitar-guard.webp",
+        "system": {
+          "description": "شفرته المقوسة تترك نزيفًا عند الحسم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "effect",
+              "when": "critical",
+              "effect": {
+                "name": "نزيف",
+                "img": "icons/skills/wounds/injury-triple-slash-bleed.webp",
+                "description": "يخسر 1d6 لكل درجة في نهاية كل دور، حتى يُضمَّد أو يستعيد شيئًا من صحته.",
+                "status": "bleeding",
+                "timing": "end",
+                "stack": 10,
+                "shake": {
+                  "on": false
+                },
+                "ticks": [
+                  {
+                    "on": "turn",
+                    "kind": "damage",
+                    "amount": "1d6"
+                  }
+                ],
+                "rounds": 2,
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "كاتانا",
+        "type": "ability",
+        "img": "icons/weapons/swords/sword-katana.webp",
+        "system": {
+          "description": "حد رفيع يجد فرجة الدرع: يتجاهل 2 من المقاومة.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "قاطع",
+              "pierce": 2
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "سيف اللهب",
+        "type": "ability",
+        "img": "icons/weapons/swords/sword-flamberge.webp",
+        "system": {
+          "description": "نصل متموج لا يبرد أبدًا.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4",
+              "type": "نار"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "سيف الصقيع",
+        "type": "ability",
+        "img": "icons/weapons/swords/sword-broad-crystal-paired.webp",
+        "system": {
+          "description": "بلورة باردة تثقل خطوة من تصيبه جولة.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "effect",
+              "when": "success",
+              "effect": {
+                "name": "بطيء",
+                "img": "icons/magic/control/debuff-chains-blue.webp",
+                "description": "نصف سرعته، ثم ربعها، ثم لا يتحرك.",
+                "status": "slow",
+                "timing": "end",
+                "stack": 3,
+                "mods": [
+                  {
+                    "kind": "pace",
+                    "value": 50,
+                    "flat": true
+                  },
+                  {
+                    "kind": "pace",
+                    "value": 50,
+                    "flat": true,
+                    "at": 2
+                  },
+                  {
+                    "kind": "pace",
+                    "value": 0,
+                    "flat": true,
+                    "at": 3
+                  }
+                ],
+                "rounds": 1,
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "سيف النذر",
+        "type": "ability",
+        "img": "icons/weapons/swords/sword-gold-holy.webp",
+        "system": {
+          "description": "صُنع لمن أقسم. يضرب بالحديد والنور معًا.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4",
+              "type": "نور"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "سيف العطش",
+        "type": "ability",
+        "img": "icons/weapons/swords/sword-guard-red.webp",
+        "system": {
+          "description": "يشرب مما يجرح: يعود لك نصف الضرر صحة.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "heal",
+              "when": "success",
+              "to": "self",
+              "amount": "[الضرر] / 2"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "ساطور الجزار",
+        "type": "ability",
+        "img": "icons/weapons/axes/axe-broad-black.webp",
+        "system": {
+          "description": "يعرف طريق الجرح المفتوح: 1d6 إضافي على من ينزف.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6",
+              "type": "قاطع",
+              "any": true,
+              "conditions": [
+                {
+                  "who": "target",
+                  "test": "has",
+                  "name": "نزيف"
+                }
+              ]
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "خنجر مسموم",
+        "type": "ability",
+        "img": "icons/weapons/daggers/dagger-serrated-purple.webp",
+        "system": {
+          "description": "طعنة صغيرة، والسم يكمل.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4 + [الجسد]",
+              "type": "ثاقب"
+            },
+            {
+              "kind": "effect",
+              "when": "success",
+              "effect": {
+                "name": "مسموم",
+                "img": "icons/magic/death/skull-poison-green.webp",
+                "description": "سم يسري: 1d4 لكل درجة، و−2 على الهجوم.",
+                "status": "poison",
+                "timing": "start",
+                "stack": 10,
+                "rounds": 1,
+                "shake": {
+                  "on": false
+                },
+                "mods": [
+                  {
+                    "kind": "roll",
+                    "key": "الهجوم",
+                    "value": -2,
+                    "flat": true
+                  }
+                ],
+                "ticks": [
+                  {
+                    "on": "turn",
+                    "kind": "damage",
+                    "amount": "1d4",
+                    "type": "سم"
+                  }
+                ],
+                "level": 1
+              }
+            }
+          ],
+          "action": "bonus",
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "خنجر الغدر",
+        "type": "ability",
+        "img": "icons/weapons/daggers/dagger-double-engraved-black.webp",
+        "system": {
+          "description": "1d6 إضافي على من لا يستطيع حماية نفسه: طايح أو مقيّد أو ممسوك أو أعمى أو نائم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4 + [الجسد]",
+              "type": "ثاقب"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6",
+              "type": "ثاقب",
+              "any": true,
+              "conditions": [
+                {
+                  "who": "target",
+                  "test": "has",
+                  "name": "طايح"
+                },
+                {
+                  "who": "target",
+                  "test": "has",
+                  "name": "مقيّد"
+                },
+                {
+                  "who": "target",
+                  "test": "has",
+                  "name": "ممسوك"
+                },
+                {
+                  "who": "target",
+                  "test": "has",
+                  "name": "أعمى"
+                },
+                {
+                  "who": "target",
+                  "test": "has",
+                  "name": "نائم"
+                }
+              ]
+            }
+          ],
+          "action": "bonus",
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "سكاكين رمي",
+        "type": "ability",
+        "img": "icons/weapons/daggers/dagger-black.webp",
+        "system": {
+          "description": "خمس في الحزام. تلتقطها بعد أن تفرغ.",
+          "tags": "سلاح، بعيد",
+          "target": {
+            "kind": "single",
+            "range": 30
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4 + [الجسد]",
+              "type": "ثاقب"
+            }
+          ],
+          "action": "bonus",
+          "uses": {
+            "value": 5,
+            "max": 5,
+            "reload": "action",
+            "rest": "short"
+          },
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "مخلب حديدي",
+        "type": "ability",
+        "img": "icons/weapons/fist/claw-gauntlet-gray.webp",
+        "system": {
+          "description": "يُلبس على اليد ويمزق: نزيف عند الحسم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الاشتباك",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "effect",
+              "when": "critical",
+              "effect": {
+                "name": "نزيف",
+                "img": "icons/skills/wounds/injury-triple-slash-bleed.webp",
+                "description": "يخسر 1d6 لكل درجة في نهاية كل دور، حتى يُضمَّد أو يستعيد شيئًا من صحته.",
+                "status": "bleeding",
+                "timing": "end",
+                "stack": 10,
+                "shake": {
+                  "on": false
+                },
+                "ticks": [
+                  {
+                    "on": "turn",
+                    "kind": "damage",
+                    "amount": "1d6"
+                  }
+                ],
+                "rounds": 2,
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "قفاز الملاكم",
+        "type": "ability",
+        "img": "icons/equipment/hand/gauntlet-tooled-steel-grey.webp",
+        "system": {
+          "description": "لكمة محشوة بالحديد تشتت من تصيبه عند الحسم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الاشتباك",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "ساحق"
+            },
+            {
+              "kind": "effect",
+              "when": "critical",
+              "effect": {
+                "name": "مشتت",
+                "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+                "description": "لا ردة له. الدرجة الثانية: و−2 على هجومه. الثالثة: و−1 على كل رمية.",
+                "status": "daze",
+                "timing": "end",
+                "stack": 3,
+                "rounds": 1,
+                "mods": [
+                  {
+                    "kind": "ban",
+                    "key": "ردة"
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "الهجوم",
+                    "value": -2,
+                    "at": 2,
+                    "flat": true
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "",
+                    "value": -1,
+                    "at": 3,
+                    "flat": true
+                  }
+                ],
+                "shake": {
+                  "on": false
+                },
+                "level": 2
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "قبضة الصاعقة",
+        "type": "ability",
+        "img": "icons/equipment/hand/glove-tooled-leather-blue.webp",
+        "system": {
+          "description": "شرارة تقفز من المفاصل مع كل لكمة.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الاشتباك",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4 + [الجسد]",
+              "type": "ساحق"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4",
+              "type": "برق"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "رمح ثلاثي",
+        "type": "ability",
+        "img": "icons/weapons/polearms/trident-curved-steel.webp",
+        "system": {
+          "description": "شعبه الثلاث تثبّت الخصم جولة عند الحسم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 10
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "ثاقب"
+            },
+            {
+              "kind": "effect",
+              "when": "critical",
+              "effect": {
+                "name": "مقيّد",
+                "img": "icons/magic/control/debuff-chains-ropes-blue.webp",
+                "description": "لا يتحرك من مكانه: −2 على هجومه واستجابته، و+2 لمن يهاجمه. يحاول الإفلات كل دور، وكل درجة قيد يحتاج إفلاتًا.",
+                "status": "restrain",
+                "timing": "end",
+                "stack": 3,
+                "shake": {
+                  "on": false
+                },
+                "mods": [
+                  {
+                    "kind": "pace",
+                    "value": 0,
+                    "flat": true
+                  },
+                  {
+                    "kind": "aimed",
+                    "value": 2,
+                    "flat": true
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "الهجوم",
+                    "value": -2,
+                    "flat": true
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "الاستجابة",
+                    "value": -2,
+                    "flat": true
+                  }
+                ],
+                "rounds": 1,
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "حربة رمي",
+        "type": "ability",
+        "img": "icons/weapons/polearms/javelin.webp",
+        "system": {
+          "description": "تطعن من قرب، أو تطير حتى ستين قدمًا.",
+          "tags": "سلاح، قريب، رمي",
+          "options": [
+            {
+              "name": "ضرب",
+              "range": 5
+            },
+            {
+              "name": "رمي",
+              "range": 60
+            }
+          ],
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "ثاقب",
+              "option": "ضرب"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "ثاقب",
+              "option": "رمي"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "مطرد",
+        "type": "ability",
+        "img": "icons/weapons/polearms/halberd-crescent-steel.webp",
+        "system": {
+          "description": "خطافه يجر من يصيبه خمس أقدام نحوك.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 10
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d10 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "pull",
+              "when": "success",
+              "amount": "5"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "عصا الرحالة",
+        "type": "ability",
+        "img": "icons/weapons/staves/staff-simple-wrapped.webp",
+        "system": {
+          "description": "رفيقة الطريق. تطيح بمن تصيبه عند الحسم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 10
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "aim": 1,
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "ساحق"
+            },
+            {
+              "kind": "effect",
+              "when": "critical",
+              "effect": {
+                "name": "طايح",
+                "img": "icons/skills/wounds/injury-pain-body-orange.webp",
+                "description": "على الأرض: نصف سرعته، و−2 على هجومه، و+2 لمن يهاجمه. يزول حين يقوم.",
+                "status": "prone",
+                "timing": "end",
+                "mods": [
+                  {
+                    "kind": "pace",
+                    "value": 50,
+                    "flat": true
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "الهجوم",
+                    "value": -2
+                  },
+                  {
+                    "kind": "aimed",
+                    "value": 2
+                  }
+                ],
+                "rounds": 0,
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "فأس رمي",
+        "type": "ability",
+        "img": "icons/weapons/axes/axe-simple-jagged.webp",
+        "system": {
+          "description": "خفيفة ومتوازنة، تصيب من ثلاثين قدمًا.",
+          "tags": "سلاح، قريب، رمي",
+          "options": [
+            {
+              "name": "ضرب",
+              "range": 5
+            },
+            {
+              "name": "رمي",
+              "range": 30
+            }
+          ],
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "قاطع",
+              "option": "ضرب"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "قاطع",
+              "option": "رمي"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "فأس القتال",
+        "type": "ability",
+        "img": "icons/weapons/axes/axe-battle-worn.webp",
+        "system": {
+          "description": "تترك نزيفًا عند الحسم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d10 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "effect",
+              "when": "critical",
+              "effect": {
+                "name": "نزيف",
+                "img": "icons/skills/wounds/injury-triple-slash-bleed.webp",
+                "description": "يخسر 1d6 لكل درجة في نهاية كل دور، حتى يُضمَّد أو يستعيد شيئًا من صحته.",
+                "status": "bleeding",
+                "timing": "end",
+                "stack": 10,
+                "shake": {
+                  "on": false
+                },
+                "ticks": [
+                  {
+                    "on": "turn",
+                    "kind": "damage",
+                    "amount": "1d6"
+                  }
+                ],
+                "rounds": 2,
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "مطرقة الحرب",
+        "type": "ability",
+        "img": "icons/weapons/hammers/hammer-war-spiked.webp",
+        "system": {
+          "description": "صُنعت للدروع: تتجاهل 3 من المقاومة.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "aim": -1,
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d10 + [الجسد]",
+              "type": "ساحق",
+              "pierce": 3
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "مطرقة الرعد",
+        "type": "ability",
+        "img": "icons/weapons/hammers/hammer-double-glowing-yellow.webp",
+        "system": {
+          "description": "دويها يصم من تصيبه عند الحسم.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "ساحق"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4",
+              "type": "برق"
+            },
+            {
+              "kind": "effect",
+              "when": "critical",
+              "effect": {
+                "name": "أصم",
+                "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+                "description": "لا يسمع: −2 على إدراكه.",
+                "status": "deaf",
+                "timing": "end",
+                "mods": [
+                  {
+                    "kind": "roll",
+                    "key": "الإدراك",
+                    "value": -2
+                  }
+                ],
+                "rounds": 2,
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "دبوس شائك",
+        "type": "ability",
+        "img": "icons/weapons/maces/mace-round-spiked-black.webp",
+        "system": {
+          "description": "يكسر الوقفة: من يصيبه حسمًا مكشوف جولتين.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "ساحق"
+            },
+            {
+              "kind": "effect",
+              "when": "critical",
+              "effect": {
+                "name": "مكشوف",
+                "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
+                "description": "+2 لمن يهاجمه لكل درجة.",
+                "status": "target",
+                "timing": "end",
+                "stack": 3,
+                "rounds": 2,
+                "mods": [
+                  {
+                    "kind": "aimed",
+                    "value": 2
+                  }
+                ],
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "دبوس السلسلة",
+        "type": "ability",
+        "img": "icons/weapons/maces/flail-spiked-grey.webp",
+        "system": {
+          "description": "كرته تلتف حول الترس، فلا يصدها إلا الاستجابة.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "ساحق"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "سوط",
+        "type": "ability",
+        "img": "icons/weapons/misc/whip-red-yellow.webp",
+        "system": {
+          "description": "يلتف ويجر من يصيبه خمس أقدام نحوك.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 10
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "aim": 1,
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "pull",
+              "when": "success",
+              "amount": "5"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "منجل الحصاد",
+        "type": "ability",
+        "img": "icons/weapons/sickles/scythe-wrapped-red.webp",
+        "system": {
+          "description": "1d6 إضافي على من بقي له نصف صحته أو أقل.",
+          "tags": "سلاح، قريب",
+          "target": {
+            "kind": "single",
+            "range": 10
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السيافة",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d8 + [الجسد]",
+              "type": "قاطع"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6",
+              "type": "قاطع",
+              "conditions": [
+                {
+                  "who": "target",
+                  "test": "below",
+                  "resource": "health",
+                  "percent": 50
+                }
+              ]
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "قوس طويل",
+        "type": "ability",
+        "img": "icons/weapons/bows/longbow-leather-green.webp",
+        "system": {
+          "description": "يصل إلى حيث لا يراك أحد.",
+          "tags": "سلاح، بعيد",
+          "target": {
+            "kind": "single",
+            "range": 120
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d10 + [الجسد]",
+              "type": "ثاقب"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "قوس الصياد",
+        "type": "ability",
+        "img": "icons/weapons/bows/shortbow-recurve.webp",
+        "system": {
+          "description": "1d6 إضافي على من لا يستطيع الهرب: بطيء أو مقيّد أو ممسوك.",
+          "tags": "سلاح، بعيد",
+          "target": {
+            "kind": "single",
+            "range": 60
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "ثاقب"
+            },
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6",
+              "type": "ثاقب",
+              "any": true,
+              "conditions": [
+                {
+                  "who": "target",
+                  "test": "has",
+                  "name": "بطيء"
+                },
+                {
+                  "who": "target",
+                  "test": "has",
+                  "name": "مقيّد"
+                },
+                {
+                  "who": "target",
+                  "test": "has",
+                  "name": "ممسوك"
+                }
+              ]
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "نشاب يد",
+        "type": "ability",
+        "img": "icons/weapons/crossbows/handcrossbow-black.webp",
+        "system": {
+          "description": "طلقة سريعة من تحت العباءة، ثم إعادة شد.",
+          "tags": "سلاح، بعيد",
+          "target": {
+            "kind": "single",
+            "range": 30
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [الجسد]",
+              "type": "ثاقب"
+            }
+          ],
+          "action": "bonus",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "action",
+            "rest": "short"
+          },
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "بندقية الشظايا",
+        "type": "ability",
+        "img": "icons/weapons/guns/gun-blunderbuss-gold.webp",
+        "system": {
+          "description": "تملأ ما أمامها حديدًا، ثم تحتاج فعلًا لإعادة حشوها.",
+          "tags": "سلاح، بعيد",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "action",
+            "rest": "short"
+          },
+          "target": {
+            "kind": "cone",
+            "size": 15,
+            "angle": 60
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "graze",
+              "amount": "2d6",
+              "type": "ثاقب"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "مقلاع",
+        "type": "ability",
+        "img": "icons/weapons/slings/sling-leather.webp",
+        "system": {
+          "description": "أي حجر على الطريق ذخيرة له.",
+          "tags": "سلاح، بعيد",
+          "target": {
+            "kind": "single",
+            "range": 40
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d4 + [الجسد]",
+              "type": "ساحق"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "عصا الشرر",
+        "type": "ability",
+        "img": "icons/weapons/wands/wand-gem-blue.webp",
+        "system": {
+          "description": "شرارة صغيرة لا تحتاج مانا.",
+          "tags": "سلاح، بعيد، سحر",
+          "target": {
+            "kind": "single",
+            "range": 40
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "السحر",
+            "stat": "mind",
+            "against": "either"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "1d6 + [العقل]",
+              "type": "برق"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "دروع",
+    "color": "#33506b",
+    "items": [
+      {
+        "name": "درع جلدي",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-collared-leather-brown.webp",
+        "system": {
+          "description": "جلد مرن يخفف كل ضرر نقطة دون أن يبطئك، إلا ما يصيب المعنويات.",
+          "tags": "درع",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع جلدي",
+            "img": "icons/equipment/chest/breastplate-collared-leather-brown.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "جلد مرن يخفف كل ضرر نقطة دون أن يبطئك، إلا ما يصيب المعنويات.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع حديدي",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-collared-steel-grey.webp",
+        "system": {
+          "description": "يخفف كل ضرر ثلاث نقاط، إلا ما يصيب المعنويات، لكنه يبطئك ويعيق التخفي.",
+          "tags": "درع",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع حديدي",
+            "img": "icons/equipment/chest/breastplate-collared-steel-grey.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "يخفف كل ضرر ثلاث نقاط، إلا ما يصيب المعنويات، لكنه يبطئك ويعيق التخفي.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 3
+                },
+                {
+                  "kind": "speed",
+                  "value": -10
+                },
+                {
+                  "kind": "roll",
+                  "key": "التخفي",
+                  "value": -2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ترس",
+        "type": "ability",
+        "img": "icons/equipment/shield/round-wooden-boss-steel-brown.webp",
+        "system": {
+          "description": "يصدّ السهام والطعنات.",
+          "tags": "درع",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "ترس",
+            "img": "icons/equipment/shield/round-wooden-boss-steel-brown.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "يصدّ السهام والطعنات.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "ثاقب",
+                  "value": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع السلاسل",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-metal-scaled-grey.webp",
+        "system": {
+          "description": "حلقات متشابكة تنزلق عليها السيوف: 5 من كل ضرر قاطع.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع السلاسل",
+            "img": "icons/equipment/chest/breastplate-metal-scaled-grey.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "حلقات متشابكة تنزلق عليها السيوف: 5 من كل ضرر قاطع.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "قاطع",
+                  "value": 5
+                },
+                {
+                  "kind": "speed",
+                  "value": -5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع مبطن",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-quilted-brown.webp",
+        "system": {
+          "description": "طبقات قطن تلين تحت المطارق: 3 من كل ضرر ساحق.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع مبطن",
+            "img": "icons/equipment/chest/breastplate-quilted-brown.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "طبقات قطن تلين تحت المطارق: 3 من كل ضرر ساحق.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "ساحق",
+                  "value": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع حراشف",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-scale-grey.webp",
+        "system": {
+          "description": "2 من كل ضرر، و2 فوقها من الثاقب.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع حراشف",
+            "img": "icons/equipment/chest/breastplate-scale-grey.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "2 من كل ضرر، و2 فوقها من الثاقب.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 2
+                },
+                {
+                  "kind": "resist",
+                  "key": "ثاقب",
+                  "value": 2
+                },
+                {
+                  "kind": "speed",
+                  "value": -5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع صفائح كامل",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-gorget-steel.webp",
+        "system": {
+          "description": "أثقل ما يُلبس: 4 من كل ضرر، ويسمعك الحي كله.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع صفائح كامل",
+            "img": "icons/equipment/chest/breastplate-gorget-steel.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "أثقل ما يُلبس: 4 من كل ضرر، ويسمعك الحي كله.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 4
+                },
+                {
+                  "kind": "speed",
+                  "value": -10
+                },
+                {
+                  "kind": "roll",
+                  "key": "التخفي",
+                  "value": -4
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "صدرية فولاذية",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-cuirass-steel-grey.webp",
+        "system": {
+          "description": "وسط بين الجلد والحديد: 2 من كل ضرر.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "صدرية فولاذية",
+            "img": "icons/equipment/chest/breastplate-cuirass-steel-grey.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "وسط بين الجلد والحديد: 2 من كل ضرر.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 2
+                },
+                {
+                  "kind": "speed",
+                  "value": -5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "جلد مقوّى بالمسامير",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-rivited-red.webp",
+        "system": {
+          "description": "نقطة من كل ضرر، و2 فوقها من القاطع.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "جلد مقوّى بالمسامير",
+            "img": "icons/equipment/chest/breastplate-rivited-red.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "نقطة من كل ضرر، و2 فوقها من القاطع.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 1
+                },
+                {
+                  "kind": "resist",
+                  "key": "قاطع",
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع القبور",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-layered-gilded-black.webp",
+        "system": {
+          "description": "لبسه حارس مدفن ولم يخلعه. نقطة من كل ضرر، و4 من الظلام.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع القبور",
+            "img": "icons/equipment/chest/breastplate-layered-gilded-black.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "لبسه حارس مدفن ولم يخلعه. نقطة من كل ضرر، و4 من الظلام.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 1
+                },
+                {
+                  "kind": "resist",
+                  "key": "ظلام",
+                  "value": 4
+                },
+                {
+                  "kind": "roll",
+                  "key": "الإقناع",
+                  "value": -1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع جلد التنين",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-scale-leather.webp",
+        "system": {
+          "description": "نقطة من كل ضرر، و5 فوقها من النار.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع جلد التنين",
+            "img": "icons/equipment/chest/breastplate-scale-leather.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "نقطة من كل ضرر، و5 فوقها من النار.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 1
+                },
+                {
+                  "kind": "resist",
+                  "key": "نار",
+                  "value": 5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع الجليد الحي",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-layered-leather-blue.webp",
+        "system": {
+          "description": "5 من البرد، ومن يضربك يلسعه 1d4 برد.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع الجليد الحي",
+            "img": "icons/equipment/chest/breastplate-layered-leather-blue.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "5 من البرد، ومن يضربك يلسعه 1d4 برد.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "برد",
+                  "value": 5
+                }
+              ],
+              "ticks": [
+                {
+                  "on": "hurt",
+                  "who": "other",
+                  "kind": "damage",
+                  "amount": "1d4",
+                  "type": "برد"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع الأشواك",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-layered-steel-black.webp",
+        "system": {
+          "description": "2 من كل ضرر، ومن يضربك ينغرس فيه 1d4.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع الأشواك",
+            "img": "icons/equipment/chest/breastplate-layered-steel-black.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "2 من كل ضرر، ومن يضربك ينغرس فيه 1d4.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 2
+                },
+                {
+                  "kind": "speed",
+                  "value": -10
+                }
+              ],
+              "ticks": [
+                {
+                  "on": "hurt",
+                  "who": "other",
+                  "kind": "damage",
+                  "amount": "1d4",
+                  "type": "ثاقب"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع الاستعراض الذهبي",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-layered-gold.webp",
+        "system": {
+          "description": "2 من كل ضرر، و+2 على الإقناع، ولا يخفى على أحد.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع الاستعراض الذهبي",
+            "img": "icons/equipment/chest/breastplate-layered-gold.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "2 من كل ضرر، و+2 على الإقناع، ولا يخفى على أحد.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 2
+                },
+                {
+                  "kind": "roll",
+                  "key": "الإقناع",
+                  "value": 2
+                },
+                {
+                  "kind": "roll",
+                  "key": "التخفي",
+                  "value": -4
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "درع حارس الغابة",
+        "type": "ability",
+        "img": "icons/equipment/chest/breastplate-layered-leather-green.webp",
+        "system": {
+          "description": "نقطة من كل ضرر، و+1 على التخفي.",
+          "tags": "درع، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "درع حارس الغابة",
+            "img": "icons/equipment/chest/breastplate-layered-leather-green.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "نقطة من كل ضرر، و+1 على التخفي.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "",
+                  "value": 1
+                },
+                {
+                  "kind": "roll",
+                  "key": "التخفي",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ترس صغير",
+        "type": "ability",
+        "img": "icons/equipment/shield/buckler-iron-cross-gray.webp",
+        "system": {
+          "description": "خفيف وسريع: −1 لكل من يهاجمك.",
+          "tags": "درع، ترس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "ترس صغير",
+            "img": "icons/equipment/shield/buckler-iron-cross-gray.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "خفيف وسريع: −1 لكل من يهاجمك.",
+              "mods": [
+                {
+                  "kind": "aimed",
+                  "value": -1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ترس برجي",
+        "type": "ability",
+        "img": "icons/equipment/shield/pavise-wooden-wings-blue-white.webp",
+        "system": {
+          "description": "جدار تحمله: 5 من كل ضرر ثاقب، وخطوتك أقصر.",
+          "tags": "درع، ترس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "ترس برجي",
+            "img": "icons/equipment/shield/pavise-wooden-wings-blue-white.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "جدار تحمله: 5 من كل ضرر ثاقب، وخطوتك أقصر.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "ثاقب",
+                  "value": 5
+                },
+                {
+                  "kind": "speed",
+                  "value": -10
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ترس الفارس",
+        "type": "ability",
+        "img": "icons/equipment/shield/heater-embossed-gold.webp",
+        "system": {
+          "description": "2 من القاطع والثاقب والساحق.",
+          "tags": "درع، ترس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "ترس الفارس",
+            "img": "icons/equipment/shield/heater-embossed-gold.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "2 من القاطع والثاقب والساحق.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "قاطع",
+                  "value": 2
+                },
+                {
+                  "kind": "resist",
+                  "key": "ثاقب",
+                  "value": 2
+                },
+                {
+                  "kind": "resist",
+                  "key": "ساحق",
+                  "value": 2
+                },
+                {
+                  "kind": "speed",
+                  "value": -5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ترس المرآة",
+        "type": "ability",
+        "img": "icons/equipment/shield/heater-crystal-blue.webp",
+        "system": {
+          "description": "سطحه يرد الضوء: 4 من البرق والنور.",
+          "tags": "درع، ترس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "ترس المرآة",
+            "img": "icons/equipment/shield/heater-crystal-blue.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "سطحه يرد الضوء: 4 من البرق والنور.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "برق",
+                  "value": 4
+                },
+                {
+                  "kind": "resist",
+                  "key": "نور",
+                  "value": 4
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ترس نَفَس التنين",
+        "type": "ability",
+        "img": "icons/equipment/shield/heater-stone-orange.webp",
+        "system": {
+          "description": "5 من كل نار.",
+          "tags": "درع، ترس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "ترس نَفَس التنين",
+            "img": "icons/equipment/shield/heater-stone-orange.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "5 من كل نار.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "نار",
+                  "value": 5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ترس الصد",
+        "type": "ability",
+        "img": "icons/equipment/shield/targe-steel-blue.webp",
+        "system": {
+          "description": "ترفعه لحظة تصيبك ضربة فينصّفها. ثلاث مرات ثم يحتاج راحة.",
+          "tags": "درع، ترس",
+          "action": "reaction",
+          "trigger": "hurt",
+          "uses": {
+            "value": 3,
+            "max": 3,
+            "rest": "short"
+          },
+          "target": {
+            "kind": "self"
+          },
+          "steps": [
+            {
+              "kind": "effect",
+              "effect": {
+                "name": "درء الضربة",
+                "img": "icons/magic/defensive/armor-stone-skin.webp",
+                "description": "ينصّف الضربة التالية ثم يزول.",
+                "hits": 1,
+                "mods": [
+                  {
+                    "kind": "taken",
+                    "key": "",
+                    "value": 50
+                  }
+                ]
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "خوذة حديدية",
+        "type": "ability",
+        "img": "icons/equipment/head/helm-spangen.webp",
+        "system": {
+          "description": "2 من الساحق، ولا يصيبك ارتجاج.",
+          "tags": "درع، رأس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "خوذة حديدية",
+            "img": "icons/equipment/head/helm-spangen.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "2 من الساحق، ولا يصيبك ارتجاج.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "ساحق",
+                  "value": 2
+                },
+                {
+                  "kind": "immune",
+                  "key": "ارتجاج"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "خوذة القرون",
+        "type": "ability",
+        "img": "icons/equipment/head/helm-norman-horned-gold.webp",
+        "system": {
+          "description": "نقطة من الساحق، و+2 على الترهيب.",
+          "tags": "درع، رأس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "خوذة القرون",
+            "img": "icons/equipment/head/helm-norman-horned-gold.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "نقطة من الساحق، و+2 على الترهيب.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "ساحق",
+                  "value": 1
+                },
+                {
+                  "kind": "roll",
+                  "key": "الترهيب",
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "خوذة مغلقة",
+        "type": "ability",
+        "img": "icons/equipment/head/helm-barbute-tan.webp",
+        "system": {
+          "description": "3 من الثاقب، لكن فتحتها ضيقة: −1 على الإدراك.",
+          "tags": "درع، رأس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "خوذة مغلقة",
+            "img": "icons/equipment/head/helm-barbute-tan.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "3 من الثاقب، لكن فتحتها ضيقة: −1 على الإدراك.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "ثاقب",
+                  "value": 3
+                },
+                {
+                  "kind": "roll",
+                  "key": "الإدراك",
+                  "value": -1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "تاج الشوك",
+        "type": "ability",
+        "img": "icons/equipment/head/crown-thorns-gold.webp",
+        "system": {
+          "description": "درع للعقل وحده: 3 من النفسي، و+1 على العزيمة.",
+          "tags": "درع، رأس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "تاج الشوك",
+            "img": "icons/equipment/head/crown-thorns-gold.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "درع للعقل وحده: 3 من النفسي، و+1 على العزيمة.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "نفسي",
+                  "value": 3
+                },
+                {
+                  "kind": "roll",
+                  "key": "العزيمة",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "واقيات الساعد",
+        "type": "ability",
+        "img": "icons/equipment/wrist/bracer-studded-leather-steel.webp",
+        "system": {
+          "description": "تتلقى بها السيف: 2 من القاطع.",
+          "tags": "درع",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "واقيات الساعد",
+            "img": "icons/equipment/wrist/bracer-studded-leather-steel.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "تتلقى بها السيف: 2 من القاطع.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "قاطع",
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "أحذية مدرعة",
+        "type": "ability",
+        "img": "icons/equipment/feet/boots-armored-steel-purple.webp",
+        "system": {
+          "description": "ثابتة كالجذر: لا يطيحك أحد، وخطوتك أقصر.",
+          "tags": "درع",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "أحذية مدرعة",
+            "img": "icons/equipment/feet/boots-armored-steel-purple.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "ثابتة كالجذر: لا يطيحك أحد، وخطوتك أقصر.",
+              "mods": [
+                {
+                  "kind": "immune",
+                  "key": "طايح"
+                },
+                {
+                  "kind": "speed",
+                  "value": -5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "لباس وحلي",
+    "color": "#4c3a6b",
+    "items": [
+      {
+        "name": "عباءة الظل",
+        "type": "ability",
+        "img": "icons/equipment/back/cloak-hooded-blue.webp",
+        "system": {
+          "description": "تذوب في العتمة: +2 على التخفي.",
+          "tags": "لباس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "عباءة الظل",
+            "img": "icons/equipment/back/cloak-hooded-blue.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "تذوب في العتمة: +2 على التخفي.",
+              "mods": [
+                {
+                  "kind": "roll",
+                  "key": "التخفي",
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "حذاء الريح",
+        "type": "ability",
+        "img": "icons/equipment/feet/boots-leather-green.webp",
+        "system": {
+          "description": "خطوة أسرع بعشر أقدام.",
+          "tags": "لباس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "حذاء الريح",
+            "img": "icons/equipment/feet/boots-leather-green.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "خطوة أسرع بعشر أقدام.",
+              "mods": [
+                {
+                  "kind": "speed",
+                  "value": 10
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "قلادة الجمر",
+        "type": "ability",
+        "img": "icons/equipment/neck/pendant-bronze-gem-blue.webp",
+        "system": {
+          "description": "تأكل نصف حرارة أي نار تصيبك.",
+          "tags": "لباس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "قلادة الجمر",
+            "img": "icons/equipment/neck/pendant-bronze-gem-blue.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "تأكل نصف حرارة أي نار تصيبك.",
+              "mods": [
+                {
+                  "kind": "taken",
+                  "key": "نار",
+                  "value": 50
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "خاتم المحارب",
+        "type": "ability",
+        "img": "icons/equipment/finger/ring-band-copper.webp",
+        "system": {
+          "description": "نقطة ضرر إضافية مع كل ضربة.",
+          "tags": "لباس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "خاتم المحارب",
+            "img": "icons/equipment/finger/ring-band-copper.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "نقطة ضرر إضافية مع كل ضربة.",
+              "mods": [
+                {
+                  "kind": "extra",
+                  "key": "",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "رداء العقل الساكن",
+        "type": "ability",
+        "img": "icons/equipment/chest/robe-layered-white.webp",
+        "system": {
+          "description": "حيث لا ينفع الحديد: 4 من النفسي والروحي.",
+          "tags": "لباس، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "رداء العقل الساكن",
+            "img": "icons/equipment/chest/robe-layered-white.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "حيث لا ينفع الحديد: 4 من النفسي والروحي.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "نفسي",
+                  "value": 4
+                },
+                {
+                  "kind": "resist",
+                  "key": "روحي",
+                  "value": 4
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "رداء النسّاج",
+        "type": "ability",
+        "img": "icons/equipment/chest/robe-layered-blue.webp",
+        "system": {
+          "description": "يصيبك ثلاثة أرباع ضرر السحر فقط.",
+          "tags": "لباس، جسم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "رداء النسّاج",
+            "img": "icons/equipment/chest/robe-layered-blue.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "يصيبك ثلاثة أرباع ضرر السحر فقط.",
+              "mods": [
+                {
+                  "kind": "taken",
+                  "key": "سحر",
+                  "value": 75
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "قناع الطاعون",
+        "type": "ability",
+        "img": "icons/equipment/head/mask-plague-leather-brown.webp",
+        "system": {
+          "description": "أعشابه تصفي الهواء: 5 من السم.",
+          "tags": "لباس، رأس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "قناع الطاعون",
+            "img": "icons/equipment/head/mask-plague-leather-brown.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "أعشابه تصفي الهواء: 5 من السم.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "سم",
+                  "value": 5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "نظارات الصائغ",
+        "type": "ability",
+        "img": "icons/equipment/head/goggles-leather-blue.webp",
+        "system": {
+          "description": "لا تفوتك التفاصيل: +2 على الإدراك.",
+          "tags": "لباس، رأس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "نظارات الصائغ",
+            "img": "icons/equipment/head/goggles-leather-blue.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "لا تفوتك التفاصيل: +2 على الإدراك.",
+              "mods": [
+                {
+                  "kind": "roll",
+                  "key": "الإدراك",
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "قبعة الساحر",
+        "type": "ability",
+        "img": "icons/equipment/head/hat-pointed-leather-purple.webp",
+        "system": {
+          "description": "أقصى ماناك أعلى بثلاث.",
+          "tags": "لباس، رأس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "قبعة الساحر",
+            "img": "icons/equipment/head/hat-pointed-leather-purple.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "أقصى ماناك أعلى بثلاث.",
+              "mods": [
+                {
+                  "kind": "max",
+                  "key": "المانا",
+                  "value": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "قفازات اللص",
+        "type": "ability",
+        "img": "icons/equipment/hand/glove-simple-leather-green.webp",
+        "system": {
+          "description": "أصابع لا تُحس: +2 على الاختلاس.",
+          "tags": "لباس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "قفازات اللص",
+            "img": "icons/equipment/hand/glove-simple-leather-green.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "أصابع لا تُحس: +2 على الاختلاس.",
+              "mods": [
+                {
+                  "kind": "roll",
+                  "key": "اختلاس",
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "قفازات الرامي",
+        "type": "ability",
+        "img": "icons/equipment/hand/glove-tooled-leather-red.webp",
+        "system": {
+          "description": "قبضة ثابتة: +1 على الرماية.",
+          "tags": "لباس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "قفازات الرامي",
+            "img": "icons/equipment/hand/glove-tooled-leather-red.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "قبضة ثابتة: +1 على الرماية.",
+              "mods": [
+                {
+                  "kind": "roll",
+                  "key": "الرماية",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "حزام العملاق",
+        "type": "ability",
+        "img": "icons/equipment/waist/belt-thick-gemmed-steel-grey.webp",
+        "system": {
+          "description": "+2 على الجسامة، وأقصى صحتك أعلى بثلاث.",
+          "tags": "لباس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "حزام العملاق",
+            "img": "icons/equipment/waist/belt-thick-gemmed-steel-grey.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "+2 على الجسامة، وأقصى صحتك أعلى بثلاث.",
+              "mods": [
+                {
+                  "kind": "roll",
+                  "key": "الجسامة",
+                  "value": 2
+                },
+                {
+                  "kind": "max",
+                  "key": "الصحة",
+                  "value": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "عباءة الفرو",
+        "type": "ability",
+        "img": "icons/equipment/back/cloak-heavy-fur-blue.webp",
+        "system": {
+          "description": "4 من البرد.",
+          "tags": "لباس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "عباءة الفرو",
+            "img": "icons/equipment/back/cloak-heavy-fur-blue.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "4 من البرد.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "برد",
+                  "value": 4
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "عباءة الدخان",
+        "type": "ability",
+        "img": "icons/equipment/back/cloak-layered-tattered-purple.webp",
+        "system": {
+          "description": "حوافها لا تثبت في العين: −1 لكل من يهاجمك.",
+          "tags": "لباس",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "عباءة الدخان",
+            "img": "icons/equipment/back/cloak-layered-tattered-purple.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "حوافها لا تثبت في العين: −1 لكل من يهاجمك.",
+              "mods": [
+                {
+                  "kind": "aimed",
+                  "value": -1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "خاتم الياقوت",
+        "type": "ability",
+        "img": "icons/equipment/finger/ring-cabochon-silver-gold-red.webp",
+        "system": {
+          "description": "3 من النار.",
+          "tags": "لباس، خاتم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "خاتم الياقوت",
+            "img": "icons/equipment/finger/ring-cabochon-silver-gold-red.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "3 من النار.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "نار",
+                  "value": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "خاتم العاصفة",
+        "type": "ability",
+        "img": "icons/equipment/finger/ring-faceted-grey.webp",
+        "system": {
+          "description": "3 من البرق.",
+          "tags": "لباس، خاتم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "خاتم العاصفة",
+            "img": "icons/equipment/finger/ring-faceted-grey.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "3 من البرق.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "برق",
+                  "value": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "خاتم الحظ",
+        "type": "ability",
+        "img": "icons/equipment/finger/ring-cabochon-notched-gold-green.webp",
+        "system": {
+          "description": "أقصى حظك أعلى باثنتين.",
+          "tags": "لباس، خاتم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "خاتم الحظ",
+            "img": "icons/equipment/finger/ring-cabochon-notched-gold-green.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "أقصى حظك أعلى باثنتين.",
+              "mods": [
+                {
+                  "kind": "max",
+                  "key": "الحظ",
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "خاتم التجدد",
+        "type": "ability",
+        "img": "icons/equipment/finger/ring-inlay-red.webp",
+        "system": {
+          "description": "ما دامت صحتك عند نصفها أو أقل، تستعيد نقطة أول كل دور.",
+          "tags": "لباس، خاتم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "خاتم التجدد",
+            "img": "icons/equipment/finger/ring-inlay-red.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "ما دامت صحتك عند نصفها أو أقل، تستعيد نقطة أول كل دور.",
+              "mods": [],
+              "gate": {
+                "resource": "health",
+                "percent": 50
+              },
+              "ticks": [
+                {
+                  "on": "turn",
+                  "kind": "heal",
+                  "amount": "1"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "خاتم الدم",
+        "type": "ability",
+        "img": "icons/equipment/finger/ring-eye-gold-red.webp",
+        "system": {
+          "description": "ضررك +2، وأقصى صحتك أقل بأربع.",
+          "tags": "لباس، خاتم",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "خاتم الدم",
+            "img": "icons/equipment/finger/ring-eye-gold-red.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "ضررك +2، وأقصى صحتك أقل بأربع.",
+              "mods": [
+                {
+                  "kind": "extra",
+                  "key": "",
+                  "value": 2
+                },
+                {
+                  "kind": "max",
+                  "key": "الصحة",
+                  "value": -4
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "قلادة الروح",
+        "type": "ability",
+        "img": "icons/equipment/neck/necklace-runed-white-red.webp",
+        "system": {
+          "description": "4 من الضرر الروحي.",
+          "tags": "لباس، قلادة",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "قلادة الروح",
+            "img": "icons/equipment/neck/necklace-runed-white-red.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "4 من الضرر الروحي.",
+              "mods": [
+                {
+                  "kind": "resist",
+                  "key": "روحي",
+                  "value": 4
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "قلادة النجاة",
+        "type": "ability",
+        "img": "icons/equipment/neck/amulet-carved-stone-spiral-blue.webp",
+        "system": {
+          "description": "أول سقوط لا يأخذك: تنهض بخمس نقاط، ثم تنطفئ حتى يوقظها الراوي.",
+          "tags": "لباس، قلادة",
+          "action": "passive",
+          "toggle": true,
+          "equipped": false,
+          "target": {
+            "kind": "self"
+          }
+        },
+        "effects": [
+          {
+            "name": "قلادة النجاة",
+            "img": "icons/equipment/neck/amulet-carved-stone-spiral-blue.webp",
+            "type": "state",
+            "transfer": true,
+            "showIcon": 0,
+            "system": {
+              "description": "أول سقوط لا يأخذك: تنهض بخمس نقاط، ثم تنطفئ حتى يوقظها الراوي.",
+              "mods": [],
+              "ticks": [
+                {
+                  "on": "down",
+                  "kind": "heal",
+                  "amount": "5"
+                },
+                {
+                  "on": "down",
+                  "kind": "remove"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "جرعات",
+    "color": "#2f5b41",
+    "items": [
+      {
+        "name": "جرعة شفاء",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-flask-corked-shiny-red.webp",
+        "system": {
+          "description": "تعيد جزءًا من الصحة لك أو لمن بجانبك.",
+          "tags": "مستهلك، جرعة، شفاء",
+          "uses": {
+            "value": 2,
+            "max": 2,
+            "reload": "free"
+          },
+          "action": "bonus",
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "steps": [
+            {
+              "kind": "heal",
+              "amount": "2d4 + 2"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة مانا",
+        "type": "ability",
+        "img": "icons/consumables/potions/bottle-conical-corked-blue.webp",
+        "system": {
+          "description": "تعيد خمس نقاط مانا.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "action": "bonus",
+          "target": {
+            "kind": "self"
+          },
+          "steps": [
+            {
+              "kind": "gain",
+              "resource": "mana",
+              "amount": "5"
+            }
+          ]
+        },
+        "effects": []
+      },
+      {
+        "name": "ترياق",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-flask-corked-cyan.webp",
+        "system": {
+          "description": "يزيل السم كله.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "steps": [
+            {
+              "kind": "remove",
+              "name": "مسموم"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة شفاء كبرى",
+        "type": "ability",
+        "img": "icons/consumables/potions/bottle-bulb-corked-glowing-red.webp",
+        "system": {
+          "description": "تعيد جزءًا كبيرًا من الصحة لك أو لمن بجانبك.",
+          "tags": "مستهلك، جرعة، شفاء",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "heal",
+              "amount": "4d4 + 4"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة مانا كبرى",
+        "type": "ability",
+        "img": "icons/consumables/potions/bottle-conical-bubbling-blue.webp",
+        "system": {
+          "description": "تعيد عشر نقاط مانا.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "gain",
+              "resource": "mana",
+              "amount": "10"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة الصفاء",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-bottle-corked-white.webp",
+        "system": {
+          "description": "يهدأ الضجيج: ثلاث نقاط رشد، ويزول الارتباك.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "gain",
+              "resource": "sanity",
+              "amount": "3"
+            },
+            {
+              "kind": "remove",
+              "name": "مرتبك"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة الحظ",
+        "type": "ability",
+        "img": "icons/consumables/potions/bottle-round-corked-yellow.webp",
+        "system": {
+          "description": "طعمها كعملة قديمة. نقطتا حظ.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "gain",
+              "resource": "luck",
+              "amount": "2"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة السرعة",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-tube-corked-orange.webp",
+        "system": {
+          "description": "ضعف سرعتك، و+2 على الاستجابة، ثلاث جولات.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "effect",
+              "when": "always",
+              "effect": {
+                "name": "مسرع",
+                "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+                "description": "ضعف سرعته، وتزيد مرة لكل درجة، و+2 على استجابته.",
+                "status": "haste",
+                "timing": "end",
+                "stack": 3,
+                "rounds": 3,
+                "mods": [
+                  {
+                    "kind": "pace",
+                    "key": "",
+                    "value": 200
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "الاستجابة",
+                    "value": 2,
+                    "flat": true
+                  }
+                ],
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة الجلد الحجري",
+        "type": "ability",
+        "img": "icons/consumables/potions/bottle-conical-corked-labeled-shell-cyan.webp",
+        "system": {
+          "description": "جلدك يثقل ويقسو: 3 من كل ضرر عدا المعنوي، ثلاث جولات.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "effect",
+              "effect": {
+                "name": "جلد حجري",
+                "img": "icons/magic/defensive/armor-stone-skin.webp",
+                "description": "3 من كل ضرر عدا المعنوي، وخطوته أقصر.",
+                "rounds": 3,
+                "mods": [
+                  {
+                    "kind": "resist",
+                    "key": "",
+                    "value": 3
+                  },
+                  {
+                    "kind": "speed",
+                    "value": -10
+                  }
+                ]
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة القوة",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-flask-corked-orange.webp",
+        "system": {
+          "description": "الجسد +2 ثلاث جولات.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "effect",
+              "effect": {
+                "name": "قوة الثور",
+                "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+                "description": "الجسد +2.",
+                "rounds": 3,
+                "mods": [
+                  {
+                    "kind": "stat",
+                    "key": "الجسد",
+                    "value": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة الخفاء",
+        "type": "ability",
+        "img": "icons/consumables/potions/vial-cork-empty.webp",
+        "system": {
+          "description": "تختفي جولتين، أو حتى تضرب.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "steps": [
+            {
+              "kind": "effect",
+              "when": "always",
+              "effect": {
+                "name": "مخفي",
+                "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+                "description": "لا يراه أحد: يهاجم بأفضلية، ومن يهاجمه بعقوبة، و+4 على تخفيه. ينكشف إذا ضرب.",
+                "status": "invisible",
+                "timing": "end",
+                "look": {
+                  "alpha": 0.4
+                },
+                "mods": [
+                  {
+                    "kind": "edge",
+                    "key": "الهجوم",
+                    "value": 1
+                  },
+                  {
+                    "kind": "exposed",
+                    "value": -1
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "التخفي",
+                    "value": 4
+                  }
+                ],
+                "ticks": [
+                  {
+                    "on": "hit",
+                    "kind": "remove"
+                  }
+                ],
+                "rounds": 2,
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة التجدد",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-tube-corked-tied-green.webp",
+        "system": {
+          "description": "تستعيد 1d6 كل دور، ثلاث جولات.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "effect",
+              "when": "always",
+              "effect": {
+                "name": "يتعافى",
+                "img": "icons/magic/life/heart-cross-green.webp",
+                "description": "يستعيد 1d6 من صحته لكل درجة، كل دور.",
+                "status": "regen",
+                "timing": "start",
+                "stack": 10,
+                "rounds": 3,
+                "ticks": [
+                  {
+                    "on": "turn",
+                    "kind": "heal",
+                    "amount": "1d6"
+                  }
+                ],
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة قلب الجمر",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-jar-corked-orange.webp",
+        "system": {
+          "description": "تطفئ ما يحرقك، ثم نصف الضرر من النار خمس جولات.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "remove",
+              "name": "احتراق"
+            },
+            {
+              "kind": "effect",
+              "effect": {
+                "name": "قلب الجمر",
+                "img": "icons/magic/fire/flame-burning-embers-yellow.webp",
+                "description": "نصف الضرر من أي نار.",
+                "rounds": 5,
+                "mods": [
+                  {
+                    "kind": "taken",
+                    "key": "نار",
+                    "value": 50
+                  }
+                ]
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة الشجاعة",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-bottle-corked-fancy-orange.webp",
+        "system": {
+          "description": "يزول الخوف ولا يعود خمس جولات.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "remove",
+              "name": "خائف"
+            },
+            {
+              "kind": "effect",
+              "effect": {
+                "name": "شجاع",
+                "img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
+                "description": "لا يصيبه الخوف.",
+                "rounds": 5,
+                "mods": [
+                  {
+                    "kind": "immune",
+                    "key": "خائف"
+                  }
+                ]
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة الهياج",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-bottle-corked-labeled-red.webp",
+        "system": {
+          "description": "ضررك +4 ثلاث جولات، ولا تحمي نفسك.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "effect",
+              "when": "always",
+              "effect": {
+                "name": "غاضب",
+                "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+                "description": "لا يرى إلا الدم: ضرره +2 لكل درجة، ولا يحمي نفسه، فلمن يهاجمه +2.",
+                "status": "rage",
+                "timing": "end",
+                "stack": 10,
+                "rounds": 3,
+                "mods": [
+                  {
+                    "kind": "extra",
+                    "key": "",
+                    "value": 2
+                  },
+                  {
+                    "kind": "aimed",
+                    "value": 2,
+                    "flat": true
+                  }
+                ],
+                "shake": {
+                  "on": false
+                },
+                "level": 2
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "جرعة العملقة",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-jug-corked-skull-poison-brown-green.webp",
+        "system": {
+          "description": "يتضاعف حجمك: الجسد +2، وعشر نقاط صحة، خمس جولات.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "steps": [
+            {
+              "kind": "effect",
+              "effect": {
+                "name": "عملقة",
+                "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+                "rounds": 5,
+                "look": {
+                  "scale": 2
+                },
+                "mods": [
+                  {
+                    "kind": "stat",
+                    "key": "الجسد",
+                    "value": 2
+                  },
+                  {
+                    "kind": "max",
+                    "key": "الصحة",
+                    "value": 10
+                  }
+                ],
+                "ticks": [
+                  {
+                    "on": "apply",
+                    "kind": "heal",
+                    "amount": "10"
+                  }
+                ]
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "إكسير العنقاء",
+        "type": "ability",
+        "img": "icons/consumables/potions/bottle-ornate-bat-teal.webp",
+        "system": {
+          "description": "إن سقطت بعد شربه نهضت مرة واحدة بـ 2d8 + 5.",
+          "tags": "مستهلك، جرعة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "steps": [
+            {
+              "kind": "effect",
+              "effect": {
+                "name": "نهوض العنقاء",
+                "img": "icons/magic/fire/explosion-embers-evade-silhouette.webp",
+                "ticks": [
+                  {
+                    "on": "down",
+                    "kind": "heal",
+                    "amount": "2d8 + 5"
+                  },
+                  {
+                    "on": "down",
+                    "kind": "remove"
+                  }
+                ]
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "قنابل ورمايات",
+    "color": "#6b2b35",
+    "items": [
+      {
+        "name": "قنبلة نارية",
+        "type": "ability",
+        "img": "icons/weapons/thrown/bomb-fuse-black-pink.webp",
+        "system": {
+          "description": "تنفجر حيث تسقط وتشعل من أصابته.",
+          "tags": "مستهلك، قنبلة، نار",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "circle",
+            "range": 40,
+            "size": 10,
+            "spareSelf": false
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "graze",
+              "amount": "3d6",
+              "type": "نار"
+            },
+            {
+              "kind": "effect",
+              "when": "success",
+              "effect": {
+                "name": "احتراق",
+                "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+                "description": "نار تأكله كل دور حتى تنطفئ: 1d6 لكل درجة.",
+                "status": "burning",
+                "timing": "start",
+                "stack": 10,
+                "rounds": 2,
+                "look": {
+                  "light": 10,
+                  "color": "#ff8a3c"
+                },
+                "shake": {
+                  "on": false
+                },
+                "ticks": [
+                  {
+                    "on": "turn",
+                    "kind": "damage",
+                    "amount": "1d6",
+                    "type": "نار"
+                  }
+                ],
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "قنبلة دخان",
+        "type": "ability",
+        "img": "icons/commodities/tech/smoke-bomb-purple.webp",
+        "system": {
+          "description": "سحابة تعمي من بداخلها ثلاث جولات: −2 على هجومه.",
+          "tags": "مستهلك، قنبلة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "circle",
+            "range": 40,
+            "size": 10,
+            "spareSelf": false
+          },
+          "steps": [
+            {
+              "kind": "zone",
+              "effect": {
+                "name": "داخل الدخان",
+                "img": "icons/magic/air/fog-gas-smoke-purple.webp",
+                "rounds": 3,
+                "mods": [
+                  {
+                    "kind": "roll",
+                    "key": "الهجوم",
+                    "value": -2
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "effects": []
+      },
+      {
+        "name": "شبكة صيد",
+        "type": "ability",
+        "img": "icons/magic/control/debuff-chains-ropes-net-white.webp",
+        "system": {
+          "description": "تثبّت من لم يفلت منها.",
+          "tags": "مستهلك، قنبلة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 20
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "effect",
+              "when": "success",
+              "effect": {
+                "name": "مقيّد",
+                "img": "icons/magic/control/debuff-chains-ropes-blue.webp",
+                "description": "لا يتحرك من مكانه: −2 على هجومه واستجابته، و+2 لمن يهاجمه. يحاول الإفلات كل دور، وكل درجة قيد يحتاج إفلاتًا.",
+                "status": "restrain",
+                "timing": "end",
+                "stack": 3,
+                "shake": {
+                  "on": false
+                },
+                "mods": [
+                  {
+                    "kind": "pace",
+                    "value": 0,
+                    "flat": true
+                  },
+                  {
+                    "kind": "aimed",
+                    "value": 2,
+                    "flat": true
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "الهجوم",
+                    "value": -2,
+                    "flat": true
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "الاستجابة",
+                    "value": -2,
+                    "flat": true
+                  }
+                ],
+                "rounds": 1,
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "قارورة حمض",
+        "type": "ability",
+        "img": "icons/consumables/potions/bottle-conical-fumes-green.webp",
+        "system": {
+          "description": "تأكل الدرع: من تصيبه مكشوف جولتين.",
+          "tags": "مستهلك، قنبلة، حمض",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 30
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "success",
+              "amount": "2d4",
+              "type": "حمض"
+            },
+            {
+              "kind": "effect",
+              "when": "success",
+              "effect": {
+                "name": "مكشوف",
+                "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
+                "description": "+2 لمن يهاجمه لكل درجة.",
+                "status": "target",
+                "timing": "end",
+                "stack": 3,
+                "rounds": 2,
+                "mods": [
+                  {
+                    "kind": "aimed",
+                    "value": 2
+                  }
+                ],
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "قنبلة الصقيع",
+        "type": "ability",
+        "img": "icons/weapons/ammunition/shot-round-blue.webp",
+        "system": {
+          "description": "تنفجر بردًا وتبطئ من تصيبه جولة.",
+          "tags": "مستهلك، قنبلة، برد",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "circle",
+            "range": 40,
+            "size": 10,
+            "spareSelf": false
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "graze",
+              "amount": "2d6",
+              "type": "برد"
+            },
+            {
+              "kind": "effect",
+              "when": "success",
+              "effect": {
+                "name": "بطيء",
+                "img": "icons/magic/control/debuff-chains-blue.webp",
+                "description": "نصف سرعته، ثم ربعها، ثم لا يتحرك.",
+                "status": "slow",
+                "timing": "end",
+                "stack": 3,
+                "mods": [
+                  {
+                    "kind": "pace",
+                    "value": 50,
+                    "flat": true
+                  },
+                  {
+                    "kind": "pace",
+                    "value": 50,
+                    "flat": true,
+                    "at": 2
+                  },
+                  {
+                    "kind": "pace",
+                    "value": 0,
+                    "flat": true,
+                    "at": 3
+                  }
+                ],
+                "rounds": 1,
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "قنبلة الوميض",
+        "type": "ability",
+        "img": "icons/weapons/thrown/bomb-spiked-purple.webp",
+        "system": {
+          "description": "ضوء بلا نار: من لم يشح بوجهه عمي جولة.",
+          "tags": "مستهلك، قنبلة",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "circle",
+            "range": 40,
+            "size": 10,
+            "spareSelf": false
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "effect",
+              "when": "success",
+              "effect": {
+                "name": "أعمى",
+                "img": "icons/skills/wounds/injury-eyes-blood-red.webp",
+                "description": "لا يرى: يهاجم بعقوبة، و+2 لمن يهاجمه، و−4 على إدراكه.",
+                "status": "blind",
+                "timing": "end",
+                "mods": [
+                  {
+                    "kind": "edge",
+                    "key": "الهجوم",
+                    "value": -1
+                  },
+                  {
+                    "kind": "aimed",
+                    "value": 2
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "الإدراك",
+                    "value": -4
+                  }
+                ],
+                "rounds": 1,
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ]
+        },
+        "effects": []
+      },
+      {
+        "name": "قنبلة السم",
+        "type": "ability",
+        "img": "icons/consumables/potions/potion-jar-corked-labeled-poison-skull-green.webp",
+        "system": {
+          "description": "سحابة خضراء تبقى جولتين، وتؤذي من فيها 1d4 كل دور.",
+          "tags": "مستهلك، قنبلة، سم",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "circle",
+            "range": 40,
+            "size": 10,
+            "spareSelf": false
+          },
+          "steps": [
+            {
+              "kind": "zone",
+              "effect": {
+                "name": "داخل السم",
+                "img": "icons/magic/death/skull-poison-green.webp",
+                "rounds": 2,
+                "ticks": [
+                  {
+                    "kind": "damage",
+                    "amount": "1d4",
+                    "type": "سم"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "effects": []
+      },
+      {
+        "name": "ماء مبارك",
+        "type": "ability",
+        "img": "icons/consumables/potions/bottle-round-corked-blue.webp",
+        "system": {
+          "description": "قطرات من نبع محروس: ضرر نور على من ترميه بها.",
+          "tags": "مستهلك، قنبلة، نور",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 20
+          },
+          "check": {
+            "kind": "attack",
+            "skill": "الرماية",
+            "stat": "body",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "damage",
+              "when": "graze",
+              "amount": "2d6",
+              "type": "نور"
+            }
+          ]
+        },
+        "effects": []
+      },
+      {
+        "name": "كيس رمل",
+        "type": "ability",
+        "img": "icons/containers/bags/sack-simple-leather-tan.webp",
+        "system": {
+          "description": "حفنة في العين. ليست شريفة، لكنها تعمي جولة.",
+          "tags": "مستهلك، قنبلة",
+          "uses": {
+            "value": 3,
+            "max": 3,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "check": {
+            "kind": "attack",
+            "skill": "الخداع",
+            "stat": "soul",
+            "against": "mind"
+          },
+          "steps": [
+            {
+              "kind": "effect",
+              "when": "success",
+              "effect": {
+                "name": "أعمى",
+                "img": "icons/skills/wounds/injury-eyes-blood-red.webp",
+                "description": "لا يرى: يهاجم بعقوبة، و+2 لمن يهاجمه، و−4 على إدراكه.",
+                "status": "blind",
+                "timing": "end",
+                "mods": [
+                  {
+                    "kind": "edge",
+                    "key": "الهجوم",
+                    "value": -1
+                  },
+                  {
+                    "kind": "aimed",
+                    "value": 2
+                  },
+                  {
+                    "kind": "roll",
+                    "key": "الإدراك",
+                    "value": -4
+                  }
+                ],
+                "rounds": 1,
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ]
+        },
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "لفائف",
+    "color": "#4c3a6b",
+    "items": [
+      {
+        "name": "لفافة الشفاء",
+        "type": "ability",
+        "img": "icons/sundries/scrolls/scroll-bound-gold.webp",
+        "system": {
+          "description": "نور دافئ يشفي كل حليف ضمن عشر أقدام.",
+          "tags": "مستهلك، لفافة، سحر، شفاء",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "burst",
+            "size": 10,
+            "side": "allies",
+            "spareSelf": false
+          },
+          "steps": [
+            {
+              "kind": "heal",
+              "amount": "2d4 + 2"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "لفافة الانتقال",
+        "type": "ability",
+        "img": "icons/sundries/scrolls/scroll-bound-blue-white.webp",
+        "system": {
+          "description": "تختفي وتظهر على بعد ثلاثين قدمًا.",
+          "tags": "مستهلك، لفافة، سحر",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "point",
+            "range": 30
+          },
+          "steps": [
+            {
+              "kind": "travel",
+              "to": "self"
+            }
+          ]
+        },
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "أدوات ومستهلكات",
+    "color": "#2f5b41",
+    "items": [
+      {
+        "name": "ضمادات",
+        "type": "ability",
+        "img": "icons/commodities/cloth/cloth-green-folded.webp",
+        "system": {
+          "description": "نقاط قليلة، لكنها تكفي حتى يصل الطبيب.",
+          "tags": "مستهلك",
+          "uses": {
+            "value": 5,
+            "max": 5,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "check": {
+            "kind": "test",
+            "skill": "المعرفة",
+            "stat": "mind",
+            "dc": 10
+          },
+          "steps": [
+            {
+              "kind": "heal",
+              "when": "success",
+              "amount": "1d6 + [العقل]"
+            },
+            {
+              "kind": "heal",
+              "when": "failure",
+              "amount": "1"
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "دهان سام",
+        "type": "ability",
+        "img": "icons/consumables/potions/round-decorated-snake-green.webp",
+        "system": {
+          "description": "تمسح به سلاحك: 1d4 سم مع كل ضربة، لثلاث ضربات.",
+          "tags": "مستهلك",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "self"
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "effect",
+              "effect": {
+                "name": "سلاح مسموم",
+                "img": "icons/skills/toxins/poison-bottle-corked-fire-green.webp",
+                "description": "كل ضربة تزيد 1d4 سم، لثلاث ضربات.",
+                "hits": 3,
+                "ticks": [
+                  {
+                    "on": "hit",
+                    "who": "other",
+                    "kind": "damage",
+                    "amount": "1d4",
+                    "type": "سم"
+                  }
+                ]
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "دهان ناري",
+        "type": "ability",
+        "img": "icons/consumables/potions/bottle-round-corked-red.webp",
+        "system": {
+          "description": "يشتعل على النصل: 1d4 نار مع كل ضربة، لثلاث ضربات.",
+          "tags": "مستهلك",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "self"
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "effect",
+              "effect": {
+                "name": "سلاح مشتعل",
+                "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+                "description": "كل ضربة تزيد 1d4 نار، لثلاث ضربات.",
+                "hits": 3,
+                "ticks": [
+                  {
+                    "on": "hit",
+                    "who": "other",
+                    "kind": "damage",
+                    "amount": "1d4",
+                    "type": "نار"
+                  }
+                ]
+              }
+            }
+          ],
+          "motion": "auto"
+        },
+        "effects": []
+      },
+      {
+        "name": "أملاح الإفاقة",
+        "type": "ability",
+        "img": "icons/consumables/potions/vial-ornet-silver-black.webp",
+        "system": {
+          "description": "شمّة واحدة توقظ النائم والمغمى عليه والمصعوق.",
+          "tags": "مستهلك",
+          "uses": {
+            "value": 3,
+            "max": 3,
+            "reload": "free"
+          },
+          "target": {
+            "kind": "single",
+            "range": 5
+          },
+          "action": "bonus",
+          "steps": [
+            {
+              "kind": "remove",
+              "name": "نائم"
+            },
+            {
+              "kind": "remove",
+              "name": "مغمى عليه"
+            },
+            {
+              "kind": "remove",
+              "name": "مصعوق"
+            }
+          ]
+        },
+        "effects": []
+      },
+      {
+        "name": "بوق الحرب",
+        "type": "ability",
+        "img": "icons/commodities/treasure/horn-carved-banded.webp",
+        "system": {
+          "description": "صوته يجمع الصف: كل حليف ضمن ثلاثين قدمًا +1 على كل رمية جولتين. مرة لكل راحة طويلة.",
+          "tags": "غرض",
+          "uses": {
+            "value": 1,
+            "max": 1,
+            "rest": "long"
+          },
+          "target": {
+            "kind": "burst",
+            "size": 30,
+            "side": "allies",
+            "spareSelf": false
+          },
+          "steps": [
+            {
+              "kind": "effect",
+              "when": "always",
+              "effect": {
+                "name": "مبارك",
+                "img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
+                "description": "+1 على كل رمية لكل درجة.",
+                "status": "bless",
+                "timing": "end",
+                "stack": 3,
+                "rounds": 2,
+                "mods": [
+                  {
+                    "kind": "roll",
+                    "key": "",
+                    "value": 1
+                  }
+                ],
+                "shake": {
+                  "on": false
+                },
+                "level": 1
+              }
+            }
+          ]
+        },
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "تأثيرات",
+    "color": "#4c3a6b",
+    "items": [
+      {
+        "name": "مبتل",
+        "type": "effect",
+        "img": "icons/magic/water/barrier-ice-water-cube.webp",
+        "system": {
+          "description": "نصف الضرر من أي نار حتى يجف.",
+          "mods": [
+            {
+              "kind": "taken",
+              "key": "نار",
+              "value": 50
+            }
+          ]
+        }
+      },
+      {
+        "name": "مخدّر",
+        "type": "effect",
+        "img": "icons/magic/control/debuff-energy-hold-green.webp",
+        "system": {
+          "description": "إغماء هادئ. لا يتحرك ولا يستخدم قدراته حتى ينتهي.",
+          "rounds": 1,
+          "timing": "end",
+          "mods": [
+            {
+              "kind": "pace",
+              "value": 0
+            },
+            {
+              "kind": "ban",
+              "key": ""
+            }
+          ]
+        }
+      },
+      {
+        "name": "درء الضربة",
+        "type": "effect",
+        "img": "icons/magic/defensive/armor-stone-skin.webp",
+        "system": {
+          "description": "ينصّف الضربة التالية ثم يزول.",
+          "hits": 1,
+          "mods": [
+            {
+              "kind": "taken",
+              "key": "",
+              "value": 50
+            }
+          ]
+        }
+      },
+      {
+        "name": "غضب الجريح",
+        "type": "effect",
+        "img": "icons/magic/unholy/strike-beam-blood-red-purple.webp",
+        "system": {
+          "description": "ما دامت صحته عند ثلثها أو أقل يزيد ضرره إلى مرة ونصف.",
+          "gate": {
+            "resource": "health",
+            "percent": 33
+          },
+          "mods": [
+            {
+              "kind": "dealt",
+              "key": "",
+              "value": 150
+            }
+          ]
+        }
+      },
+      {
+        "name": "أشواك",
+        "type": "effect",
+        "img": "icons/magic/nature/root-vine-barrier-wall-brown.webp",
+        "system": {
+          "rounds": 5,
+          "ticks": [
+            {
+              "on": "hurt",
+              "who": "other",
+              "kind": "damage",
+              "amount": "1d4",
+              "type": "ثاقب"
+            }
+          ]
+        }
+      },
+      {
+        "name": "امتصاص الحياة",
+        "type": "effect",
+        "img": "icons/magic/unholy/hand-claw-glow-orange.webp",
+        "system": {
+          "rounds": 3,
+          "ticks": [
+            {
+              "on": "hit",
+              "kind": "heal",
+              "amount": "[الضرر] / 2"
+            }
+          ]
+        }
+      },
+      {
+        "name": "نهوض العنقاء",
+        "type": "effect",
+        "img": "icons/magic/fire/explosion-embers-evade-silhouette.webp",
+        "system": {
+          "ticks": [
+            {
+              "on": "down",
+              "kind": "heal",
+              "amount": "2d8 + 5"
+            },
+            {
+              "on": "down",
+              "kind": "remove"
+            }
+          ]
+        }
+      },
+      {
+        "name": "تضخم",
+        "type": "effect",
+        "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+        "system": {
+          "rounds": 10,
+          "look": {
+            "scale": 2
+          },
+          "mods": [
+            {
+              "kind": "stat",
+              "key": "الجسد",
+              "value": 2
+            },
+            {
+              "kind": "max",
+              "key": "الصحة",
+              "value": 10
+            }
+          ],
+          "ticks": [
+            {
+              "on": "apply",
+              "kind": "heal",
+              "amount": "10"
+            }
+          ]
+        }
+      },
+      {
+        "name": "حصانة من النار",
+        "type": "effect",
+        "img": "icons/magic/defensive/shield-barrier-flaming-diamond-orange.webp",
+        "system": {
+          "mods": [
+            {
+              "kind": "taken",
+              "key": "نار",
+              "value": 0
+            },
+            {
+              "kind": "immune",
+              "key": "احتراق"
+            }
+          ]
+        }
+      },
+      {
+        "name": "طايح",
+        "type": "effect",
+        "img": "icons/skills/wounds/injury-pain-body-orange.webp",
+        "system": {
+          "description": "على الأرض: نصف سرعته، و−2 على هجومه، و+2 لمن يهاجمه. يزول حين يقوم.",
+          "status": "prone",
+          "timing": "end",
+          "mods": [
+            {
+              "kind": "pace",
+              "value": 50,
+              "flat": true
+            },
+            {
+              "kind": "roll",
+              "key": "الهجوم",
+              "value": -2
+            },
+            {
+              "kind": "aimed",
+              "value": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "مغمى عليه",
+        "type": "effect",
+        "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+        "system": {
+          "description": "لا يتحرك ولا يفعل شيئًا، ومن يهاجمه له أفضليتان، واستجابته −4.",
+          "status": "unconscious",
+          "timing": "end",
+          "mods": [
+            {
+              "kind": "pace",
+              "value": 0,
+              "flat": true
+            },
+            {
+              "kind": "ban",
+              "key": ""
+            },
+            {
+              "kind": "exposed",
+              "value": 2
+            },
+            {
+              "kind": "roll",
+              "key": "الاستجابة",
+              "value": -4
+            }
+          ]
+        }
+      },
+      {
+        "name": "نائم",
+        "type": "effect",
+        "img": "icons/magic/control/sleep-bubble-purple.webp",
+        "system": {
+          "description": "كالمغمى عليه، لكن أي ضرر يوقظه.",
+          "status": "sleep",
+          "timing": "end",
+          "mods": [
+            {
+              "kind": "pace",
+              "value": 0,
+              "flat": true
+            },
+            {
+              "kind": "ban",
+              "key": ""
+            },
+            {
+              "kind": "exposed",
+              "value": 1
+            }
+          ],
+          "ticks": [
+            {
+              "on": "hurt",
+              "kind": "remove"
+            }
+          ]
+        }
+      },
+      {
+        "name": "مصعوق",
+        "type": "effect",
+        "img": "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+        "system": {
+          "description": "تضيع عليه جولته: لا حركة ولا قدرات.",
+          "status": "stun",
+          "timing": "end",
+          "rounds": 1,
+          "mods": [
+            {
+              "kind": "pace",
+              "value": 0,
+              "flat": true
+            },
+            {
+              "kind": "ban",
+              "key": ""
+            },
+            {
+              "kind": "exposed",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "مقيّد",
+        "type": "effect",
+        "img": "icons/magic/control/debuff-chains-ropes-blue.webp",
+        "system": {
+          "description": "لا يتحرك من مكانه: −2 على هجومه واستجابته، و+2 لمن يهاجمه. يحاول الإفلات كل دور، وكل درجة قيد يحتاج إفلاتًا.",
+          "status": "restrain",
+          "timing": "end",
+          "stack": 3,
+          "shake": {
+            "on": true,
+            "stat": "body",
+            "dc": 12
+          },
+          "mods": [
+            {
+              "kind": "pace",
+              "value": 0,
+              "flat": true
+            },
+            {
+              "kind": "aimed",
+              "value": 2,
+              "flat": true
+            },
+            {
+              "kind": "roll",
+              "key": "الهجوم",
+              "value": -2,
+              "flat": true
+            },
+            {
+              "kind": "roll",
+              "key": "الاستجابة",
+              "value": -2,
+              "flat": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "ممسوك",
+        "type": "effect",
+        "img": "icons/skills/melee/unarmed-punch-fist-blue.webp",
+        "system": {
+          "description": "عالق في مكانه. يحاول الإفلات كل دور، وكل درجة قبضة تحتاج إفلاتًا.",
+          "status": "grappled",
+          "timing": "end",
+          "stack": 3,
+          "shake": {
+            "on": true,
+            "stat": "body",
+            "dc": 12
+          },
+          "mods": [
+            {
+              "kind": "pace",
+              "value": 0,
+              "flat": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "بطيء",
+        "type": "effect",
+        "img": "icons/magic/control/debuff-chains-blue.webp",
+        "system": {
+          "description": "نصف سرعته، ثم ربعها، ثم لا يتحرك.",
+          "status": "slow",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "pace",
+              "value": 50,
+              "flat": true
+            },
+            {
+              "kind": "pace",
+              "value": 50,
+              "flat": true,
+              "at": 2
+            },
+            {
+              "kind": "pace",
+              "value": 0,
+              "flat": true,
+              "at": 3
+            }
+          ]
+        }
+      },
+      {
+        "name": "منهك",
+        "type": "effect",
+        "img": "icons/skills/wounds/injury-face-impact-orange.webp",
+        "system": {
+          "description": "لكل درجة: −1 على كل رمية، وعشر أقدام أقل، حتى يرتاح.",
+          "status": "tired",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "",
+              "value": -1
+            },
+            {
+              "kind": "speed",
+              "key": "",
+              "value": -10
+            }
+          ]
+        }
+      },
+      {
+        "name": "ارتجاج",
+        "type": "effect",
+        "img": "icons/skills/wounds/injury-face-impact-orange.webp",
+        "system": {
+          "description": "رأسه يدور: −2 على كل اختبارات العقل لكل درجة.",
+          "status": "concussion",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "اختبارات العقل",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "التواء",
+        "type": "effect",
+        "img": "icons/skills/wounds/injury-pain-body-orange.webp",
+        "system": {
+          "description": "مفصل لا يحمله. لكل درجة: عشر أقدام أقل، و−2 على كل اختبارات الجسد.",
+          "status": "sprain",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "speed",
+              "key": "",
+              "value": -10
+            },
+            {
+              "kind": "roll",
+              "key": "اختبارات الجسد",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "كدمة",
+        "type": "effect",
+        "img": "icons/skills/movement/arrow-down-pink.webp",
+        "system": {
+          "description": "−1 على كل رمية لكل درجة.",
+          "status": "bruise",
+          "timing": "end",
+          "stack": 20,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "",
+              "value": -1
+            }
+          ]
+        }
+      },
+      {
+        "name": "أعمى",
+        "type": "effect",
+        "img": "icons/skills/wounds/injury-eyes-blood-red.webp",
+        "system": {
+          "description": "لا يرى: يهاجم بعقوبة، و+2 لمن يهاجمه، و−4 على إدراكه.",
+          "status": "blind",
+          "timing": "end",
+          "mods": [
+            {
+              "kind": "edge",
+              "key": "الهجوم",
+              "value": -1
+            },
+            {
+              "kind": "aimed",
+              "value": 2
+            },
+            {
+              "kind": "roll",
+              "key": "الإدراك",
+              "value": -4
+            }
+          ]
+        }
+      },
+      {
+        "name": "أصم",
+        "type": "effect",
+        "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+        "system": {
+          "description": "لا يسمع: −2 على إدراكه.",
+          "status": "deaf",
+          "timing": "end",
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "الإدراك",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "مخفي",
+        "type": "effect",
+        "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+        "system": {
+          "description": "لا يراه أحد: يهاجم بأفضلية، ومن يهاجمه بعقوبة، و+4 على تخفيه. ينكشف إذا ضرب.",
+          "status": "invisible",
+          "timing": "end",
+          "look": {
+            "alpha": 0.4
+          },
+          "mods": [
+            {
+              "kind": "edge",
+              "key": "الهجوم",
+              "value": 1
+            },
+            {
+              "kind": "exposed",
+              "value": -1
+            },
+            {
+              "kind": "roll",
+              "key": "التخفي",
+              "value": 4
+            }
+          ],
+          "ticks": [
+            {
+              "on": "hit",
+              "kind": "remove"
+            }
+          ]
+        }
+      },
+      {
+        "name": "خائف",
+        "type": "effect",
+        "img": "icons/magic/control/fear-fright-monster-purple-blue.webp",
+        "system": {
+          "description": "−1 على كل رمية لكل درجة، ونصف سرعته. الثالثة: يتجمد فلا يقوى على أي فعل. يحاول أن يتماسك كل دور.",
+          "status": "fear",
+          "timing": "end",
+          "stack": 3,
+          "shake": {
+            "on": true,
+            "stat": "soul",
+            "dc": 12
+          },
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "",
+              "value": -1
+            },
+            {
+              "kind": "pace",
+              "value": 50,
+              "flat": true
+            },
+            {
+              "kind": "ban",
+              "key": "فعل",
+              "at": 3
+            }
+          ]
+        }
+      },
+      {
+        "name": "مرتبك",
+        "type": "effect",
+        "img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
+        "system": {
+          "description": "−2 على كل رمية لكل درجة. يحاول أن يفيق كل دور.",
+          "status": "confused",
+          "timing": "end",
+          "stack": 3,
+          "shake": {
+            "on": true,
+            "stat": "soul",
+            "dc": 12
+          },
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "مفتون",
+        "type": "effect",
+        "img": "icons/magic/control/mouth-smile-deception-purple.webp",
+        "system": {
+          "description": "لا يرفع يده على من فتنه: −4 على حدسه، و−2 على عزيمته. يحاول أن يفيق كل دور.",
+          "status": "charmed",
+          "timing": "end",
+          "shake": {
+            "on": true,
+            "stat": "soul",
+            "dc": 12
+          },
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "الحدس",
+              "value": -4
+            },
+            {
+              "kind": "roll",
+              "key": "العزيمة",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "مشتت",
+        "type": "effect",
+        "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+        "system": {
+          "description": "لا ردة له. الدرجة الثانية: و−2 على هجومه. الثالثة: و−1 على كل رمية.",
+          "status": "daze",
+          "timing": "end",
+          "stack": 3,
+          "rounds": 1,
+          "mods": [
+            {
+              "kind": "ban",
+              "key": "ردة"
+            },
+            {
+              "kind": "roll",
+              "key": "الهجوم",
+              "value": -2,
+              "at": 2,
+              "flat": true
+            },
+            {
+              "kind": "roll",
+              "key": "",
+              "value": -1,
+              "at": 3,
+              "flat": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "مجفل",
+        "type": "effect",
+        "img": "icons/magic/control/fear-fright-mask-orange.webp",
+        "system": {
+          "description": "يجفل من كل شيء: −2 على الاستجابة لكل درجة.",
+          "status": "startle",
+          "timing": "end",
+          "stack": 3,
+          "rounds": 2,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "الاستجابة",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "منهار",
+        "type": "effect",
+        "img": "icons/magic/control/control-influence-puppet.webp",
+        "system": {
+          "description": "يداه ترتجفان ولا يقوى على أي فعل. تبقى له الحركة والنفل.",
+          "status": "collapse",
+          "timing": "end",
+          "mods": [
+            {
+              "kind": "ban",
+              "key": "فعل"
+            }
+          ]
+        }
+      },
+      {
+        "name": "هلاوس",
+        "type": "effect",
+        "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+        "system": {
+          "description": "يرى ويسمع ما ليس هناك: −2 على الإدراك لكل درجة.",
+          "status": "visions",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "الإدراك",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "وسواس",
+        "type": "effect",
+        "img": "icons/magic/unholy/silhouette-robe-evil-power.webp",
+        "system": {
+          "description": "−1 على دفاعاته الثلاثة لكل درجة.",
+          "status": "dread",
+          "timing": "end",
+          "stack": 20,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "الإنقاذ",
+              "value": -1
+            }
+          ]
+        }
+      },
+      {
+        "name": "ريبة",
+        "type": "effect",
+        "img": "icons/magic/control/mouth-smile-deception-purple.webp",
+        "system": {
+          "description": "الكل يريد أذيته: −2 على كل اختبارات الروح لكل درجة.",
+          "status": "distrust",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "اختبارات الروح",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "أرق",
+        "type": "effect",
+        "img": "icons/magic/control/fear-fright-white.webp",
+        "system": {
+          "description": "لا نوم يريحه: أقصى صحته أقل بخمس لكل درجة.",
+          "status": "sleepless",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "max",
+              "key": "الصحة",
+              "value": -5
+            }
+          ]
+        }
+      },
+      {
+        "name": "تآكل",
+        "type": "effect",
+        "img": "icons/magic/control/debuff-energy-hold-pink.webp",
+        "system": {
+          "description": "شيء منه لا يعود: أقصى رشده أقل بثلاث لكل درجة.",
+          "status": "erosion",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "max",
+              "key": "الرشد",
+              "value": -3
+            }
+          ]
+        }
+      },
+      {
+        "name": "احتراق",
+        "type": "effect",
+        "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+        "system": {
+          "description": "نار تأكله كل دور حتى تنطفئ: 1d6 لكل درجة.",
+          "status": "burning",
+          "timing": "start",
+          "stack": 10,
+          "rounds": 3,
+          "look": {
+            "light": 10,
+            "color": "#ff8a3c"
+          },
+          "shake": {
+            "on": true,
+            "stat": "mind",
+            "dc": 12
+          },
+          "ticks": [
+            {
+              "on": "turn",
+              "kind": "damage",
+              "amount": "1d6",
+              "type": "نار"
+            }
+          ]
+        }
+      },
+      {
+        "name": "نزيف",
+        "type": "effect",
+        "img": "icons/skills/wounds/injury-triple-slash-bleed.webp",
+        "system": {
+          "description": "يخسر 1d6 لكل درجة في نهاية كل دور، حتى يُضمَّد أو يستعيد شيئًا من صحته.",
+          "status": "bleeding",
+          "timing": "end",
+          "stack": 10,
+          "shake": {
+            "on": true,
+            "stat": "body",
+            "dc": 12
+          },
+          "ticks": [
+            {
+              "on": "turn",
+              "kind": "damage",
+              "amount": "1d6"
+            }
+          ]
+        }
+      },
+      {
+        "name": "مسموم",
+        "type": "effect",
+        "img": "icons/magic/death/skull-poison-green.webp",
+        "system": {
+          "description": "سم يسري: 1d4 لكل درجة، و−2 على الهجوم.",
+          "status": "poison",
+          "timing": "start",
+          "stack": 10,
+          "rounds": 3,
+          "shake": {
+            "on": true,
+            "stat": "body",
+            "dc": 12
+          },
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "الهجوم",
+              "value": -2,
+              "flat": true
+            }
+          ],
+          "ticks": [
+            {
+              "on": "turn",
+              "kind": "damage",
+              "amount": "1d4",
+              "type": "سم"
+            }
+          ]
+        }
+      },
+      {
+        "name": "متجمد",
+        "type": "effect",
+        "img": "icons/magic/water/barrier-ice-water-cube.webp",
+        "system": {
+          "description": "صقيع يؤلمه 1d4 لكل درجة، ونصف سرعته.",
+          "status": "frozen",
+          "timing": "start",
+          "stack": 10,
+          "rounds": 2,
+          "mods": [
+            {
+              "kind": "pace",
+              "value": 50,
+              "flat": true
+            }
+          ],
+          "ticks": [
+            {
+              "on": "turn",
+              "kind": "damage",
+              "amount": "1d4",
+              "type": "برد"
+            }
+          ]
+        }
+      },
+      {
+        "name": "تسرّب",
+        "type": "effect",
+        "img": "icons/magic/water/wave-water-blue.webp",
+        "system": {
+          "description": "يخسر 1d4 مانا لكل درجة في نهاية كل دور، حتى يُسد الشق أو يستعيد شيئًا من ماناه.",
+          "status": "leak",
+          "timing": "end",
+          "stack": 10,
+          "ticks": [
+            {
+              "on": "turn",
+              "kind": "lose",
+              "amount": "1d4",
+              "resource": "mana"
+            }
+          ]
+        }
+      },
+      {
+        "name": "صامت",
+        "type": "effect",
+        "img": "icons/magic/control/debuff-chains-ropes-blue.webp",
+        "system": {
+          "description": "لا يخرج منه سحر: لا يستخدم ما وسمه «سحر».",
+          "status": "silence",
+          "timing": "end",
+          "mods": [
+            {
+              "kind": "ban",
+              "key": "سحر"
+            }
+          ]
+        }
+      },
+      {
+        "name": "ثقل",
+        "type": "effect",
+        "img": "icons/magic/control/debuff-chains-blue.webp",
+        "system": {
+          "description": "كل سحر يكلفه نقطة زيادة لكل درجة.",
+          "status": "burden",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "cost",
+              "key": "سحر",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "اضطراب",
+        "type": "effect",
+        "img": "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+        "system": {
+          "description": "المانا لا تطيعه: −2 على كل هجوم بالسحر لكل درجة.",
+          "status": "unsteady",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "سحر",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "صدع",
+        "type": "effect",
+        "img": "icons/magic/lightning/orb-ball-spiral-blue.webp",
+        "system": {
+          "description": "−1 على ضرر كل سحر يلقيه لكل درجة.",
+          "status": "hairline",
+          "timing": "end",
+          "stack": 20,
+          "mods": [
+            {
+              "kind": "extra",
+              "key": "سحر",
+              "value": -1
+            }
+          ]
+        }
+      },
+      {
+        "name": "خفوت",
+        "type": "effect",
+        "img": "icons/magic/unholy/orb-glowing-purple.webp",
+        "system": {
+          "description": "أقصى ماناه أقل بثلاث لكل درجة.",
+          "status": "dull",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "max",
+              "key": "المانا",
+              "value": -3
+            }
+          ]
+        }
+      },
+      {
+        "name": "توهّج",
+        "type": "effect",
+        "img": "icons/magic/light/explosion-star-blue.webp",
+        "system": {
+          "description": "الشقوق تلمع في جلده: يضيء ما حوله، و−4 على التخفي.",
+          "status": "flare",
+          "timing": "end",
+          "look": {
+            "light": 20,
+            "color": "#7fd0ff"
+          },
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "التخفي",
+              "value": -4
+            }
+          ]
+        }
+      },
+      {
+        "name": "هشاشة سحرية",
+        "type": "effect",
+        "img": "icons/magic/fire/explosion-embers-evade-silhouette.webp",
+        "system": {
+          "description": "جسده لا يصد السحر: يزيد الضرر السحري عليه نصفًا لكل درجة.",
+          "status": "frail",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "taken",
+              "key": "سحر",
+              "value": 150
+            }
+          ]
+        }
+      },
+      {
+        "name": "يتعافى",
+        "type": "effect",
+        "img": "icons/magic/life/heart-cross-green.webp",
+        "system": {
+          "description": "يستعيد 1d6 من صحته لكل درجة، كل دور.",
+          "status": "regen",
+          "timing": "start",
+          "stack": 10,
+          "rounds": 3,
+          "ticks": [
+            {
+              "on": "turn",
+              "kind": "heal",
+              "amount": "1d6"
+            }
+          ]
+        }
+      },
+      {
+        "name": "مبارك",
+        "type": "effect",
+        "img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
+        "system": {
+          "description": "+1 على كل رمية لكل درجة.",
+          "status": "bless",
+          "timing": "end",
+          "stack": 3,
+          "rounds": 3,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "متأهب",
+        "type": "effect",
+        "img": "icons/magic/defensive/barrier-shield-dome-deflect-teal.webp",
+        "system": {
+          "description": "−2 لكل من يهاجمه، و+2 على استجابته، حتى نهاية دوره القادم.",
+          "status": "dodge",
+          "timing": "end",
+          "rounds": 1,
+          "mods": [
+            {
+              "kind": "aimed",
+              "value": -2
+            },
+            {
+              "kind": "roll",
+              "key": "الاستجابة",
+              "value": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "محمي",
+        "type": "effect",
+        "img": "icons/magic/defensive/armor-stone-skin.webp",
+        "system": {
+          "description": "نصف الضرر من كل شيء، وكل درجة تنصّف ما بقي.",
+          "status": "guard",
+          "timing": "end",
+          "stack": 3,
+          "rounds": 2,
+          "mods": [
+            {
+              "kind": "taken",
+              "key": "",
+              "value": 50,
+              "at": 1,
+              "flat": true
+            },
+            {
+              "kind": "taken",
+              "key": "",
+              "value": 50,
+              "at": 2,
+              "flat": true
+            },
+            {
+              "kind": "taken",
+              "key": "",
+              "value": 50,
+              "at": 3,
+              "flat": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "مسرع",
+        "type": "effect",
+        "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+        "system": {
+          "description": "ضعف سرعته، وتزيد مرة لكل درجة، و+2 على استجابته.",
+          "status": "haste",
+          "timing": "end",
+          "stack": 3,
+          "rounds": 3,
+          "mods": [
+            {
+              "kind": "pace",
+              "key": "",
+              "value": 200
+            },
+            {
+              "kind": "roll",
+              "key": "الاستجابة",
+              "value": 2,
+              "flat": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "غاضب",
+        "type": "effect",
+        "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+        "system": {
+          "description": "لا يرى إلا الدم: ضرره +2 لكل درجة، ولا يحمي نفسه، فلمن يهاجمه +2.",
+          "status": "rage",
+          "timing": "end",
+          "stack": 10,
+          "rounds": 3,
+          "mods": [
+            {
+              "kind": "extra",
+              "key": "",
+              "value": 2
+            },
+            {
+              "kind": "aimed",
+              "value": 2,
+              "flat": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "ملعون",
+        "type": "effect",
+        "img": "icons/magic/control/debuff-energy-hold-pink.webp",
+        "system": {
+          "description": "−1 على كل رمية لكل درجة، حتى تُفك اللعنة.",
+          "status": "curse",
+          "timing": "end",
+          "stack": 3,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "",
+              "value": -1
+            }
+          ]
+        }
+      },
+      {
+        "name": "مترنح",
+        "type": "effect",
+        "img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
+        "system": {
+          "description": "لا يثبت على قدميه: −2 على كل هجوم لكل درجة.",
+          "status": "stagger",
+          "timing": "end",
+          "stack": 3,
+          "rounds": 2,
+          "mods": [
+            {
+              "kind": "roll",
+              "key": "الهجوم",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "مكشوف",
+        "type": "effect",
+        "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
+        "system": {
+          "description": "+2 لمن يهاجمه لكل درجة.",
+          "status": "target",
+          "timing": "end",
+          "stack": 3,
+          "rounds": 2,
+          "mods": [
+            {
+              "kind": "aimed",
+              "value": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "ضعيف",
+        "type": "effect",
+        "img": "icons/magic/control/debuff-energy-hold-pink.webp",
+        "system": {
+          "description": "−2 على كل ضرر يسببه لكل درجة، بحد أدنى صفر.",
+          "status": "weak",
+          "timing": "end",
+          "stack": 10,
+          "rounds": 2,
+          "mods": [
+            {
+              "kind": "extra",
+              "key": "",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "هش",
+        "type": "effect",
+        "img": "icons/skills/melee/shield-damaged-broken-gold.webp",
+        "system": {
+          "description": "يزيد الضرر عليه نصفًا لكل درجة.",
+          "status": "corrode",
+          "timing": "end",
+          "stack": 3,
+          "rounds": 2,
+          "mods": [
+            {
+              "kind": "taken",
+              "key": "",
+              "value": 150
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "حزم المهارات",
+    "color": "#2f5b41",
+    "items": [
+      {
+        "name": "المهارات الأساسية",
+        "type": "skillPack",
+        "img": "icons/sundries/books/book-red-square.webp",
+        "system": {
+          "skills": [
+            {
+              "name": "الجسامة",
+              "stat": "body"
+            },
+            {
+              "name": "التخفي",
+              "stat": "body"
+            },
+            {
+              "name": "الرماية",
+              "stat": "body"
+            },
+            {
+              "name": "اختلاس",
+              "stat": "body"
+            },
+            {
+              "name": "الاشتباك",
+              "stat": "body"
+            },
+            {
+              "name": "السيافة",
+              "stat": "body"
+            },
+            {
+              "name": "الإقناع",
+              "stat": "soul"
+            },
+            {
+              "name": "الخداع",
+              "stat": "soul"
+            },
+            {
+              "name": "الترهيب",
+              "stat": "soul"
+            },
+            {
+              "name": "الحدس",
+              "stat": "soul"
+            },
+            {
+              "name": "السحر",
+              "stat": "mind"
+            },
+            {
+              "name": "الإدراك",
+              "stat": "mind"
+            },
+            {
+              "name": "المعرفة",
+              "stat": "mind"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

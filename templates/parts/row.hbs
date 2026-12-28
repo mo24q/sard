@@ -1,0 +1,15 @@
+<article class="entry draggable {{action}}{{#if blocked}} blocked{{/if}}{{#if spent}} spent{{/if}}{{#if passive}} passive{{/if}}{{#if off}} stowed{{/if}}" data-id="{{id}}" data-item-id="{{id}}">
+  <button type="button" class="entry-main" {{#if passive}}data-action="open"{{else}}data-action="use"{{/if}} data-tip="{{id}}">
+    <span class="slot"><img src="{{img}}" alt="" draggable="false">{{#if wait}}<b class="wait">{{wait}}</b>{{/if}}</span>
+    <span class="entry-text"><b>{{name}}</b>
+      <small>{{#each costs}}<span class="cost {{resource}}">{{amount}}</span>{{/each}}{{#if gist}}<span class="gist {{gist.kind}}">{{{gist.text}}} {{gist.type}}</span>{{/if}}{{#if uses}}<span>{{uses.value}} من {{uses.max}}</span>{{/if}}</small></span>
+  </button>
+  <span class="entry-tools">
+    {{#if opens}}{{#if @root.gm}}<button type="button" class="pill" data-action="knows" data-tooltip="اختر ما يعرفه، وما يتقنه">ما يعرفه</button>{{/if}}{{/if}}
+    {{#unless passive}}{{> "systems/sard/templates/parts/tick.hbs"}}{{/unless}}
+    {{#if switchable}}<button type="button" class="pill{{#unless off}} on{{/unless}}" data-action="equip" data-tooltip="{{#if off}}شغّل أثرها الدائم{{else}}أوقف أثرها الدائم{{/if}}">{{#if off}}معطّلة{{else}}مفعّلة{{/if}}</button>{{/if}}
+    {{#if canReload}}<button type="button" class="pill" data-action="reload" data-tooltip="يعيد الرصيد وينهي الانتظار ({{reloadLabel}})">تجديد</button>{{/if}}
+    <button type="button" class="glyph" data-action="open" aria-label="تعديل {{name}}"><i class="fa-solid fa-pen-nib"></i></button>
+    {{#if @root.editing}}<button type="button" class="glyph danger" data-action="remove" aria-label="حذف {{name}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
+  </span>
+</article>

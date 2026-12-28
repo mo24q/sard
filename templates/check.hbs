@@ -1,0 +1,5 @@
+<div class="sard sard-card" dir="rtl">
+  <header><img src="{{img}}" alt=""><div><h3>{{name}}</h3><p>رمية {{label}}</p></div></header>
+  {{> "systems/sard/templates/parts/check.hbs"}}
+  {{#if canMark}}<button type="button" class="link" data-sard-mark><i class="fa-solid fa-check"></i> نجح؟ ضع علامة على {{label}}</button>{{/if}}
+</div>

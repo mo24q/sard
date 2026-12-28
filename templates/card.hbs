@@ -1,0 +1,25 @@
+<div class="sard sard-card{{#if undone}} undone{{/if}}" dir="rtl">
+  <header><img src="{{img}}" alt=""><div><h3>{{name}}</h3><p>{{actorName}}{{#if originName}}، من {{originName}}{{/if}}{{#each notes}} · {{this}}{{/each}}</p></div></header>
+  {{#if description}}<p class="description">{{description}}</p>{{/if}}
+  {{#if test}}{{> "systems/sard/templates/parts/check.hbs" check=test}}{{/if}}
+  {{#each lines}}{{> "systems/sard/templates/parts/line.hbs"}}{{/each}}
+  {{#if gains}}{{#unless undone}}{{> "systems/sard/templates/parts/gains.hbs" index=""}}{{/unless}}{{/if}}
+  {{#each targets}}
+  <section class="{{#if done}}done{{/if}}">
+    {{#if open}}{{#if attempt}}<h4>الضربة {{attempt}}</h4>{{/if}}{{#if share}}<p class="description">{{share}} حصص توزَّع كما تشاء، والأرقام لها كلها</p>{{/if}}
+    {{else}}<h4><img src="{{img}}" alt=""> {{name}}{{#if attempt}} ({{attempt}}){{/if}}{{#if share}} × {{share}}{{/if}}</h4>{{/if}}
+    {{#if roll}}{{> "systems/sard/templates/parts/check.hbs" check=roll}}{{/if}}
+    {{#each lines}}{{> "systems/sard/templates/parts/line.hbs"}}{{/each}}
+    {{#unless ../undone}}
+    {{#if gains}}{{> "systems/sard/templates/parts/gains.hbs" index=@index}}{{/if}}
+    {{#if wait}}<p class="waiting">رميته بيده</p><button type="button" class="primary" data-sard="roll" data-index="{{@index}}">ارم</button>{{/if}}
+    {{#unless answered}}{{#if reactions}}<div class="replies"><small>يستطيع الرد على هذه الضربة</small>{{#each reactions}}<button type="button" class="reply" data-sard="react" data-index="{{@../index}}" data-item="{{id}}"{{#if open}} data-open="1"{{/if}}><img src="{{img}}" alt="">{{name}}</button>{{/each}}</div>{{/if}}
+    {{#each helpers}}<div class="replies"><small>{{name}} يستطيع أن يحميه</small>{{#each reactions}}<button type="button" class="reply" data-sard="react" data-index="{{@../../index}}" data-helper="{{@../index}}" data-item="{{id}}"{{#if open}} data-open="1"{{/if}}><img src="{{img}}" alt="">{{name}}</button>{{/each}}</div>{{/each}}{{/unless}}
+    {{/unless}}
+  </section>
+  {{else}}{{#if ability}}{{#unless lines}}<p class="line">لم تصب أحدًا</p>{{/unless}}{{/if}}{{/each}}
+  {{#if broken}}<p class="line warn broken"><span><i class="fa-solid fa-link-slash"></i> أبطلها {{broken}}، وذهبت ماناها</span></p>
+  {{else}}{{#unless undone}}{{#each counters}}{{#unless answered}}<div class="replies"><small>{{name}} يستطيع أن يرد على هذا السحر</small>{{#each reactions}}<button type="button" class="reply" data-sard="counter" data-index="{{@../index}}" data-item="{{id}}"><img src="{{img}}" alt="">{{name}}</button>{{/each}}</div>{{/unless}}{{/each}}{{/unless}}{{/if}}
+  {{#each conflicts}}<p class="line warn">{{this}}</p>{{/each}}
+  {{#if undone}}<p class="waiting">تراجع الراوي عن هذه البطاقة</p>{{else}}<button type="button" class="link" data-sard="undo">تراجع</button>{{/if}}
+</div>

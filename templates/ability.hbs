@@ -1,0 +1,163 @@
+<div class="sheet craft" dir="rtl">
+  <aside class="craft-side">
+    <button type="button" class="arch" data-action="image" aria-label="تغيير الصورة"><img src="{{img}}" alt=""></button>
+    <h4>كما تظهر للاعبين</h4>
+    {{{preview}}}
+  </aside>
+  <main class="craft-main">
+    <header class="craft-head">
+      <input type="text" class="title" name="name" value="{{name}}" aria-label="اسم القدرة">
+      <select name="system.action" aria-label="نوع الفعل">{{selectOptions D.ACTIONS selected=system.action}}</select>
+    </header>
+    <nav class="hero-tabs">{{#each tabs}}<button type="button" class="{{#if active}}active{{/if}}" data-action="page" data-page="{{id}}">{{label}}{{#if count}} <small>{{count}}</small>{{/if}}</button>{{/each}}</nav>
+    <div class="craft-page scroll">
+  {{#if presets}}
+  <section class="block presets"><h2>ابدأ من قالب</h2><div>{{#each presets}}<button type="button" data-action="preset" data-index="{{@index}}"><img src="{{img}}" alt=""><span>{{name}}</span></button>{{/each}}</div></section>
+  {{/if}}
+  {{#if (eq tab "what")}}
+  <section class="block"><h2>الوسوم</h2>
+    <div class="tag-bar">{{#each tags}}<span class="tag on">{{this}}{{#if @root.editable}}<button type="button" data-action="dropTag" data-tag="{{this}}" aria-label="إزالة {{this}}">×</button>{{/if}}</span>{{/each}}
+      {{#if editable}}<input type="text" data-new-tag list="{{uid}}-tags" placeholder="أضف وسمًا: سلاح، سحر…" aria-label="وسم جديد">{{/if}}</div>
+    <p class="hint">الوسم كلمة من اختيارك. تُجمع القدرات به في ورقة الشخصية.</p>
+  </section>
+  <section class="block"><h2>الوصف</h2><textarea name="system.description" placeholder="ماذا يرى اللاعبون حين تُستخدم؟" aria-label="الوصف">{{system.description}}</textarea></section>
+  {{#if (eq system.weave.mode "spell")}}<section class="block"><h2>من أين جاءت؟</h2><p>منسوجة من غائرة «{{system.weave.rune}}» وإيماءة «{{system.weave.gesture}}»{{#each system.weave.inflections}} و«{{this}}»{{/each}}، بشدة {{system.weave.power}}.</p>
+    <p class="hint">يُعاد نسجها إذا تغير جزء منها عند صاحبها، فتضيع تعديلاتك عليها. إن أردت أن تعدلها بيدك فافصلها أولًا.</p>
+    {{#if editable}}<div class="tag-bar"><button type="button" class="pill" data-action="unweave"><i class="fa-solid fa-link-slash"></i> افصلها عن أجزائها</button></div>{{/if}}</section>
+  {{else if (eq system.weave.mode "form")}}<section class="block"><h2>من أين جاءت؟</h2><p>من فن «{{system.weave.art}}» وتقنية «{{system.weave.technique}}»{{#if system.weave.arm}} بـ «{{system.weave.arm}}»{{/if}}{{#each system.weave.inflections}} و«{{this}}»{{/each}}، بشدة {{system.weave.power}}.</p>
+    <p class="hint">تتبع سلاحها وأجزاءها إذا تغيرت عند صاحبها، فتضيع تعديلاتك عليها. إن أردت أن تعدلها بيدك فافصلها أولًا.</p>
+    {{#if editable}}<div class="tag-bar"><button type="button" class="pill" data-action="unweave"><i class="fa-solid fa-link-slash"></i> افصلها عن أجزائها</button></div>{{/if}}</section>
+  {{else if drills}}<section class="block"><p>تفتح نافذة الفنون: يختار صاحبها فنه وسلاحه وتقنيته كل مرة.</p></section>
+  {{else}}<section class="block"><label class="check"><input type="checkbox" data-weave {{checked opens}}> تفتح نافذة الإلقاء، فينسج صاحبها التعويذة من غوائره كل مرة</label></section>{{/if}}
+  {{#if show.reaction}}<section class="block"><h2>الردة</h2><div class="fields"><label class="grow">متى تُستخدم؟ <select name="system.trigger">{{selectOptions D.TRIGGERS selected=system.trigger}}</select></label></div></section>{{/if}}
+  {{else if (eq tab "how")}}
+  <section class="block"><h2>التكلفة والتجدد</h2>
+    <div class="fields">
+      <label>السعة <input type="text" inputmode="numeric" class="num" data-min="0" name="system.uses.max" value="{{system.uses.max}}"><small>صفر بلا حد</small></label>
+      {{#if system.uses.max}}<label>المتاح <input type="text" inputmode="numeric" class="num" data-min="0" name="system.uses.value" value="{{system.uses.value}}"></label>
+      <label>تُجدد بـ <select name="system.uses.reload">{{selectOptions D.ACTIONS selected=system.uses.reload}}</select></label>
+      <label>تعود مع <select name="system.uses.rest">{{selectOptions D.RESTS selected=system.uses.rest}}</select></label>{{/if}}
+      <label>أدوار الانتظار <input type="text" inputmode="numeric" class="num" data-min="0" name="system.cooldown.rounds" value="{{system.cooldown.rounds}}"></label>
+      <label>ثمن الاستمرار <input type="text" inputmode="numeric" class="num" data-min="0" name="system.upkeep" value="{{system.upkeep}}"><small>مانا أول كل دور ما دام أثرها قائمًا</small></label>
+    </div>
+    <div class="rows"><header><h4>من الموارد</h4>{{#if editable}}<button type="button" class="link" data-action="addRow" data-path="system.costs">+ تكلفة</button>{{/if}}</header>
+      {{#each system.costs}}<div class="row"><input type="text" inputmode="numeric" class="num" data-min="0" name="system.costs.{{@index}}.amount" value="{{amount}}" aria-label="المقدار">
+        <select name="system.costs.{{@index}}.resource" aria-label="المورد">{{selectOptions @root.resourceNames selected=resource}}</select>
+        {{#if @root.show.distance}}<span>لكل</span><input type="text" inputmode="numeric" class="num" data-min="0" name="system.costs.{{@index}}.per" value="{{per}}" aria-label="لكل مسافة" data-tooltip="صفر يعني تكلفة ثابتة، و10 تعني لكل 10 من طول المسار">{{/if}}
+        {{#if @root.system.options}}<select name="system.costs.{{@index}}.option" aria-label="الخيار">{{selectOptions @root.optionChoices selected=option}}</select>{{/if}}
+        {{#if @root.editable}}<button type="button" class="icon" data-action="dropRow" data-path="system.costs" data-index="{{@index}}" aria-label="حذف">×</button>{{/if}}</div>{{/each}}
+    </div>
+  </section>
+
+  <section class="block"><h2>من يتأثر؟</h2>
+    <div class="fields">
+      <label class="grow">الاستهداف <select name="system.target.kind">{{selectOptions D.TARGETS selected=system.target.kind}}</select></label>
+      {{#if show.range}}<label>المدى <input type="text" inputmode="numeric" class="num" data-min="0" name="system.target.range" value="{{system.target.range}}"><small>صفر بلا حد</small></label>{{/if}}
+      {{#if show.count}}<label>طلقات تُوزع <input type="text" inputmode="numeric" class="num" data-min="0" name="system.target.split" value="{{system.target.split}}"><small>صفر بلا توزيع</small></label>
+      <label>أقصى عدد <input type="text" inputmode="numeric" class="num" data-min="1" name="system.target.count" value="{{system.target.count}}"></label>{{/if}}
+      {{#if show.size}}<label>{{#if show.round}}نصف القطر{{else}}الطول{{/if}} <input type="text" inputmode="numeric" class="num" data-min="0" name="system.target.size" value="{{system.target.size}}"></label>{{/if}}
+      {{#if show.angle}}<label>الزاوية <input type="text" inputmode="numeric" class="num" data-min="1" name="system.target.angle" value="{{system.target.angle}}"></label>{{/if}}
+      {{#if show.width}}<label>العرض <input type="text" inputmode="numeric" class="num" data-min="0" name="system.target.width" value="{{system.target.width}}"></label>{{/if}}
+      {{#if show.spare}}<label>تصيب <select name="system.target.side">{{selectOptions D.SIDES selected=system.target.side}}</select></label><label class="check"><input type="checkbox" name="system.target.spareSelf" {{checked system.target.spareSelf}}> لا تصيب المستخدم</label>{{/if}}
+    </div>
+  </section>
+
+  <section class="block"><h2>ماذا نرمي؟</h2>
+    <div class="fields">
+      <label class="grow">الرمية <select name="system.check.kind">{{selectOptions D.CHECKS selected=system.check.kind}}</select></label>
+      {{#if show.strikes}}<label>يُضاف للضرر نصف <select name="system.check.stat">{{selectOptions stats selected=system.check.stat}}</select></label>{{/if}}
+      {{#if show.check}}
+      <label>المهارة <input type="text" name="system.check.skill" value="{{system.check.skill}}" list="{{uid}}-skills" placeholder="فارغ يعني السمة"></label>
+      <label>وإن غابت فنصف <select name="system.check.stat">{{selectOptions stats selected=system.check.stat}}</select></label>
+      {{#if show.against}}<label>ضد 10 + <select name="system.check.against">{{selectOptions D.AGAINST selected=system.check.against}}</select><small>ولغير الأبطال: الجسد أو العقل أو الروح</small></label>{{/if}}
+      {{#if show.dc}}<label>الصعوبة <input type="text" inputmode="numeric" class="num" data-min="0" name="system.check.dc" value="{{system.check.dc}}"></label>{{/if}}
+      {{#if show.times}}<label>عدد الهجمات <input type="text" inputmode="numeric" class="num" data-min="1" name="system.check.times" value="{{system.check.times}}"></label>{{/if}}
+      <label>زيادة أو نقص <input type="text" inputmode="numeric" class="num" data-min="-20" name="system.check.aim" value="{{system.check.aim}}"><small>رقم يُضاف للرمية</small></label>
+      <label>أفضلية أو عقوبة <input type="text" inputmode="numeric" class="num" data-min="-4" name="system.check.edge" value="{{system.check.edge}}"><small>السالب عقوبة، لصاحبها</small></label>
+      {{#if show.fixable}}<label class="check"><input type="checkbox" name="system.check.fixed" {{checked system.check.fixed}}> صعوبة ثابتة</label>{{/if}}
+      {{/if}}
+    </div>
+  </section>
+
+  <section class="block"><h2>هل يستطيع الخصم أن يرد؟</h2><div class="fields">
+    <label class="check"><input type="checkbox" name="system.quiet" {{checked system.quiet}}> لا يرد عليها من أصابته</label>
+    <label class="check"><input type="checkbox" name="system.safe" {{checked system.safe}}> سحر لا يعاقَب صاحبه على إلقائه بجانب عدو</label>
+    <label>عقوبة على من يبطلها <input type="text" inputmode="numeric" class="num" data-min="0" name="system.guard" value="{{system.guard}}"></label></div>
+  </section>
+
+  <section class="block"><header><h2>خيارات عند الاستخدام</h2>{{#if editable}}<button type="button" class="link" data-action="addRow" data-path="system.options">+ خيار</button>{{/if}}</header>
+    {{#if system.options}}<p class="hint">يختار اللاعب واحدًا، ثم تُحسب التكاليف والخطوات المرتبطة به فقط. ولكل خيار مدى إن شئت، مثل رمح يُطعن به أو يُرمى.</p>{{/if}}
+    {{#each system.options}}<div class="row"><input type="text" name="system.options.{{@index}}.name" value="{{name}}" placeholder="ضغط عالٍ" aria-label="اسم الخيار">
+      {{#if @root.show.range}}<span>المدى</span><input type="text" inputmode="numeric" class="num" data-min="0" name="system.options.{{@index}}.range" value="{{range}}" aria-label="مدى الخيار" data-tooltip="صفر يعني مدى القدرة نفسها">{{/if}}
+      {{#if @root.editable}}<button type="button" class="icon" data-action="dropRow" data-path="system.options" data-index="{{@index}}" aria-label="حذف">×</button>{{/if}}</div>{{/each}}
+  </section>
+
+  {{else if (eq tab "steps")}}
+  <section class="block steps" data-drop>
+    <p class="hint">تُنفذ الخطوات بالترتيب على كل هدف. المقدار يقبل مثل <code dir="ltr">2d6</code> + [الجسد]، و[الضرر] الضرر الفعلي السابق، و[الحصة] طلقات هذا الهدف. اسحب إلى هنا تأثيرًا أو جدولًا عشوائيًا.</p>
+    {{#each steps}}
+    <article class="step">
+      <header><b class="number">{{number}}</b>
+        <select name="{{prefix}}.kind" aria-label="ماذا يحدث">{{selectOptions @root.D.STEPS selected=kind}}</select>
+        <select name="{{prefix}}.to" aria-label="على من">{{selectOptions @root.D.RECIPIENTS selected=to}}</select>
+        <select name="{{prefix}}.when" aria-label="متى">{{selectOptions @root.D.WHEN selected=when}}</select>
+        {{#if @root.editable}}<span class="tools">
+          <button type="button" class="icon" data-action="moveRow" data-path="system.steps" data-index="{{index}}" data-by="-1" aria-label="قدّم الخطوة">↑</button>
+          <button type="button" class="icon" data-action="moveRow" data-path="system.steps" data-index="{{index}}" data-by="1" aria-label="أخّر الخطوة">↓</button>
+          <button type="button" class="icon" data-action="copyRow" data-path="system.steps" data-index="{{index}}" aria-label="كرر الخطوة">⧉</button>
+          <button type="button" class="icon" data-action="dropRow" data-path="system.steps" data-index="{{index}}" aria-label="احذف الخطوة">×</button></span>{{/if}}
+      </header>
+      <div class="fields">
+        {{#if needs.amount}}<label>{{#if (eq kind "summon")}}صحته{{else}}المقدار{{/if}} <input type="text" class="formula" name="{{prefix}}.amount" value="{{amount}}"></label>{{/if}}
+        {{#if needs.skilled}}<label>ويُضاف إليه <select name="{{prefix}}.skilled">{{selectOptions @root.D.SKILLED selected=skilled}}</select></label>{{/if}}
+        {{#if needs.type}}<label>النوع <input type="text" name="{{prefix}}.type" value="{{type}}" list="{{@root.uid}}-types" placeholder="نار، قاطع…"></label>{{/if}}
+        {{#if needs.pierce}}<label>يتجاهل من المقاومة <input type="text" inputmode="numeric" class="num" data-min="0" name="{{prefix}}.pierce" value="{{pierce}}"></label>{{/if}}
+        {{#if needs.resource}}<label>المورد <select name="{{prefix}}.resource">{{selectOptions @root.resourceNames selected=resource}}</select></label>{{/if}}
+        {{#if @root.system.options}}<label>مع الخيار <select name="{{prefix}}.option">{{selectOptions @root.optionChoices selected=option}}</select></label>{{/if}}
+        {{#if needs.rounds}}<label>المدة بالجولات <input type="text" inputmode="numeric" class="num" data-min="0" name="{{prefix}}.effect.rounds" value="{{effect.rounds}}"><small>صفر يعني حتى يُحذف</small></label>{{/if}}
+        {{#if needs.name}}<label class="grow">{{nameLabel}} <input type="text" name="{{prefix}}.name" value="{{name}}" {{#if nameList}}list="{{@root.uid}}-{{nameList}}"{{/if}}></label>{{/if}}
+        {{#if needs.effect}}<button type="button" class="slot step-art" data-action="pickImage" data-path="{{prefix}}.effect.img" aria-label="تغيير الصورة"><img src="{{effect.img}}" alt=""></button><label class="grow">{{#if (eq kind "summon")}}يظهر باسم{{else}}اسم التأثير{{/if}} <input type="text" name="{{prefix}}.effect.name" value="{{effect.name}}" placeholder="{{#if (eq kind "summon")}}اسمه في المكتبة{{else}}احتراق{{/if}}"></label>{{/if}}
+        {{#if (eq kind "zone")}}<label>يبقى على من خرج منها <input type="text" inputmode="numeric" class="num" data-min="0" name="{{prefix}}.effect.linger" value="{{effect.linger}}"><small>بالجولات، وصفر يزول فورًا</small></label>{{/if}}
+        {{#if follows}}<label class="check"><input type="checkbox" name="{{prefix}}.follow" {{checked follow}}> تتحرك مع صاحبها كالهالة</label>{{/if}}
+      </div>
+      {{#if needs.effect}}<div class="nested">{{> "systems/sard/templates/parts/effect-fields.hbs" effect=effect prefix=(concat prefix ".effect")}}</div>{{/if}}
+      <div class="rows"><header><h4>بشرط</h4>
+        {{#if many}}<label class="check"><input type="checkbox" name="{{prefix}}.any" {{checked any}}> يكفي أحدها</label>{{/if}}
+        {{#if @root.editable}}<button type="button" class="link" data-action="addRow" data-path="{{prefix}}.conditions">+ شرط</button>{{/if}}</header>
+        {{#each conditions}}
+        <div class="row"><select name="{{prefix}}.who" aria-label="من">{{selectOptions @root.D.RECIPIENTS selected=who}}</select>
+          <select name="{{prefix}}.test" aria-label="الشرط">{{selectOptions @root.D.TESTS selected=test}}</select>
+          {{#if named}}<input type="text" name="{{prefix}}.name" value="{{name}}" list="{{@root.uid}}-effects" placeholder="مبتل" aria-label="اسم التأثير">
+          {{else}}<select name="{{prefix}}.resource" aria-label="المورد">{{selectOptions @root.resourceNames selected=resource}}</select>
+          <input type="text" inputmode="numeric" class="num" data-min="0" name="{{prefix}}.percent" value="{{percent}}" aria-label="النسبة">٪{{/if}}
+          {{#if @root.editable}}<button type="button" class="icon" data-action="dropRow" data-path="{{../prefix}}.conditions" data-index="{{index}}" aria-label="حذف الشرط">×</button>{{/if}}</div>
+        {{/each}}
+      </div>
+    </article>
+    {{/each}}
+    {{#if editable}}<button type="button" class="primary wide" data-action="addRow" data-path="system.steps">+ خطوة</button>{{/if}}
+  </section>
+  {{else if (eq tab "show")}}
+  <section class="block"><header><h2>حركة الرمز</h2>{{#if editable}}<button type="button" class="link" data-action="rehearse" data-tooltip="على شاشتك فقط: من الرمز المحدد إلى الرمز المصوَّب عليه">جرّبها على الخريطة</button>{{/if}}</header>
+    <div class="fields"><label class="grow">المستخدم <select name="system.motion">{{selectOptions D.MOTIONS selected=system.motion}}</select></label>
+      <label>تصل الضربة بعد <input type="text" inputmode="numeric" class="num" data-min="0" name="system.land" value="{{system.land}}"><small>بالمللي ثانية، وصفر تلقائي</small></label></div>
+    <p class="hint">من أصيب يهتز، ومن نجا يتنحى عن الضربة، وتظهر أرقام الضرر لحظة وصولها.</p>
+  </section>
+  {{> "systems/sard/templates/parts/shows.hbs"}}
+  {{else}}
+  <section class="block"><h2>تعمل ما دامت عند صاحبها</h2>
+    <p class="hint">للدروع واللباس والخصال والمواهب. يمكن لقدرة واحدة أن تضرب عند استخدامها وتعطي صاحبها أثرًا دائمًا.</p>
+    <div class="fields"><label class="check"><input type="checkbox" name="system.toggle" {{checked system.toggle}}> يمكن تشغيلها وإيقافها، مثل درع يُلبس ويُخلع</label>
+      {{#if system.toggle}}<label class="check"><input type="checkbox" name="system.equipped" {{checked system.equipped}}> مفعّلة الآن</label>{{/if}}</div>
+  </section>
+  {{#each passives}}
+  <section class="block"><header><input type="text" class="title small" name="effects.{{id}}.name" value="{{name}}" aria-label="اسم الأثر">{{#if @root.editable}}<button type="button" class="icon" data-action="dropPassive" data-id="{{id}}" aria-label="حذف {{name}}">×</button>{{/if}}</header>
+    {{> "systems/sard/templates/parts/effect-fields.hbs" effect=effect prefix=prefix passive=true}}
+  </section>
+  {{/each}}
+  {{#if editable}}<button type="button" class="primary wide" data-action="addPassive">+ أثر دائم</button>{{/if}}
+  {{/if}}
+    </div>
+  </main>
+  {{> "systems/sard/templates/parts/options.hbs"}}
+</div>

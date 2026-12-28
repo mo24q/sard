@@ -1,0 +1,10 @@
+<div class="sheet scroll" dir="rtl">
+  <header class="masthead"><button type="button" class="portrait" data-action="image" aria-label="تغيير الصورة"><img src="{{img}}" alt=""></button>
+    <input type="text" class="title" name="name" value="{{name}}" aria-label="الاسم"></header>
+  <p class="hint">اسحب الحزمة إلى ورقة شخصية لتضيف المهارات الناقصة بلا نقاط.</p>
+  <div class="rows"><header><h4>المهارات</h4>{{#if editable}}<button type="button" class="link" data-action="addRow" data-path="system.skills">+ مهارة</button>{{/if}}</header>
+    {{#each system.skills}}<div class="row"><input type="text" name="system.skills.{{@index}}.name" value="{{name}}" placeholder="اسم المهارة" aria-label="اسم المهارة">
+      <select name="system.skills.{{@index}}.stat" aria-label="السمة">{{selectOptions @root.stats selected=stat}}</select>
+      {{#if @root.editable}}<button type="button" class="icon" data-action="dropRow" data-path="system.skills" data-index="{{@index}}" aria-label="حذف">×</button>{{/if}}</div>{{/each}}
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<div class="sheet hero npc-sheet{{#if editing}} editing{{/if}}" dir="rtl">
+  <main class="hero-main">
+    <header class="npc-head">
+      <div class="npc-face">
+        <button type="button" class="arch" data-action="gallery" data-image-drop data-tooltip="انقر لصور الشخصية، وباليمين لتكبيرها"><img src="{{img}}" alt=""></button>
+        {{> "systems/sard/templates/parts/guards.hbs"}}
+      </div>
+      <div class="npc-who">
+        <input type="text" class="hero-name{{#if longName}} long{{/if}}" name="name" value="{{name}}" aria-label="الاسم" {{disabled (not editable)}}>
+        <div class="npc-card">
+          {{#each card}}{{#if free}}<input type="text" name="system.card.{{id}}" value="{{value}}" placeholder="{{label}}" aria-label="{{label}}" list="{{@root.uid}}-{{id}}" {{disabled (not @root.editable)}}>{{else}}<select name="system.card.{{id}}" class="{{#if value}}on{{/if}}" aria-label="{{label}}" {{disabled (not @root.editable)}}>{{selectOptions options selected=value}}</select>{{/if}}{{#if races}}<datalist id="{{@root.uid}}-race">{{#each races}}<option value="{{this}}"></option>{{/each}}</datalist>{{/if}}{{/each}}
+        </div>
+        {{#if linked}}<p class="npc-file" data-tooltip="صورته مربوطة به: يتغير اسمها مع الاسم والأوسمة أعلاه"><i class="fa-solid fa-link"></i> <bdi>{{linked}}</bdi></p>{{/if}}
+        {{> "systems/sard/templates/parts/vitals.hbs"}}
+        {{#if counters}}<div class="counters">
+          {{#each counters}}<div data-counter data-id="{{id}}">{{#if @root.editing}}<input type="text" name="system.counters.{{id}}.name" value="{{name}}" aria-label="اسم العداد"><input type="text" inputmode="numeric" class="num" data-min="0" name="system.counters.{{id}}.max" value="{{max}}" aria-label="أقصاه" data-tooltip="الأقصى، وصفر بلا حد"><button type="button" class="glyph danger" data-action="dropEntry" data-table="counters" data-id="{{id}}" aria-label="حذف {{name}}"><i class="fa-solid fa-trash"></i></button>
+          {{else}}<span>{{name}}</span><button type="button" class="glyph" data-action="count" data-by="-1" aria-label="أنقص {{name}}"><i class="fa-solid fa-minus"></i></button><b dir="ltr">{{value}}{{#if max}}<small>/{{max}}</small>{{/if}}</b><button type="button" class="glyph" data-action="count" data-by="1" aria-label="زد {{name}}"><i class="fa-solid fa-plus"></i></button>{{/if}}</div>{{/each}}
+        </div>{{/if}}
+        {{#if editing}}<div class="npc-more">{{#each more}}<button type="button" class="pill{{#if on}} on{{/if}}" data-action="bar" data-id="{{id}}" {{disabled needed}}{{#if needed}} data-tooltip="تظهر لأن إحدى قدراته تكلفها"{{/if}}>{{label}}</button>{{/each}}<button type="button" class="pill new" data-action="addCounter"><i class="fa-solid fa-plus"></i> عداد</button></div>{{/if}}
+      </div>
+    </header>
+    <section class="npc-stats">
+      {{#each statBlocks}}<div class="{{id}}">{{#if @root.editing}}<label class="medal"><input type="text" inputmode="numeric" class="num" data-min="-99" name="system.stats.{{id}}" value="{{value}}" aria-label="{{label}}"></label>{{else}}<button type="button" class="medal" data-action="stat" data-stat="{{id}}" data-tooltip="{{why}}. Shift لخيارات الرمية" aria-label="ارم {{label}}"><b class="{{shift}}" dir="ltr">{{bonus}}</b></button>{{/if}}<h2>{{label}}</h2></div>{{/each}}
+      <div class="npc-side">
+        <button type="button" class="pill{{#if plain}} on{{/if}}" data-action="turnRolls" data-tooltip="كيف يرمي سماته ومهاراته. انقر لتعكسها" {{disabled (not editable)}}><i class="fa-solid fa-repeat"></i> {{#if plain}}السمة كاملة{{else}}نصف السمة{{/if}}</button>
+        <div>السرعة {{#if editing}}<input type="text" inputmode="numeric" class="num" data-min="0" name="system.speed" value="{{system.speed}}" aria-label="السرعة">{{else}}<b>{{pace}}</b>{{/if}}</div>
+        <label>المبادرة <input type="text" inputmode="numeric" data-own="init" value="{{system.init}}" aria-label="المبادرة" autocomplete="off"></label>
+      </div>
+    </section>
+    {{#if editing}}<div class="wards npc-wards"><b>المقاومات</b>{{#each resistances}}<div class="ward-edit"><input type="text" name="system.resistances.{{id}}.name" value="{{name}}" list="{{@root.uid}}-types" aria-label="نوع الضرر"><input type="text" inputmode="numeric" class="num" name="system.resistances.{{id}}.value" value="{{value}}" aria-label="المقدار" data-tooltip="السالب يعني ضعفًا"><button type="button" class="glyph danger" data-action="dropEntry" data-table="resistances" data-id="{{id}}" aria-label="حذف"><i class="fa-solid fa-trash"></i></button></div>{{/each}}<button type="button" class="glyph" data-action="addEntry" data-table="resistances" aria-label="إضافة مقاومة"><i class="fa-solid fa-plus"></i></button><datalist id="{{uid}}-types">{{#each D.DAMAGE_TYPES}}<option value="{{this}}"></option>{{/each}}</datalist></div>
+    {{else if resistances}}<div class="wards npc-wards">{{#each resistances}}<span class="ward">{{name}} <b dir="ltr">{{value}}</b></span>{{/each}}</div>{{/if}}
+
+    <nav class="hero-tabs">
+      {{#each tabs}}<button type="button" class="{{#if active}}active{{/if}}" data-action="page" data-page="{{id}}">{{label}}{{#if count}} <small>{{count}}</small>{{/if}}</button>{{/each}}
+      <span></span>
+      {{#if gm}}{{#unless isToken}}<button type="button" class="pill{{#if many}} on{{/if}}" data-action="many" aria-pressed="{{many}}" data-tooltip="{{#if many}}خصم يتكرر: كل رمز له صحته وتأثيراته، والورقة تبقى كما هي. انقر ليعود شخصية واحدة{{else}}رمزه مرتبط بالورقة. انقر ليصير خصمًا يتكرر، لكل رمز صحته{{/if}}"><i class="fa-solid fa-dice"></i> عشوائي</button><select class="role" data-role aria-label="نوع الشخصية"><option value="npc">شخصية</option><option value="hero"{{#if hero}} selected{{/if}}>بطل</option></select>{{/unless}}{{/if}}
+      {{#if editable}}<button type="button" class="pill{{#if editing}} on{{/if}}" data-action="edit"><i class="fa-solid {{#if editing}}fa-check{{else}}fa-pen-nib{{/if}}"></i> {{#if editing}}تم{{else}}تعديل{{/if}}</button>{{/if}}
+    </nav>
+
+    <section class="hero-page scroll {{tab}}">
+      {{#if (eq tab "drafts")}}{{> "systems/sard/templates/parts/drafts.hbs"}}
+      {{else if (eq tab "states")}}
+      {{#each arranged}}
+      <h2 class="group states {{id}}"><i class="mark"></i>{{label}}{{#if marks}} <small>{{marks}} من 5</small>{{/if}}</h2>
+      <div class="entries">
+        {{#each list}}
+        <article class="entry draggable{{#if off}} stowed{{/if}}" data-id="{{id}}" data-effect-id="{{id}}">
+          <button type="button" class="entry-main" data-action="open" data-tip="{{id}}"><span class="slot"><img src="{{img}}" alt="" draggable="false"></span>
+            <span class="entry-text"><b>{{name}}</b><small>{{#if left}}<span>بقي {{left}}</span>{{/if}}{{#if heals}}<span>{{heals}}</span>{{/if}}{{#if from}}<span>من {{from}}</span>{{/if}}</small></span></button>
+          {{#if own}}{{#if @root.editable}}<span class="entry-tools">{{#if levels}}<span class="levels"><button type="button" class="glyph" data-action="less" data-tooltip="درجة أقل" aria-label="درجة أقل: {{name}}"><i class="fa-solid fa-minus"></i></button><button type="button" class="glyph" data-action="more" data-tooltip="درجة أعلى" aria-label="درجة أعلى: {{name}}" {{#if top}}disabled{{/if}}><i class="fa-solid fa-plus"></i></button></span>{{/if}}{{#each cures}}<button type="button" class="pill cure" data-action="treat" data-how="{{how}}">{{label}}</button>{{/each}}<button type="button" class="pill{{#unless off}} on{{/unless}}" data-action="toggle">{{#if off}}معطّل{{else}}يعمل{{/if}}</button><button type="button" class="glyph danger" data-action="remove" aria-label="إزالة {{name}}"><i class="fa-solid fa-xmark"></i></button></span>{{/if}}{{/if}}
+        </article>
+        {{/each}}
+      </div>
+      {{else}}<p class="quiet">لا شيء يؤثر عليه الآن.</p>{{/each}}
+      {{#if editable}}<div class="tag-bar"><button type="button" class="pill new" data-action="effects"><i class="fa-solid fa-person-rays"></i> تأثيرات جاهزة وسريعة</button><button type="button" class="pill" data-action="newState">تأثير من الصفر</button></div>{{/if}}
+      {{else}}
+      <div class="tag-bar">
+        {{#each tags}}<button type="button" class="tag{{#if active}} on{{/if}}" data-action="tag" data-tag="{{tag}}">{{tag}} <small>{{count}}</small></button>{{/each}}
+        {{#if editable}}<button type="button" class="pill new" data-action="newAbility"><i class="fa-solid fa-plus"></i> قدرة جديدة</button>{{/if}}
+        {{#each crafts}}<button type="button" class="pill" data-action="craft" data-mode="{{mode}}" data-tooltip="أعطه هذه القدرة، ثم اختر ما يعرفه">أعطه «{{label}}»</button>{{/each}}
+      </div>
+      {{#each groups}}
+      <h2 class="group {{id}}"><i class="mark"></i>{{title}}{{#if @root.editing}}<button type="button" class="glyph" data-action="newAbility" data-kind="{{id}}" aria-label="إضافة قدرة"><i class="fa-solid fa-plus"></i></button>{{/if}}</h2>
+      <div class="entries">{{#each list}}{{> "systems/sard/templates/parts/row.hbs"}}{{/each}}</div>
+      {{else}}<p class="quiet">لا شيء هنا بعد. اسحب من مكتبات سرد إلى هذه الورقة، أو أنشئ قدرة جديدة.</p>{{/each}}
+      {{/if}}
+    </section>
+  </main>
+</div>

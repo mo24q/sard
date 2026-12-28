@@ -1,0 +1,20 @@
+<div class="sheet dock{{#if folded}} folded{{/if}}" dir="rtl">
+  <div class="dock-strip">
+    <button type="button" class="dock-fold" data-action="fold" aria-label="{{#if folded}}افتح الأدراج{{else}}اطو الأدراج{{/if}}" data-tooltip="{{#if folded}}الأدراج{{else}}اطو الأدراج{{/if}}"><i class="fa-solid {{#if folded}}fa-box-archive{{else}}fa-angles-down{{/if}}"></i>{{#if folded}}{{#if wait}}<b>{{wait}}</b>{{/if}}{{/if}}</button>
+    {{#unless folded}}
+    <button type="button" class="dock-tab new" data-action="make" aria-label="درج جديد" data-tooltip="درج جديد من المحددين"><i class="fa-solid fa-plus"></i></button>
+    <button type="button" class="dock-tab" data-action="nameless" data-put="nameless " data-drag="nameless" draggable="true" aria-label="مجهول" data-tooltip="مجهول: اسحبه إلى الخريطة، أو انقره ثم انقر الأماكن. كليك يمين يوقفه"><img src="{{blank}}" alt="" draggable="false"></button>
+    <input type="text" inputmode="numeric" name="count" value="{{count}}" aria-label="كم مجهولًا كل مرة" data-tooltip="كم مجهولًا كل مرة">
+    <button type="button" class="dock-tab wait{{#if waitOn}} on{{/if}}" data-action="open" data-drawer="waiting" data-drag="waiting" draggable="true" aria-label="الانتظار" data-tooltip="الانتظار: من تنقلهم بين الخرائط. اسحب الرموز إليه"><i class="fa-solid fa-person-walking-luggage"></i>{{#if wait}}<b>{{wait}}</b>{{/if}}</button>
+    {{#each drawers}}<button type="button" class="dock-tab{{#if on}} on{{/if}}" data-action="open" data-drawer="{{id}}" data-drag="{{id}}" draggable="true" aria-label="{{name}}" data-tooltip="{{name}}">{{#if img}}<img src="{{img}}" alt="" draggable="false">{{else}}<i class="fa-solid fa-box-open"></i>{{/if}}{{#if size}}<b>{{size}}</b>{{/if}}</button>{{/each}}
+    {{/unless}}
+  </div>
+  {{#if open}}<section class="dock-open" data-name="{{open.name}}">
+    {{#if open.waiting}}<h2>الانتظار</h2>{{else}}<input type="text" class="title" name="name" value="{{open.name}}" maxlength="40" aria-label="اسم الدرج" autocomplete="off">{{/if}}
+    <div class="dock-tiles">{{#each open.list}}<div class="dock-tile" data-key="{{key}}" data-drag="{{#if ../open.waiting}}waiting{{else}}{{../open.id}}{{/if}}" draggable="true"><button type="button" data-action="one" data-put="{{put}}" data-tooltip="اسحبه وحده، أو انقره ثم انقر مكانه{{#if ../open.waiting}}. من {{from}}{{/if}}"><img src="{{img}}" alt="" draggable="false" loading="lazy"><span>{{name}}</span></button>{{#if ../open.waiting}}<button type="button" class="glyph" data-action="back" aria-label="أعد {{name}} إلى مكانه" data-tooltip="أعده إلى مكانه"><i class="fa-solid fa-rotate-left"></i></button>{{else}}<button type="button" class="glyph" data-action="out" aria-label="أخرج {{name}} من الدرج"><i class="fa-solid fa-xmark"></i></button>{{/if}}</div>
+      {{else}}<p class="quiet">{{#if open.waiting}}حدد رموزًا واسحبها إلى هنا، ثم افتح الخريطة الأخرى وأنزلهم فيها.{{else}}فارغ. اسحب إليه رموزًا من الخريطة، أو شخصيات ومجلدات من القائمة الجانبية.{{/if}}</p>{{/each}}</div>
+    <footer>{{#if open.list}}<button type="button" class="primary" data-action="put" data-put="{{put}}">أنزلهم كلهم</button>{{/if}}
+      {{#if open.waiting}}<button type="button" data-action="wait">انتقال للمحددين</button>{{#if open.list}}<button type="button" data-action="back">أعدهم لأماكنهم</button>{{/if}}
+      {{else}}<button type="button" data-action="fill">أضف المحددين</button><button type="button" data-action="veil" aria-pressed="{{open.veil}}" data-tooltip="ينزلون وصورهم محجوبة عن اللاعبين">محجوبين</button><button type="button" class="glyph" data-action="drop" aria-label="احذف الدرج"><i class="fa-solid fa-trash"></i></button>{{/if}}</footer>
+  </section>{{/if}}
+</div>

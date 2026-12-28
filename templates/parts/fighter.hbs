@@ -1,0 +1,12 @@
+<li class="fighter {{side}}{{#if active}} active{{/if}}{{#if down}} down{{/if}}{{#if hidden}} hid{{/if}}" {{#unless unknown}}data-combatant-id="{{id}}"{{/unless}}>
+  {{#if unknown}}
+  <span class="arch"><i class="fa-solid fa-question"></i></span>
+  {{else}}
+  <button type="button" class="arch" data-action="focus" data-tip="{{id}}" aria-label="{{name}}"><img src="{{img}}" alt="" draggable="false">{{#if down}}<i class="fa-solid fa-skull"></i>{{/if}}{{#if hidden}}<i class="fa-solid fa-eye-slash"></i>{{/if}}</button>
+  {{#if unrolled}}{{#if own}}<button type="button" class="order die" data-action="roll" data-tooltip="ارم مبادرته" aria-label="ارم مبادرة {{name}}"><i class="fa-solid fa-dice-d20"></i></button>{{else}}<span class="order">…</span>{{/if}}
+  {{else}}{{#if own}}<input type="text" inputmode="numeric" class="order" data-initiative value="{{initiative}}" aria-label="مبادرة {{name}}" data-tooltip="المبادرة: انقر واكتب" autocomplete="off">{{else}}<span class="order">{{initiative}}</span>{{/if}}{{/if}}
+  {{#if health}}<span class="life{{#if low}} low{{/if}}{{#if temp}} temp{{/if}}" style="--p: {{percent}}"></span>{{/if}}
+  {{#if active}}<span class="fighter-name">{{name}}</span>{{/if}}
+  {{#if states}}<span class="marks">{{#each states}}<img src="{{img}}" alt="{{name}}">{{/each}}{{#if more}}<b>+{{more}}</b>{{/if}}</span>{{/if}}
+  {{/if}}
+</li>

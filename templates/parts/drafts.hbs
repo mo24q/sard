@@ -1,0 +1,19 @@
+<div class="drafts">
+  <aside>
+    {{#if @root.editable}}<button type="button" class="pill new" data-action="draftAdd"><i class="fa-solid fa-plus"></i> مسودة جديدة</button>{{/if}}
+    {{#if drafts.searchable}}<input type="text" data-draft-search value="{{drafts.query}}" placeholder="ابحث في المسودات" aria-label="ابحث في المسودات">{{/if}}
+    <div class="draft-list">{{#each drafts.list}}<button type="button" class="draft-row {{color}}{{#if open}} open{{/if}}" data-action="draftOpen" data-id="{{id}}"><b>{{shown}}</b>{{#if pinned}}<i class="fa-solid fa-thumbtack"></i>{{/if}}<small>{{#if gist}}{{gist}}{{else}}فارغة{{/if}}</small></button>{{/each}}</div>
+  </aside>
+  {{#if drafts.open}}
+  <article class="draft {{drafts.open.color}}">
+    <header>
+      <input type="text" class="draft-title" name="system.drafts.{{drafts.open.id}}.title" data-draft="title" value="{{drafts.open.title}}" placeholder="بلا عنوان" aria-label="العنوان" {{#unless editable}}readonly{{/unless}}>
+      {{#if editable}}<button type="button" class="glyph{{#if drafts.open.pinned}} on{{/if}}" data-action="draftPin" data-tooltip="{{#if drafts.open.pinned}}إلغاء التثبيت{{else}}تثبيت في الأعلى{{/if}}" aria-label="تثبيت"><i class="fa-solid fa-thumbtack"></i></button>{{/if}}
+      <button type="button" class="glyph" data-action="draftShare" data-tooltip="أرسلها إلى الشات" aria-label="أرسلها إلى الشات"><i class="fa-solid fa-comment"></i></button>
+      {{#if editable}}<button type="button" class="glyph danger" data-action="draftDrop" data-tooltip="حذف" aria-label="حذف المسودة"><i class="fa-solid fa-trash"></i></button>{{/if}}
+    </header>
+    <textarea name="system.drafts.{{drafts.open.id}}.body" data-draft="body" placeholder="سرّ، خطة، قائمة ديون، بيت شعر… اكتب ما تشاء." aria-label="النص" {{#unless editable}}readonly{{/unless}}>{{drafts.open.body}}</textarea>
+    {{#if editable}}<footer>{{#each drafts.colors}}<button type="button" class="swatch {{id}}{{#if on}} on{{/if}}" data-action="draftColor" data-color="{{id}}" data-tooltip="{{label}}" aria-label="{{label}}"></button>{{/each}}<span></span><small data-draft-status>يُحفظ تلقائيًا</small></footer>{{/if}}
+  </article>
+  {{else}}<p class="quiet">لا مسودات بعد. ابدأ واحدة لماضيه، وأخرى لأسراره، وما شئت بعدها.</p>{{/if}}
+</div>

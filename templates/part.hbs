@@ -1,0 +1,165 @@
+<div class="sheet craft weave-part {{doc.type}}" dir="rtl" style="--rune: {{accent}}">
+  <aside class="craft-side">
+    <button type="button" class="arch" data-action="image" aria-label="تغيير الصورة"><img src="{{img}}" alt=""></button>
+    {{{preview}}}
+  </aside>
+  <main class="craft-main">
+    <header class="craft-head"><input type="text" class="title" name="name" value="{{name}}" aria-label="الاسم"><span class="quiet">{{kindName}}</span></header>
+    {{#if tabs}}<nav class="hero-tabs">{{#each tabs}}<button type="button" class="{{#if active}}active{{/if}}" data-action="page" data-page="{{id}}">{{label}}{{#if count}} <small>{{count}}</small>{{/if}}</button>{{/each}}</nav>{{/if}}
+    <div class="craft-page scroll">
+    {{#if (eq doc.type "inflection")}}
+      <section class="block"><h2>الوصف</h2><textarea name="system.description" aria-label="الوصف">{{system.description}}</textarea></section>
+      <section class="block"><div class="fields">
+        <label class="grow">يُختم به اسم التعويذة <input type="text" name="system.phrase" value="{{system.phrase}}" placeholder="بقوة"></label>
+        <label>يزيد تكلفتها <input type="text" inputmode="numeric" class="num" data-min="-9" name="system.cost" value="{{system.cost}}"><small>مانا، والسالب يوفر</small></label>
+        <label>أو نسبة <input type="text" inputmode="numeric" class="num" data-min="-100" name="system.share" value="{{system.share}}"><small>٪ من ثمن الشدة إن كانت أكثر</small></label>
+        <label>يتكرر حتى <input type="text" inputmode="numeric" class="num" data-min="1" name="system.stack" value="{{system.stack}}"></label></div></section>
+      <section class="block"><header><h2>ماذا يغيّر؟</h2>{{#if editable}}<button type="button" class="link" data-action="addRow" data-path="system.changes">+ تغيير</button>{{/if}}</header>
+        {{#each system.changes}}<div class="row"><select name="system.changes.{{@index}}.kind" aria-label="ماذا يغيّر">{{selectOptions @root.D.TWISTS selected=kind}}</select>
+          {{#unless (lookup @root.D.SIMPLE kind)}}<input type="text" inputmode="numeric" class="num" name="system.changes.{{@index}}.value" value="{{value}}" aria-label="المقدار">{{/unless}}
+          {{#if @root.editable}}<button type="button" class="icon" data-action="dropRow" data-path="system.changes" data-index="{{@index}}" aria-label="حذف">×</button>{{/if}}</div>{{else}}<p class="hint">بلا تغيير لا يفعل المتغير شيئًا. أضف واحدًا أو أكثر.</p>{{/each}}
+        <p class="hint">المدى بالنسبة المئوية: 200 تعني الضعف. والدفع والسحب بالأقدام، ومدى الوصول إلى الحليف بالأقدام.</p></section>
+    {{else if (eq doc.type "gesture")}}
+      <section class="block"><h2>الوصف</h2><textarea name="system.description" aria-label="الوصف">{{system.description}}</textarea></section>
+      <section class="block"><div class="fields">
+        <label class="grow">يبدأ به اسم التعويذة <input type="text" name="system.word" value="{{system.word}}" placeholder="{{name}}"></label>
+        {{#if (eq system.form "aspect")}}<label class="grow">وإن انقلبت <input type="text" name="system.bane" value="{{system.bane}}" placeholder="لعنة"></label>{{/if}}
+        <label>نوع الفعل <select name="system.action">{{selectOptions D.ACTIONS selected=system.action}}</select></label>
+        <label class="check"><input type="checkbox" name="system.basic" {{checked system.basic}}> يعرفها كل من عنده غائرة</label></div></section>
+      <section class="block"><h2>ماذا تصنع بالغائرة؟</h2><div class="fields">
+        <label class="grow">الشكل <select name="system.form">{{selectOptions D.FORMS selected=system.form}}</select></label>
+        {{#if show.check}}<label class="grow">إن كانت تؤذي <select name="system.check">{{selectOptions D.CONTESTS selected=system.check}}</select></label>{{/if}}
+        {{#if show.foes}}<label class="grow">يصدها الخصم بـ <select name="system.against"><option value="">ما تقوله الغائرة</option>{{selectOptions D.AGAINST selected=system.against}}</select></label>{{/if}}
+        {{#if show.creature}}<label class="grow">الكائن <input type="text" name="system.creature" value="{{system.creature}}" list="{{uid}}-creatures" placeholder="اسمه في المكتبة أو العالم"></label>
+        <label class="grow">وكائن أعظم <input type="text" name="system.elder" value="{{system.elder}}" list="{{uid}}-creatures" placeholder="فارغ يعني نفسه"></label>
+        <label>من الشدة <input type="text" inputmode="numeric" class="num" data-min="1" name="system.elderAt" value="{{system.elderAt}}"></label>{{/if}}
+        {{#if show.rounds}}<label>المدة بالجولات <input type="text" inputmode="numeric" class="num" data-min="0" name="system.rounds" value="{{system.rounds}}"></label>{{/if}}
+        {{#if show.upkeep}}<label>ثمن الاستمرار <input type="text" inputmode="numeric" class="num" data-min="0" name="system.upkeep" value="{{system.upkeep}}"><small>٪ من ثمن الشدة كل دور، وصفر مجانًا</small></label>{{/if}}
+        {{#if show.move}}<label class="check"><input type="checkbox" name="system.move" {{checked system.move}}> ينتقل الملقي إلى آخرها</label>{{/if}}</div></section>
+      <section class="block"><h2>المانا والشدة</h2><div class="fields">
+        <label>ثمن أول درجة <input type="text" inputmode="numeric" class="num" data-min="0" name="system.cost" value="{{system.cost}}"></label>
+        <label>أقصى شدة <input type="text" inputmode="numeric" class="num" data-min="0" name="system.most" value="{{system.most}}"><small>صفر بلا حد</small></label>
+        {{#if show.dice}}<label>{{#if show.creature}}صحة الكائن{{else}}المقدار{{/if}} <input type="text" class="formula" name="system.dice" value="{{system.dice}}"></label>
+        <label>ويزيد مع كل درجة <input type="text" class="formula" name="system.per" value="{{system.per}}"></label>{{/if}}
+        {{#if show.bonus}}<label class="check"><input type="checkbox" name="system.bonus" {{checked system.bonus}}> يضاف نصف سمة الغائرة</label>{{/if}}</div>
+        {{#if show.value}}<div class="fields"><label>{{valueName}} <input type="text" inputmode="numeric" class="num" data-min="0" name="system.value" value="{{system.value}}"></label>
+        <label>ويزيد مع كل درجة <input type="text" inputmode="numeric" class="num" data-min="0" name="system.step" value="{{system.step}}"></label></div>{{/if}}
+        <p class="hint">ثمن الشدة يتضاعف مع كل درجة: 1 ثم 2 ثم 4 ثم 8 ثم 16.</p></section>
+      {{#if show.target}}<section class="block"><h2>من تصيب؟</h2><div class="fields">
+        <label class="grow">الاستهداف <select name="system.target.kind">{{selectOptions D.TARGETS selected=system.target.kind}}</select></label>
+        {{#if show.range}}<label>المدى <input type="text" inputmode="numeric" class="num" data-min="0" name="system.target.range" value="{{system.target.range}}"></label>{{/if}}
+        {{#if show.count}}<label>أقصى عدد <input type="text" inputmode="numeric" class="num" data-min="1" name="system.target.count" value="{{system.target.count}}"></label>{{/if}}
+        {{#if show.size}}<label>{{#if show.round}}نصف القطر{{else}}الطول{{/if}} <input type="text" inputmode="numeric" class="num" data-min="0" name="system.target.size" value="{{system.target.size}}"></label>{{/if}}
+        {{#if show.angle}}<label>الزاوية <input type="text" inputmode="numeric" class="num" data-min="1" name="system.target.angle" value="{{system.target.angle}}"></label>{{/if}}
+        {{#if show.width}}<label>العرض <input type="text" inputmode="numeric" class="num" data-min="0" name="system.target.width" value="{{system.target.width}}"></label>{{/if}}
+        {{#if show.spare}}<label>إن آذت تصيب <select name="system.target.side">{{selectOptions D.SIDES selected=system.target.side}}</select></label><label class="check"><input type="checkbox" name="system.target.spareSelf" {{checked system.target.spareSelf}}> لا تصيب الملقي</label>{{/if}}</div></section>{{/if}}
+    {{else if (eq doc.type "knack")}}
+      <section class="block"><h2>الوصف</h2><textarea name="system.description" aria-label="الوصف">{{system.description}}</textarea>
+        <label class="grow">أين يُتعلم في العالم؟ <input type="text" name="system.source" value="{{system.source}}" placeholder="معلم، أو كتاب، أو خصم يستحق أن يُراقب"></label></section>
+      <section class="block"><div class="fields">
+        <label class="grow">يُختم به اسم التقنية <input type="text" name="system.phrase" value="{{system.phrase}}" placeholder="بتركيز"></label>
+        <label>يزيد تكلفتها <input type="text" inputmode="numeric" class="num" data-min="-9" name="system.cost" value="{{system.cost}}"><small>مانا، والسالب يوفر</small></label>
+        <label>أو نسبة <input type="text" inputmode="numeric" class="num" data-min="-100" name="system.share" value="{{system.share}}"><small>٪ من ثمن الشدة إن كانت أكثر</small></label>
+        <label>يتكرر حتى <input type="text" inputmode="numeric" class="num" data-min="1" name="system.stack" value="{{system.stack}}"></label></div></section>
+      <section class="block"><header><h2>ماذا يغيّر؟</h2>{{#if editable}}<button type="button" class="link" data-action="addRow" data-path="system.changes">+ تغيير</button>{{/if}}</header>
+        {{#each system.changes}}<div class="row"><select name="system.changes.{{@index}}.kind" aria-label="ماذا يغيّر">{{selectOptions @root.D.KNACKS selected=kind}}</select>
+          {{#unless (lookup @root.D.SIMPLE kind)}}<input type="text" inputmode="numeric" class="num" name="system.changes.{{@index}}.value" value="{{value}}" aria-label="المقدار">{{/unless}}
+          {{#if @root.editable}}<button type="button" class="icon" data-action="dropRow" data-path="system.changes" data-index="{{@index}}" aria-label="حذف">×</button>{{/if}}</div>{{else}}<p class="hint">بلا تغيير لا يفعل شيئًا. أضف واحدًا أو أكثر.</p>{{/each}}</section>
+    {{else if (and (eq doc.type "art") (eq tab "what"))}}
+      <section class="block"><h2>الوصف</h2><textarea name="system.description" aria-label="الوصف">{{system.description}}</textarea>
+        <label class="grow">أين يُتعلم في العالم؟ <input type="text" name="system.source" value="{{system.source}}" placeholder="معلم، أو كتاب، أو خصم يستحق أن يُراقب"></label></section>
+      <section class="block"><h2>أسلحته</h2><div class="fields">
+        <label class="grow">كلمات تُعرف بها <input type="text" name="system.weapons" value="{{system.weapons}}" placeholder="سيف، كاتانا"><small>يبحث عنها في أسماء قدراته ووسومها</small></label>
+        <label class="grow">ما تطلبه التقنيات <input type="text" name="system.tags" value="{{system.tags}}" placeholder="قاطع، طويل"></label>
+        <label class="grow">يُختم به الاسم <input type="text" name="system.phrase" value="{{system.phrase}}" placeholder="بالسيف"></label>
+        <label>لونه <input type="color" name="system.color" value="{{system.color}}"></label></div></section>
+      <section class="block"><h2>إن لم يكن معه سلاح مسجل</h2><div class="fields">
+        <label>المهارة <input type="text" name="system.skill" value="{{system.skill}}" list="{{uid}}-skills" placeholder="فارغ يعني السمة"></label>
+        <label>سمتها <select name="system.stat">{{selectOptions stats selected=system.stat}}</select></label>
+        <label>يصدها الخصم بـ <select name="system.against">{{selectOptions D.AGAINST selected=system.against}}</select></label>
+        <label>نرده <input type="text" class="formula" name="system.dice" value="{{system.dice}}"></label>
+        <label>نوع ضرره <input type="text" name="system.type" value="{{system.type}}"></label>
+        <label>مداه <input type="text" inputmode="numeric" class="num" data-min="0" name="system.range" value="{{system.range}}"></label></div></section>
+    {{else if (and (eq doc.type "technique") (eq tab "what"))}}
+      <section class="block"><h2>الوصف</h2><textarea name="system.description" aria-label="الوصف">{{system.description}}</textarea>
+        <label class="grow">أين يُتعلم في العالم؟ <input type="text" name="system.source" value="{{system.source}}" placeholder="معلم، أو كتاب، أو خصم يستحق أن يُراقب"></label></section>
+      <section class="block"><div class="fields">
+        <label class="grow">يبدأ به الاسم <input type="text" name="system.word" value="{{system.word}}" placeholder="{{name}}"></label>
+        <label>نوع الفعل <select name="system.action">{{selectOptions D.ACTIONS selected=system.action}}</select></label>
+        <label>الشكل <select name="system.form">{{selectOptions D.MOVES selected=system.form}}</select></label>
+        <label>السلاح <select name="system.distance">{{selectOptions D.DISTANCES selected=system.distance}}</select></label>
+        <label class="grow">تصلح لـ <input type="text" name="system.needs" value="{{system.needs}}" placeholder="فارغ يعني كل سلاح، أو: قاطع، طويل"></label>
+        <label class="check"><input type="checkbox" name="system.basic" {{checked system.basic}}> يعرفها كل محارب</label></div></section>
+      <section class="block"><h2>المانا والشدة</h2><div class="fields">
+        <label>ثمن أول درجة <input type="text" inputmode="numeric" class="num" data-min="0" name="system.cost" value="{{system.cost}}"></label>
+        <label>أقصى شدة <input type="text" inputmode="numeric" class="num" data-min="0" name="system.most" value="{{system.most}}"><small>صفر بلا حد</small></label>
+        {{#if show.strike}}<label>نرد سلاح زائد <input type="text" inputmode="numeric" class="num" data-min="0" name="system.first" value="{{system.first}}"></label>
+        <label>كل درجة تزيد <select name="system.grows">{{selectOptions D.GROWTHS selected=system.grows}}</select></label>
+        <label>عدد الضربات <input type="text" inputmode="numeric" class="num" data-min="1" name="system.times" value="{{system.times}}"></label>
+        <label>يتجاهل من المقاومة <input type="text" inputmode="numeric" class="num" data-min="0" name="system.pierce" value="{{system.pierce}}"></label>
+        <label class="check"><input type="checkbox" name="system.lighter" {{checked system.lighter}}> نردها أصغر درجة</label>
+        <label class="check"><input type="checkbox" name="system.move" {{checked system.move}}> يتحرك إلى هدفه أولًا</label>{{/if}}
+        {{#if show.tactic}}<label>تعطي <select name="system.gives">{{selectOptions D.GIVES selected=system.gives}}</select></label>{{/if}}
+        {{#if show.plain}}<label>المقدار <input type="text" inputmode="numeric" class="num" data-min="0" name="system.value" value="{{system.value}}"></label>
+        <label>ويزيد مع كل درجة <input type="text" inputmode="numeric" class="num" data-min="0" name="system.step" value="{{system.step}}"></label>{{/if}}
+        {{#if show.rounds}}<label>المدة بالجولات <input type="text" inputmode="numeric" class="num" data-min="0" name="system.rounds" value="{{system.rounds}}"></label>{{/if}}
+        {{#if show.upkeep}}<label>ثمن الاستمرار <input type="text" inputmode="numeric" class="num" data-min="0" name="system.upkeep" value="{{system.upkeep}}"><small>٪ من ثمن الشدة كل دور، وصفر مجانًا</small></label>{{/if}}</div>
+        <p class="hint">ثمن الشدة يتضاعف مع كل درجة: 1 ثم 2 ثم 4 ثم 8 ثم 16.</p></section>
+      {{#if show.target}}<section class="block"><h2>من تصيب؟</h2><div class="fields">
+        {{#if show.rolls}}<label class="grow">إن آذت <select name="system.check">{{selectOptions D.CONTESTS selected=system.check}}</select></label>
+        <label>يصدها الخصم بـ <select name="system.against"><option value="">{{#if show.tactic}}ما يقوله الفن{{else}}ما يقوله السلاح{{/if}}</option>{{selectOptions D.AGAINST selected=system.against}}</select></label>{{/if}}
+        <label class="grow">الاستهداف <select name="system.target.kind">{{selectOptions D.TARGETS selected=system.target.kind}}</select></label>
+        {{#if show.range}}<label>المدى <input type="text" inputmode="numeric" class="num" data-min="0" name="system.target.range" value="{{system.target.range}}"></label>{{/if}}
+        {{#if show.count}}<label>أقصى عدد <input type="text" inputmode="numeric" class="num" data-min="1" name="system.target.count" value="{{system.target.count}}"></label>{{/if}}
+        {{#if show.size}}<label>{{#if show.round}}نصف القطر{{else}}الطول{{/if}} <input type="text" inputmode="numeric" class="num" data-min="0" name="system.target.size" value="{{system.target.size}}"></label>{{/if}}
+        {{#if show.angle}}<label>الزاوية <input type="text" inputmode="numeric" class="num" data-min="1" name="system.target.angle" value="{{system.target.angle}}"></label>{{/if}}
+        {{#if show.width}}<label>العرض <input type="text" inputmode="numeric" class="num" data-min="0" name="system.target.width" value="{{system.target.width}}"></label>{{/if}}
+        {{#if show.spare}}<label>إن آذت تصيب <select name="system.target.side">{{selectOptions D.SIDES selected=system.target.side}}</select></label><label class="check"><input type="checkbox" name="system.target.spareSelf" {{checked system.target.spareSelf}}> لا تصيب الملقي</label>{{/if}}</div><p class="hint">مدى صفر يعني مدى السلاح.</p></section>{{/if}}
+    {{else if (and (eq doc.type "art") (eq tab "deep"))}}
+      <section class="block"><header><h2>ما يفعله دائمًا</h2>{{#if editable}}<button type="button" class="link" data-action="addRow" data-path="system.changes">+ تغيير</button>{{/if}}</header>
+        <label class="grow">اسمه <input type="text" name="system.trait" value="{{system.trait}}" placeholder="انسياب"></label>
+        {{#each system.changes}}<div class="row"><select name="system.changes.{{@index}}.kind" aria-label="ماذا يغيّر">{{selectOptions @root.D.KNACKS selected=kind}}</select>
+          {{#unless (lookup @root.D.SIMPLE kind)}}<input type="text" inputmode="numeric" class="num" name="system.changes.{{@index}}.value" value="{{value}}" aria-label="المقدار">{{/unless}}
+          {{#if @root.editable}}<button type="button" class="icon" data-action="dropRow" data-path="system.changes" data-index="{{@index}}" aria-label="حذف">×</button>{{/if}}</div>{{else}}<p class="hint">بلا تغيير لا يفعل شيئًا. أضف واحدًا أو أكثر.</p>{{/each}}</section>
+      <section class="block"><h2>الإتقان</h2>
+        <label class="check"><input type="checkbox" name="system.mastered" {{checked system.mastered}}> متقن: ضربته الحاسمة تترك الأثر التالي</label>
+        <p class="hint">لكل شخصية نسختها، فقد يكون متقنًا عند واحد دون غيره.</p></section>
+      {{#each marks}}<section class="block"><header><h2>{{title}}</h2></header>
+        <div class="fields"><button type="button" class="slot step-art" data-action="pickImage" data-path="{{path}}.img" aria-label="تغيير الصورة"><img src="{{effect.img}}" alt=""></button><label class="grow">اسمه <input type="text" name="{{path}}.name" value="{{effect.name}}" placeholder="فارغ يعني بلا أثر"></label></div>
+        <input type="text" name="{{path}}.description" value="{{effect.description}}" placeholder="ماذا يحس من يصيبه؟" aria-label="وصفه">
+        {{> "systems/sard/templates/parts/effect-fields.hbs" effect=effect prefix=path}}</section>{{/each}}
+    {{else if (and (eq doc.type "technique") (eq tab "deep"))}}
+      {{#each marks}}<section class="block"><header><h2>{{title}}</h2></header>
+        <div class="fields"><button type="button" class="slot step-art" data-action="pickImage" data-path="{{path}}.img" aria-label="تغيير الصورة"><img src="{{effect.img}}" alt=""></button><label class="grow">اسمه <input type="text" name="{{path}}.name" value="{{effect.name}}" placeholder="فارغ يعني بلا أثر"></label></div>
+        <input type="text" name="{{path}}.description" value="{{effect.description}}" placeholder="ماذا يحس من يصيبه؟" aria-label="وصفه">
+        {{> "systems/sard/templates/parts/effect-fields.hbs" effect=effect prefix=path}}</section>{{/each}}
+    {{else if (eq tab "show")}}
+      {{> "systems/sard/templates/parts/shows.hbs"}}
+    {{else if (eq tab "deep")}}
+      <section class="block"><h2>الإتقان</h2>
+        <label class="check"><input type="checkbox" name="system.mastered" {{checked system.mastered}}> متقنة: تعمل خصائصها المتقدمة</label>
+        <p class="hint">حين تنجح تعويذتها نجاحًا حاسمًا تترك أثر الحسم{{#if show.dark}}، ويستطيع صاحبها أن يقلبها على خصومه{{/if}}. لكل شخصية نسختها، فقد تكون متقنة عند واحد دون غيره.</p></section>
+      {{#each marks}}<section class="block"><header><h2>{{title}}</h2></header>
+        <div class="fields"><button type="button" class="slot step-art" data-action="pickImage" data-path="{{path}}.img" aria-label="تغيير الصورة"><img src="{{effect.img}}" alt=""></button><label class="grow">اسمه <input type="text" name="{{path}}.name" value="{{effect.name}}" placeholder="فارغ يعني بلا أثر"></label></div>
+        <input type="text" name="{{path}}.description" value="{{effect.description}}" placeholder="ماذا يحس من يصيبه؟" aria-label="وصفه">
+        {{> "systems/sard/templates/parts/effect-fields.hbs" effect=effect prefix=path}}</section>{{/each}}
+      <section class="block"><h2>إن استُدعيت كائنًا</h2><div class="fields"><button type="button" class="slot step-art" data-action="pickImage" data-path="system.spirit.img" aria-label="تغيير الصورة"><img src="{{#if system.spirit.img}}{{system.spirit.img}}{{else}}{{img}}{{/if}}" alt=""></button>
+        <label class="grow">اسمه <input type="text" name="system.spirit.name" value="{{system.spirit.name}}" placeholder="عفريت {{name}}"></label></div></section>
+    {{else}}
+      <section class="block"><h2>الوصف</h2><textarea name="system.description" aria-label="الوصف">{{system.description}}</textarea></section>
+      <section class="block"><h2>طبعها</h2><div class="fields">
+        <label>أصلها <select name="system.way">{{selectOptions D.WAYS selected=system.way}}</select></label>
+        <label>تمس <select name="system.resource">{{selectOptions resourceNames selected=system.resource}}</select></label>
+        {{#if show.dark}}<label class="grow">وإن قُلبت آذت بـ <input type="text" name="system.dark" value="{{system.dark}}" placeholder="سم"></label>
+        {{else}}<label class="grow">أنواع ضررها <input type="text" name="system.types" value="{{system.types}}" placeholder="نار، أو أنواع يختار منها الملقي"></label>{{/if}}
+        <label>لونها <input type="color" name="system.color" value="{{system.color}}"></label></div></section>
+      <section class="block"><h2>كيف تُرمى؟</h2><div class="fields">
+        <label>المهارة <input type="text" name="system.skill" value="{{system.skill}}" list="{{uid}}-skills" placeholder="فارغ يعني السمة"></label>
+        <label>سمتها <select name="system.stat">{{selectOptions stats selected=system.stat}}</select></label>
+        <label>يصدها الخصم بـ <select name="system.against">{{selectOptions D.AGAINST selected=system.against}}</select></label>
+        <label class="grow">ضدها <input type="text" name="system.opposed" value="{{system.opposed}}" list="{{uid}}-runes" placeholder="من يعرف الضد يبطلها أسهل"></label></div></section>
+    {{/if}}
+    </div>
+  </main>
+  {{> "systems/sard/templates/parts/options.hbs"}}
+</div>

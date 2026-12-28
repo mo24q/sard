@@ -1,0 +1,1234 @@
+[
+  {
+    "name": "الفنون",
+    "color": "#6b2b35",
+    "items": [
+      {
+        "name": "السيافة",
+        "type": "art",
+        "img": "icons/weapons/swords/sword-guard.webp",
+        "system": {
+          "description": "ضربة تنتهي حيث يبدأ الدفاع. لا يقف السيف مكشوفًا أبدًا.",
+          "color": "#8fb4d9",
+          "source": "مدارس السيف في المدن الكبيرة، أو مبارز معتزل لا يعلّم إلا من يصمد أمامه.",
+          "phrase": "بالسيف",
+          "weapons": "سيف، كاتانا، ساطور، شفرة",
+          "tags": "قاطع، طويل",
+          "skill": "السيافة",
+          "dice": "1d8",
+          "type": "قاطع",
+          "range": 5,
+          "trait": "انسياب",
+          "changes": [
+            {
+              "kind": "poise",
+              "value": 1
+            }
+          ],
+          "mark": {
+            "name": "نزيف",
+            "img": "icons/skills/wounds/injury-triple-slash-bleed.webp",
+            "description": "يخسر 1d6 لكل درجة في نهاية كل دور، حتى يُضمَّد أو يستعيد شيئًا من صحته.",
+            "status": "bleeding",
+            "timing": "end",
+            "stack": 10,
+            "shake": {
+              "on": true,
+              "stat": "body",
+              "dc": 12
+            },
+            "ticks": [
+              {
+                "on": "turn",
+                "kind": "damage",
+                "amount": "1d6"
+              }
+            ],
+            "level": 1,
+            "rounds": 3
+          }
+        }
+      },
+      {
+        "name": "الرماحة",
+        "type": "art",
+        "img": "icons/weapons/polearms/spear-flared-wrapped.webp",
+        "system": {
+          "description": "من يمسك المسافة يمسك القتال.",
+          "color": "#e0b45c",
+          "source": "ثكنات الحرس، وقبائل الصيد التي تطارد ما هو أكبر منها.",
+          "phrase": "بالرمح",
+          "weapons": "رمح، حربة، مطرد، عصا",
+          "tags": "ثاقب، طويل",
+          "skill": "السيافة",
+          "dice": "1d8",
+          "type": "ثاقب",
+          "range": 10,
+          "trait": "مدى ممتد",
+          "changes": [
+            {
+              "kind": "far",
+              "value": 5
+            }
+          ],
+          "mark": {
+            "name": "مسمّر",
+            "img": "icons/skills/melee/spear-tips-triple-orange.webp",
+            "description": "الرمح ثبّته في مكانه: لا يتحرك حتى نهاية دوره.",
+            "rounds": 1,
+            "timing": "end",
+            "mods": [
+              {
+                "kind": "pace",
+                "key": "",
+                "value": 0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "التحطيم",
+        "type": "art",
+        "img": "icons/weapons/hammers/hammer-double-steel.webp",
+        "system": {
+          "description": "الدرع مجرد باب لم يُطرق بقوة كافية.",
+          "color": "#c9785a",
+          "source": "المناجم والمحاجر، وحدّادون يعرفون أين ينكسر الحديد.",
+          "phrase": "بالثقيل",
+          "weapons": "مطرقة، فأس، هراوة، دبوس",
+          "tags": "ساحق، ثقيل",
+          "skill": "السيافة",
+          "dice": "1d10",
+          "type": "ساحق",
+          "range": 5,
+          "trait": "تصديع",
+          "changes": [
+            {
+              "kind": "pierce",
+              "value": 2
+            }
+          ],
+          "mark": {
+            "name": "درع متصدع",
+            "img": "icons/skills/melee/shield-damaged-broken-gold.webp",
+            "description": "درعه مفتوح: دفاعاته أقل بنقطتين، وكل ضرر يصيبه يزيد نقطتين.",
+            "rounds": 2,
+            "timing": "end",
+            "mods": [
+              {
+                "kind": "roll",
+                "key": "الإنقاذ",
+                "value": -2
+              },
+              {
+                "kind": "resist",
+                "key": "",
+                "value": -2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "الملاكمة",
+        "type": "art",
+        "img": "icons/skills/melee/unarmed-punch-fist-blue.webp",
+        "system": {
+          "description": "الجسد كله سلاح، واليد الثانية تعرف ما ستفعله الأولى.",
+          "color": "#e58a4f",
+          "source": "حلبات المراهنة، والأديرة التي تدرّب الجسد قبل الروح.",
+          "phrase": "بالقبضة",
+          "weapons": "لكم، لكمة، ركل، ركلة، قبضة، قفاز",
+          "tags": "ساحق، جسد",
+          "skill": "الاشتباك",
+          "dice": "1d6",
+          "type": "ساحق",
+          "range": 5,
+          "trait": "يدان",
+          "changes": [
+            {
+              "kind": "steady",
+              "value": 1
+            }
+          ],
+          "mark": {
+            "name": "مشتت",
+            "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+            "description": "لا ردة له. الدرجة الثانية: و−2 على هجومه. الثالثة: و−1 على كل رمية.",
+            "status": "daze",
+            "timing": "end",
+            "stack": 3,
+            "rounds": 1,
+            "mods": [
+              {
+                "kind": "ban",
+                "key": "ردة"
+              },
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -2,
+                "at": 2,
+                "flat": true
+              },
+              {
+                "kind": "roll",
+                "key": "",
+                "value": -1,
+                "at": 3,
+                "flat": true
+              }
+            ],
+            "level": 2
+          }
+        }
+      },
+      {
+        "name": "الاغتيال",
+        "type": "art",
+        "img": "icons/weapons/daggers/dagger-straight-blue.webp",
+        "system": {
+          "description": "لا يبحث عن قوته، بل عن لحظة ضعفك.",
+          "color": "#9a86c9",
+          "source": "نقابات الظل، وقاتل مأجور ترك المهنة أو يكاد.",
+          "phrase": "بالخنجر",
+          "weapons": "خنجر، مخلب، سكين، نصل",
+          "tags": "ثاقب، قاطع، خفيف",
+          "skill": "السيافة",
+          "dice": "1d4",
+          "type": "ثاقب",
+          "range": 5,
+          "trait": "مقتل",
+          "changes": [
+            {
+              "kind": "prey",
+              "value": 6
+            }
+          ],
+          "mark": {
+            "name": "ضعيف",
+            "img": "icons/magic/control/debuff-energy-hold-pink.webp",
+            "description": "−2 على كل ضرر يسببه لكل درجة، بحد أدنى صفر.",
+            "status": "weak",
+            "timing": "end",
+            "stack": 10,
+            "rounds": 2,
+            "mods": [
+              {
+                "kind": "extra",
+                "key": "",
+                "value": -2
+              }
+            ],
+            "level": 1
+          }
+        }
+      },
+      {
+        "name": "الرماية",
+        "type": "art",
+        "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
+        "system": {
+          "description": "الطلقة تقول له أين لا يذهب.",
+          "color": "#d9c98f",
+          "source": "الصيادون وصائدو الجوائز، ورماة القوافل على الطرق الخطرة.",
+          "phrase": "بالرماية",
+          "weapons": "مسدس، قوس، نشاب، بندقية، رماية",
+          "tags": "ثاقب",
+          "skill": "الرماية",
+          "dice": "1d8",
+          "type": "ثاقب",
+          "range": 60,
+          "trait": "نيران كابحة",
+          "changes": [
+            {
+              "kind": "hamper",
+              "value": 10
+            }
+          ],
+          "mark": {
+            "name": "مكشوف",
+            "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
+            "description": "+2 لمن يهاجمه لكل درجة.",
+            "status": "target",
+            "timing": "end",
+            "stack": 3,
+            "rounds": 1,
+            "mods": [
+              {
+                "kind": "aimed",
+                "value": 2
+              }
+            ],
+            "level": 1
+          }
+        }
+      },
+      {
+        "name": "الحصن",
+        "type": "art",
+        "img": "icons/equipment/shield/heater-embossed-gold.webp",
+        "system": {
+          "description": "الترس ليس لك وحدك.",
+          "color": "#8fa9b5",
+          "source": "حرس الملوك، ومن وقف وحده في ممر ضيق وعاد.",
+          "phrase": "بالترس",
+          "weapons": "ترس",
+          "tags": "ساحق، ثقيل",
+          "skill": "الجسامة",
+          "dice": "1d6",
+          "type": "ساحق",
+          "range": 5,
+          "trait": "جدار",
+          "changes": [
+            {
+              "kind": "gift",
+              "value": 5
+            }
+          ],
+          "mark": {
+            "name": "مترنح",
+            "img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
+            "description": "لا يثبت على قدميه: −2 على كل هجوم لكل درجة.",
+            "status": "stagger",
+            "timing": "end",
+            "stack": 3,
+            "rounds": 1,
+            "mods": [
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -2
+              }
+            ],
+            "level": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "التقنيات",
+    "color": "#33506b",
+    "items": [
+      {
+        "name": "الضربة القاصمة",
+        "type": "technique",
+        "img": "icons/skills/melee/strike-blade-hooked-white-red.webp",
+        "system": {
+          "description": "ضربة واحدة فيها كل وزنك.",
+          "word": "قاصمة",
+          "basic": true,
+          "first": 1,
+          "source": "يعرفها كل من تعلّم فنًا."
+        }
+      },
+      {
+        "name": "الصدّ",
+        "type": "technique",
+        "img": "icons/skills/melee/shield-block-gray-orange.webp",
+        "system": {
+          "description": "ردة تخفف الضربة لحظة وقوعها.",
+          "word": "صدّ",
+          "basic": true,
+          "form": "guard",
+          "action": "reaction",
+          "distance": "near",
+          "value": 5,
+          "step": 4,
+          "most": 4,
+          "source": "يعرفها كل من تعلّم فنًا."
+        }
+      },
+      {
+        "name": "الخطوة الوامضة",
+        "type": "technique",
+        "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+        "system": {
+          "description": "مانا في الساقين، وقفزة لا يوقفها حاجز. كل درجة تزيد عشر أقدام.",
+          "word": "خطوة",
+          "basic": true,
+          "form": "step",
+          "action": "bonus",
+          "step": 10,
+          "most": 4,
+          "target": {
+            "kind": "point",
+            "range": 20
+          },
+          "source": "يعرفها كل من تعلّم فنًا."
+        }
+      },
+      {
+        "name": "القطع الأفقي",
+        "type": "technique",
+        "img": "icons/skills/melee/strike-axe-blood-red.webp",
+        "system": {
+          "description": "نصف دائرة أمامك. من أفلت ناله نصفها.",
+          "word": "قطع أفقي",
+          "distance": "near",
+          "needs": "قاطع، طويل",
+          "check": "graze",
+          "target": {
+            "kind": "cone",
+            "size": 10,
+            "angle": 180,
+            "side": "foes"
+          },
+          "source": "مبارز حوصر مرة ولم يمت."
+        }
+      },
+      {
+        "name": "الطعنة المخترقة",
+        "type": "technique",
+        "img": "icons/skills/melee/spear-tips-triple-orange.webp",
+        "system": {
+          "description": "خط مستقيم يمر من الأول إلى الأخير، ويتجاهل نقطتين من الدرع.",
+          "word": "طعنة مخترقة",
+          "distance": "near",
+          "needs": "ثاقب، قاطع",
+          "check": "graze",
+          "pierce": 2,
+          "target": {
+            "kind": "line",
+            "size": 15,
+            "width": 5,
+            "side": "foes"
+          },
+          "source": "رماة الرماح في الصفوف الأولى."
+        }
+      },
+      {
+        "name": "الصدمة الأرضية",
+        "type": "technique",
+        "img": "icons/magic/earth/strike-fist-stone-gray.webp",
+        "system": {
+          "description": "تضرب الأرض فتطيح من حولك. لا يصدها إلا جسد ثابت.",
+          "word": "صدمة",
+          "distance": "near",
+          "needs": "ساحق، جسد، ثقيل",
+          "cost": 2,
+          "against": "body",
+          "check": "graze",
+          "target": {
+            "kind": "burst",
+            "size": 10,
+            "side": "foes"
+          },
+          "mark": {
+            "name": "طايح",
+            "img": "icons/skills/wounds/injury-pain-body-orange.webp",
+            "description": "على الأرض: نصف سرعته، و−2 على هجومه، و+2 لمن يهاجمه. يزول حين يقوم.",
+            "status": "prone",
+            "timing": "end",
+            "mods": [
+              {
+                "kind": "pace",
+                "value": 50,
+                "flat": true
+              },
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -2
+              },
+              {
+                "kind": "aimed",
+                "value": 2
+              }
+            ],
+            "level": 1,
+            "rounds": 1
+          },
+          "source": "من نجا من زلزال، أو من وحش يمشي كالزلزال."
+        }
+      },
+      {
+        "name": "الوابل السريع",
+        "type": "technique",
+        "img": "icons/skills/melee/strikes-sword-scimitar.webp",
+        "system": {
+          "description": "ضربتان بنرد أصغر، وكل درجة ضربة أخرى.",
+          "word": "وابل",
+          "times": 2,
+          "grows": "blow",
+          "most": 4,
+          "source": "ملاكمو الحلبات، ورماة لا يحبون إعادة التلقيم."
+        }
+      },
+      {
+        "name": "الاندفاع الخاطف",
+        "type": "technique",
+        "img": "icons/skills/movement/figure-running-gray.webp",
+        "system": {
+          "description": "تقطع ثلاثين قدمًا وتصل مع ضربتك.",
+          "word": "اندفاع",
+          "distance": "near",
+          "move": true,
+          "target": {
+            "kind": "single",
+            "range": 30
+          },
+          "source": "فرسان بلا خيول."
+        }
+      },
+      {
+        "name": "الإطاحة",
+        "type": "technique",
+        "img": "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
+        "system": {
+          "description": "تكسر توازنه فيسقط. يصدها التحمل.",
+          "word": "إطاحة",
+          "distance": "near",
+          "against": "body",
+          "mark": {
+            "name": "طايح",
+            "img": "icons/skills/wounds/injury-pain-body-orange.webp",
+            "description": "على الأرض: نصف سرعته، و−2 على هجومه، و+2 لمن يهاجمه. يزول حين يقوم.",
+            "status": "prone",
+            "timing": "end",
+            "mods": [
+              {
+                "kind": "pace",
+                "value": 50,
+                "flat": true
+              },
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -2
+              },
+              {
+                "kind": "aimed",
+                "value": 2
+              }
+            ],
+            "level": 1,
+            "rounds": 1
+          },
+          "source": "المصارعون، ورعاة يسقطون الثيران."
+        }
+      },
+      {
+        "name": "التثبيت",
+        "type": "technique",
+        "img": "icons/magic/control/debuff-chains-shackles-movement-blue.webp",
+        "system": {
+          "description": "تمسكه أو تسمّره في مكانه حتى يفلت. يصدها التحمل.",
+          "word": "تثبيت",
+          "lighter": true,
+          "against": "body",
+          "mark": {
+            "name": "ممسوك",
+            "img": "icons/skills/melee/unarmed-punch-fist-blue.webp",
+            "description": "عالق في مكانه. يحاول الإفلات كل دور، وكل درجة قبضة تحتاج إفلاتًا.",
+            "status": "grappled",
+            "timing": "end",
+            "stack": 3,
+            "shake": {
+              "on": true,
+              "stat": "body",
+              "dc": 12
+            },
+            "mods": [
+              {
+                "kind": "pace",
+                "value": 0,
+                "flat": true
+              }
+            ],
+            "level": 1,
+            "rounds": 2
+          },
+          "source": "حرس السجون، وصائدو الجوائز الذين يُدفع لهم عن الحي."
+        }
+      },
+      {
+        "name": "الرمية المتشعبة",
+        "type": "technique",
+        "img": "icons/skills/ranged/arrows-flying-triple-blue.webp",
+        "system": {
+          "description": "رمية واحدة تصل إلى خصمين.",
+          "word": "رمية متشعبة",
+          "distance": "far",
+          "target": {
+            "kind": "multi",
+            "range": 0,
+            "count": 2
+          },
+          "source": "رماة الأبراج."
+        }
+      },
+      {
+        "name": "المطر",
+        "type": "technique",
+        "img": "icons/skills/ranged/arrows-triple-yellow-red.webp",
+        "system": {
+          "description": "تملأ السماء فوق دائرة. من أفلت ناله نصفه.",
+          "word": "مطر",
+          "distance": "far",
+          "cost": 2,
+          "first": 1,
+          "check": "graze",
+          "against": "mind",
+          "target": {
+            "kind": "circle",
+            "range": 0,
+            "size": 10,
+            "side": "foes"
+          },
+          "source": "كتيبة نسيها الناس، وبقي منها رامٍ واحد."
+        }
+      },
+      {
+        "name": "الوقفة",
+        "type": "technique",
+        "img": "icons/skills/melee/swords-parry-block-yellow.webp",
+        "system": {
+          "description": "وضعية تزيد كل ضربة من نوع سلاحك خمس جولات.",
+          "word": "وقفة",
+          "form": "stance",
+          "action": "bonus",
+          "cost": 1,
+          "upkeep": 25,
+          "value": 2,
+          "step": 1,
+          "rounds": 5,
+          "most": 4,
+          "source": "كل مدرسة لها وقفتها، ولا تعلّمها للغرباء."
+        }
+      },
+      {
+        "name": "وقفة الريح",
+        "type": "technique",
+        "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+        "system": {
+          "description": "خفيف على قدميه: عشر أقدام أسرع لكل درجة، واستجابته +2.",
+          "word": "وقفة ريح",
+          "form": "stance",
+          "action": "bonus",
+          "upkeep": 25,
+          "rounds": 5,
+          "most": 4,
+          "mark": {
+            "name": "وقفة الريح",
+            "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+            "description": "خفيف على قدميه: عشر أقدام أسرع لكل درجة، واستجابته +2.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "speed",
+                "value": 10
+              },
+              {
+                "kind": "roll",
+                "key": "الاستجابة",
+                "value": 2,
+                "flat": true
+              }
+            ]
+          },
+          "source": "راقص لم يمسه سيف."
+        }
+      },
+      {
+        "name": "وقفة الجبل",
+        "type": "technique",
+        "img": "icons/magic/earth/strike-body-stone-crumble.webp",
+        "system": {
+          "description": "لا يتزحزح: يخفف كل ضربة نقطة ودفاعاته أعلى بنقطة لكل درجة، ونصف سرعته.",
+          "word": "وقفة جبل",
+          "form": "stance",
+          "action": "bonus",
+          "upkeep": 25,
+          "rounds": 5,
+          "most": 4,
+          "mark": {
+            "name": "وقفة الجبل",
+            "img": "icons/magic/earth/strike-body-stone-crumble.webp",
+            "description": "لا يتزحزح: يخفف كل ضربة نقطة ودفاعاته أعلى بنقطة لكل درجة، ونصف سرعته.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "resist",
+                "key": "",
+                "value": 1
+              },
+              {
+                "kind": "roll",
+                "key": "الإنقاذ",
+                "value": 1
+              },
+              {
+                "kind": "pace",
+                "value": 50,
+                "flat": true
+              }
+            ]
+          },
+          "source": "حرّاس الممرات الذين لا يتراجعون."
+        }
+      },
+      {
+        "name": "وقفة الغضب",
+        "type": "technique",
+        "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+        "system": {
+          "description": "يترك الدفاع كله: كل ضرر يسببه يزيد نقطتين ونقطة لكل درجة، و+2 لمن يهاجمه.",
+          "word": "وقفة غضب",
+          "form": "stance",
+          "action": "bonus",
+          "upkeep": 25,
+          "rounds": 5,
+          "most": 4,
+          "mark": {
+            "name": "وقفة الغضب",
+            "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+            "description": "يترك الدفاع كله: كل ضرر يسببه يزيد نقطتين ونقطة لكل درجة، و+2 لمن يهاجمه.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "extra",
+                "key": "",
+                "value": 2,
+                "flat": true
+              },
+              {
+                "kind": "extra",
+                "key": "",
+                "value": 1
+              },
+              {
+                "kind": "aimed",
+                "value": 2,
+                "flat": true
+              }
+            ]
+          },
+          "source": "من فقد كل شيء إلا سلاحه."
+        }
+      },
+      {
+        "name": "الوسم",
+        "type": "technique",
+        "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
+        "system": {
+          "description": "تعيّن خصمًا فلا يغيب عنك: +2 على كل ما ترميه عليه. كل درجة تعيّن خصمًا آخر.",
+          "word": "وسم",
+          "form": "tactic",
+          "action": "bonus",
+          "check": "none",
+          "upkeep": 25,
+          "most": 4,
+          "target": {
+            "kind": "single",
+            "range": 60
+          },
+          "mark": {
+            "name": "موسوم",
+            "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
+            "description": "+2 لمن وسمه في كل ما يرميه عليه، ولا يستطيع أن يختفي.",
+            "rounds": 3,
+            "timing": "end",
+            "mods": [
+              {
+                "kind": "hunted",
+                "value": 2
+              },
+              {
+                "kind": "immune",
+                "key": "مخفي"
+              }
+            ]
+          },
+          "source": "صيادو الجوائز، ومن لا ينسى وجهًا."
+        }
+      },
+      {
+        "name": "الصرخة",
+        "type": "technique",
+        "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+        "system": {
+          "description": "صرخة تهز من حولك. من لم تصمد عزيمته خاف، وكل درجة ترفع خوفه.",
+          "word": "صرخة",
+          "form": "tactic",
+          "cost": 2,
+          "upkeep": 25,
+          "against": "soul",
+          "most": 4,
+          "target": {
+            "kind": "burst",
+            "size": 15,
+            "side": "foes"
+          },
+          "mark": {
+            "name": "خائف",
+            "img": "icons/magic/control/fear-fright-monster-purple-blue.webp",
+            "description": "−1 على كل رمية لكل درجة، ونصف سرعته. الثالثة: يتجمد فلا يقوى على أي فعل. يحاول أن يتماسك كل دور.",
+            "status": "fear",
+            "timing": "end",
+            "stack": 3,
+            "shake": {
+              "on": true,
+              "stat": "soul",
+              "dc": 12
+            },
+            "mods": [
+              {
+                "kind": "roll",
+                "key": "",
+                "value": -1
+              },
+              {
+                "kind": "pace",
+                "value": 50,
+                "flat": true
+              },
+              {
+                "kind": "ban",
+                "key": "فعل",
+                "at": 3
+              }
+            ],
+            "level": 1,
+            "rounds": 2
+          },
+          "source": "قبائل لا تبدأ الحرب إلا بأصواتها."
+        }
+      },
+      {
+        "name": "جدار الدروع",
+        "type": "technique",
+        "img": "icons/skills/melee/shield-block-gray-orange.webp",
+        "system": {
+          "description": "نداء واحد يرص الصف: صحة مؤقتة لك ولحلفائك من حولك.",
+          "word": "جدار دروع",
+          "form": "tactic",
+          "cost": 2,
+          "gives": "temp",
+          "check": "none",
+          "value": 3,
+          "step": 4,
+          "most": 4,
+          "target": {
+            "kind": "burst",
+            "size": 15,
+            "side": "allies",
+            "spareSelf": false
+          },
+          "source": "فرقة لم يبق منها إلا من وقف مع صاحبه."
+        }
+      },
+      {
+        "name": "التأهب",
+        "type": "technique",
+        "img": "icons/skills/melee/shield-block-gray-orange.webp",
+        "system": {
+          "description": "لا تضرب، بل تنتظر: −2 لكل من يهاجمك حتى دورك القادم، ودفاعاتك أعلى بنقطة لكل درجة.",
+          "word": "تأهب",
+          "form": "tactic",
+          "action": "bonus",
+          "check": "none",
+          "most": 4,
+          "target": {
+            "kind": "self"
+          },
+          "mark": {
+            "name": "على أهبة",
+            "img": "icons/magic/defensive/barrier-shield-dome-deflect-teal.webp",
+            "description": "ينتظر الضربة قبل أن تأتي.",
+            "rounds": 1,
+            "timing": "start",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "aimed",
+                "value": -2,
+                "flat": true
+              },
+              {
+                "kind": "roll",
+                "key": "الإنقاذ",
+                "value": 1
+              }
+            ]
+          },
+          "source": "الحرّاس في نوبات الليل."
+        }
+      },
+      {
+        "name": "التقاط النفس",
+        "type": "technique",
+        "img": "icons/magic/life/heart-cross-green.webp",
+        "system": {
+          "description": "تشد جرحك وتعود واقفًا.",
+          "word": "التقاط النفس",
+          "form": "tactic",
+          "action": "bonus",
+          "gives": "heal",
+          "check": "none",
+          "value": 1,
+          "step": 3,
+          "most": 4,
+          "target": {
+            "kind": "self"
+          },
+          "source": "من تعوّد أن يقاتل بلا طبيب."
+        }
+      }
+    ]
+  },
+  {
+    "name": "المتغيرات",
+    "color": "#2f5b41",
+    "items": [
+      {
+        "name": "التركيز",
+        "type": "knack",
+        "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
+        "system": {
+          "description": "+2 على رميتها.",
+          "source": "ناسك ينظر إلى الشمعة سنة قبل أن يضرب.",
+          "phrase": "بتركيز",
+          "cost": 1,
+          "share": 25,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "aim",
+              "value": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "التسريع",
+        "type": "knack",
+        "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+        "system": {
+          "description": "تُستخدم نفلًا بدل الفعل.",
+          "source": "لص لم يره أحد يخرج يده من جيبه.",
+          "phrase": "خاطفة",
+          "cost": 2,
+          "share": 100,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "quicker",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "الاستجابة",
+        "type": "knack",
+        "img": "icons/skills/melee/swords-parry-block-blue.webp",
+        "system": {
+          "description": "تُستخدم ردة على من ضربك.",
+          "source": "مبارز لا يبدأ القتال أبدًا.",
+          "phrase": "ردًا",
+          "cost": 1,
+          "share": 50,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "reaction",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "القذف",
+        "type": "knack",
+        "img": "icons/skills/melee/strike-sword-slashing-red.webp",
+        "system": {
+          "description": "تطير الضربة القريبة موجة مانا حتى ثلاثين قدمًا، وتطول مساحتها.",
+          "source": "سيف قديم ترك صاحبه أثره على الجدار البعيد.",
+          "phrase": "طائرة",
+          "cost": 1,
+          "share": 50,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "project",
+              "value": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "التغليف",
+        "type": "knack",
+        "img": "icons/magic/fire/dagger-rune-enchant-teal.webp",
+        "system": {
+          "description": "مانا خام حول السلاح: 1d4 زيادة، وتتجاهل ثلاثًا من المقاومة.",
+          "source": "حدّاد يطرق بالمانا بدل النار.",
+          "phrase": "مغلفة",
+          "cost": 1,
+          "share": 50,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "coat",
+              "value": 4
+            },
+            {
+              "kind": "pierce",
+              "value": 3
+            }
+          ]
+        }
+      },
+      {
+        "name": "الاستدامة",
+        "type": "knack",
+        "img": "icons/magic/time/hourglass-yellow-green.webp",
+        "system": {
+          "description": "الوقفة وأثر الضربة والمناورة تبقى ثلاث جولات أطول، والصدّ يرد ثلاث ضربات.",
+          "source": "حارس وقف على بابه ثلاثة أيام.",
+          "phrase": "بدوام",
+          "cost": 1,
+          "share": 25,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "rounds",
+              "value": 3
+            }
+          ]
+        }
+      },
+      {
+        "name": "الامتداد",
+        "type": "knack",
+        "img": "icons/magic/movement/trail-streak-pink.webp",
+        "system": {
+          "description": "ضعف المدى، أو مرة ونصف من المساحة.",
+          "source": "راقصو الشرائط في مهرجان الربيع.",
+          "phrase": "ممتدة",
+          "cost": 1,
+          "share": 25,
+          "stack": 2,
+          "changes": [
+            {
+              "kind": "reach",
+              "value": 200
+            }
+          ]
+        }
+      },
+      {
+        "name": "الدفعة",
+        "type": "knack",
+        "img": "icons/magic/air/air-wave-gust-blue.webp",
+        "system": {
+          "description": "تدفع من تصيبه عشر أقدام.",
+          "source": "ثور هائج، ومن وقف في وجهه.",
+          "phrase": "بدفعة",
+          "cost": 1,
+          "share": 0,
+          "stack": 3,
+          "changes": [
+            {
+              "kind": "push",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "name": "الجذبة",
+        "type": "knack",
+        "img": "icons/magic/control/energy-stream-link-blue.webp",
+        "system": {
+          "description": "تسحب من تصيبه عشر أقدام.",
+          "source": "صيادو الحيتان.",
+          "phrase": "بجذبة",
+          "cost": 1,
+          "share": 0,
+          "stack": 3,
+          "changes": [
+            {
+              "kind": "pull",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "name": "الارتداد",
+        "type": "knack",
+        "img": "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+        "system": {
+          "description": "تكمل الضربة إلى هدف آخر.",
+          "source": "من قاتل ظهره إلى الجدار أكثر من مرة.",
+          "phrase": "إلى آخر",
+          "cost": 2,
+          "share": 100,
+          "stack": 2,
+          "changes": [
+            {
+              "kind": "count",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "الخدعة",
+        "type": "knack",
+        "img": "icons/magic/control/mouth-smile-deception-purple.webp",
+        "system": {
+          "description": "ينظر إلى اليد الخطأ، فلا يصدها إلا استجابته ولو كان جسده جبلًا.",
+          "source": "مقامر، أو ممثل، أو كلاهما.",
+          "phrase": "بخدعة",
+          "cost": 1,
+          "share": 25,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "feint",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "الإجهاز",
+        "type": "knack",
+        "img": "icons/magic/death/skull-humanoid-white-red.webp",
+        "system": {
+          "description": "نردا سلاح إضافيان على من بقي له نصف صحته أو أقل.",
+          "source": "جلاد تعب من عمله.",
+          "phrase": "مجهزة",
+          "cost": 1,
+          "share": 50,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "finish",
+              "value": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "الذود",
+        "type": "knack",
+        "img": "icons/magic/defensive/armor-shield-barrier-steel.webp",
+        "system": {
+          "description": "صدّك يقع على حليف ضمن ثلاثين قدمًا لحظة يُضرب.",
+          "source": "من خسر صاحبه مرة.",
+          "phrase": "لحليف",
+          "cost": 1,
+          "share": 25,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "gift",
+              "value": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "الدمج",
+        "type": "knack",
+        "img": "icons/magic/symbols/runes-star-pentagon-orange.webp",
+        "system": {
+          "description": "تحمل الضربة غائرة تعرفها: نوع ضررها، وأثر حسمها إن أتقنتها.",
+          "source": "ساحر ومحارب تقاسما الخيمة نفسها.",
+          "phrase": "منقوشة",
+          "cost": 1,
+          "share": 0,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "infuse",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "المباغتة",
+        "type": "knack",
+        "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+        "system": {
+          "description": "تنتهي قبل أن يفهم، فلا يُرد عليها.",
+          "source": "نقابات الظل.",
+          "phrase": "مباغتة",
+          "cost": 1,
+          "share": 0,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "quiet",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "ثمن الدم",
+        "type": "knack",
+        "img": "icons/magic/unholy/strike-beam-blood-red-purple.webp",
+        "system": {
+          "description": "نصف الثمن من صحتك: نقطتان لكل مانا.",
+          "source": "عهد لا يُقال أين يُؤخذ.",
+          "phrase": "بالدم",
+          "cost": 0,
+          "share": 0,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "blood",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "التهور",
+        "type": "knack",
+        "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+        "system": {
+          "description": "مانا أقل، و−2 على رميتها. كررها لتوفر أكثر وتخسر أكثر.",
+          "source": "كل محارب شاب.",
+          "phrase": "بتهور",
+          "cost": -1,
+          "share": -20,
+          "stack": 3,
+          "changes": [
+            {
+              "kind": "aim",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "الانكشاف",
+        "type": "knack",
+        "img": "icons/skills/melee/shield-damaged-broken-gold.webp",
+        "system": {
+          "description": "مانا أقل، لكن +2 لكل من يهاجمك حتى دورك القادم.",
+          "source": "من لا ينوي أن يعيش بعد هذه الضربة.",
+          "phrase": "مكشوفة",
+          "cost": -1,
+          "share": -20,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "bare",
+              "value": 1
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

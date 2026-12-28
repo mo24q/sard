@@ -1,0 +1,21 @@
+{
+  "manifest_version": "0.3",
+  "name": "sard-claude",
+  "display_name": "سرد",
+  "version": "1.2.3",
+  "description": "يقرأ الذكاء الاصطناعي شخصيات عالمك المفتوح في Foundry وأغراضه ويومياته ويعدّلها وينشئها مباشرة.",
+  "author": { "name": "Mohammed" },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/server/index.js"] }
+  },
+  "tools": [
+    { "name": "sard_read", "description": "Read characters of the open world" },
+    { "name": "sard_edit", "description": "Change a character" },
+    { "name": "sard_create", "description": "Create a character" },
+    { "name": "sard_item", "description": "Create or change a world item" },
+    { "name": "sard_journal", "description": "Create or change a journal" }
+  ],
+  "compatibility": { "platforms": ["win32", "darwin", "linux"], "runtimes": { "node": ">=18" } }
+}

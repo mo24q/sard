@@ -1,0 +1,30 @@
+<div class="sheet chase{{#if joining}} joining{{/if}}{{#if gm}} gm{{/if}}" dir="rtl">
+  <div class="chase-frame">
+  <div class="chase-board" dir="ltr">
+    <div class="chase-map" data-width="{{width}}" data-height="{{height}}" style="width: {{width}}px; height: {{height}}px">
+      <svg width="{{width}}" height="{{height}}">
+        <defs><marker id="sard-chase-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9"/></marker></defs>
+        <g class="chase-links">{{#each links}}<g data-link="{{id}}" class="link{{#if hidden}} veiled{{/if}}{{#if on}} on{{/if}}"{{#if @root.gm}} data-action="link"{{/if}}><path class="line" d="{{d}}" marker-end="url(#sard-chase-arrow)"{{#if both}} marker-start="url(#sard-chase-arrow)"{{/if}}/>{{#if @root.gm}}<path class="grip" d="{{d}}"/>{{/if}}</g>{{/each}}</g>
+        <path class="chase-draw" d=""/>
+      </svg>
+      {{#each boxes}}<div class="chase-cell{{#if kind}} is-{{kind}}{{/if}}{{#if hidden}} veiled{{/if}}{{#if on}} on{{/if}}{{#if small}} small{{/if}}" data-cell="{{id}}" dir="rtl" style="left: {{x}}px; top: {{y}}px; width: {{w}}px; height: {{h}}px">
+        {{#if people}}<div class="chase-people">{{#each people}}{{#if @root.gm}}<button type="button" class="chase-face {{side}}{{#if on}} on{{/if}}{{#if hidden}} unseen{{/if}}" data-action="person" data-id="{{id}}" data-person="{{id}}" draggable="true" aria-label="{{name}}" aria-pressed="{{on}}" data-tooltip="{{name}}{{#if hidden}}، مخفي عن اللاعبين{{/if}}"><img src="{{img}}" alt="" draggable="false">{{#if hidden}}<i class="fa-solid fa-eye-slash"></i>{{else if veiled}}<i class="fa-solid fa-masks-theater"></i>{{/if}}</button>{{else}}<span class="chase-face {{side}}" data-person="{{id}}" data-tooltip="{{name}}"><img src="{{img}}" alt="{{name}}" draggable="false"></span>{{/if}}{{/each}}</div>{{/if}}
+        {{#if @root.gm}}<button type="button" class="chase-tile" data-action="place" aria-label="{{label}}" aria-pressed="{{on}}">{{else}}<div class="chase-tile">{{/if}}{{#if sign}}<i class="fa-solid {{sign}}"></i>{{/if}}<span>{{#if name}}{{name}}{{else}}{{number}}{{/if}}</span>{{#if @root.gm}}</button><span class="chase-dot" data-tooltip="اسحب منها سهمًا إلى مكان آخر، أو إلى الفراغ لمكان جديد"></span>{{else}}</div>{{/if}}
+      </div>{{/each}}
+    </div>
+  </div>
+  {{#if gm}}<div class="chase-view"><button type="button" data-action="closer" aria-label="قرّب" data-tooltip="قرّب"><i class="fa-solid fa-plus"></i></button><button type="button" data-action="farther" aria-label="بعّد" data-tooltip="بعّد"><i class="fa-solid fa-minus"></i></button><button type="button" data-action="fit" aria-label="اعرض الكل" data-tooltip="اعرض الكل"><i class="fa-solid fa-expand"></i></button></div>{{/if}}
+  </div>
+  {{#if gm}}
+  <div class="chase-bench"><h4>خارج الخريطة</h4>{{#each bench}}<button type="button" class="chase-face {{side}}{{#if on}} on{{/if}}{{#if hidden}} unseen{{/if}}" data-action="person" data-id="{{id}}" data-person="{{id}}" draggable="true" aria-label="{{name}}" aria-pressed="{{on}}" data-tooltip="{{name}}"><img src="{{img}}" alt="" draggable="false">{{#if hidden}}<i class="fa-solid fa-eye-slash"></i>{{/if}}</button>{{else}}<small>اسحب شخصيات أو مجلدات من القائمة الجانبية إلى أي مكان، أو أضف من حددتهم على الخريطة.</small>{{/each}}</div>
+  <footer class="chase-tools">
+    {{#if joining}}<span>انقر كل مكان يصل إليه السهم.</span><button type="button" class="primary" data-action="done">تم</button>
+    {{else if place}}<input type="text" name="name" value="{{place.name}}" maxlength="40" placeholder="اسم المكان" aria-label="اسم المكان" autocomplete="off">
+    <span class="pills">{{#each place.kinds}}<button type="button" class="pill" data-action="kind" data-kind="{{id}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</span>
+    <button type="button" data-action="add">مكان بعده</button><button type="button" data-action="connect">أسهم منه</button><button type="button" data-action="conceal" aria-pressed="{{place.hidden}}">مخفي عن اللاعبين</button><button type="button" data-action="drop">احذفه</button><button type="button" class="link" data-action="done">تم</button>
+    {{else if arrow}}<span>سهم من <b>{{arrow.from}}</b> إلى <b>{{arrow.to}}</b></span><button type="button" data-action="turn">اعكسه</button><button type="button" data-action="both" aria-pressed="{{arrow.both}}">في الاتجاهين</button><button type="button" data-action="unlink">احذفه</button><button type="button" class="link" data-action="done">تم</button>
+    {{else if person}}<b>{{person.name}}</b><span>اسحبه، أو انقر المكان الذي ينتقل إليه.</span><button type="button" data-action="hide" aria-pressed="{{person.hidden}}">مخفي عن اللاعبين</button><button type="button" data-action="sheet">ورقته</button><button type="button" data-action="out">أخرجه من المطاردة</button><button type="button" class="link" data-action="done">تم</button>
+    {{else}}<button type="button" data-action="add"><i class="fa-solid fa-plus"></i> مكان</button><button type="button" data-action="selected">أضف المحددين على الخريطة</button><button type="button" data-action="show" class="{{#unless shown}}primary{{/unless}}">{{#if shown}}أخفها عن اللاعبين{{else}}اعرضها للاعبين{{/if}}</button><button type="button" class="link" data-action="fresh">مطاردة جديدة</button>{{/if}}
+  </footer>
+  {{/if}}
+</div>

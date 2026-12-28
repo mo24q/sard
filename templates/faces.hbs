@@ -1,0 +1,5 @@
+<div class="sheet crowd" dir="rtl">
+  <div class="faces-find"><input type="text" name="query" value="{{query}}" placeholder="ابحث بالاسم أو الصنف أو المجلد" autocomplete="off" autofocus><button type="button" data-action="any" data-tooltip="من المعروضين، ممن ليسوا على هذه الخريطة ولم يقابلهم اللاعبون"><i class="fa-solid fa-dice"></i> {{#if many}}لكل واحد عشوائيًا{{else}}عشوائي{{/if}}</button></div>
+  <p class="quiet">{{who}}</p>
+  <div class="faces-grid">{{#each rows}}<button type="button" data-action="wear" data-id="{{id}}" class="{{#if used}}used{{/if}}" data-tooltip="{{info}}{{#if used}} · على الخريطة الآن{{/if}}">{{#if met}}<i class="fa-solid fa-check met" role="img" aria-label="قابلوه"></i>{{/if}}{{#if heard}}<i class="fa-solid fa-ear-listen heard" role="img" aria-label="سمعوا عنه"></i>{{/if}}<img src="{{img}}" alt="" loading="lazy"><span>{{name}}</span>{{#if folder}}<small>{{folder}}</small>{{/if}}</button>{{else}}<p class="quiet">{{#if none}}لا شخصيات في عالمك بعد. اصنعها من مدار، ثم عد إلى هنا.{{else}}لا أحد بهذه الكلمات.{{/if}}</p>{{/each}}</div>
+</div>

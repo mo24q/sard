@@ -1,0 +1,51 @@
+{{#if (and @root.editable (not effect.mods.length) (not effect.ticks.length))}}
+<div class="starters"><h4>ابدأ من فكرة</h4><div>{{#each @root.effectPresets}}<button type="button" class="pill" data-action="effectPreset" data-path="{{../prefix}}" data-index="{{@index}}"><img src="{{img}}" alt="">{{name}}</button>{{/each}}</div></div>
+{{/if}}
+<div class="rows"><header><h4>يغيّر القيم</h4>{{#if @root.editable}}<button type="button" class="link" data-action="addRow" data-path="{{prefix}}.mods">+ تعديل</button>{{/if}}</header>
+  {{#each effect.mods}}
+  <div class="row"><select name="{{../prefix}}.mods.{{@index}}.kind" aria-label="نوع التعديل">{{#unless (lookup @root.D.MODS kind)}}<option value="{{kind}}" selected>ملغى: {{lookup @root.D.RETIRED kind}}</option>{{/unless}}{{selectOptions @root.D.MODS selected=kind}}</select>
+    {{#if (lookup @root.D.KEYS kind)}}<input type="text" name="{{../prefix}}.mods.{{@index}}.key" value="{{key}}" list="{{@root.uid}}-{{lookup @root.D.WORDS kind}}" placeholder="{{lookup @root.D.KEYS kind}}" aria-label="ينطبق على">{{/if}}
+    {{#unless (lookup @root.D.PLAIN kind)}}<input type="text" inputmode="numeric" class="num" name="{{../prefix}}.mods.{{@index}}.value" value="{{value}}" aria-label="المقدار">
+    <select class="per" name="{{../prefix}}.mods.{{@index}}.per" aria-label="يتضاعف">{{selectOptions @root.D.PER selected=per}}</select>{{/unless}}
+    {{#if (gt ../effect.stack 1)}}<label class="at">من الدرجة <input type="text" inputmode="numeric" class="num" data-min="1" name="{{../prefix}}.mods.{{@index}}.at" value="{{at}}"></label><label class="check" data-tooltip="يبقى كما هو مهما ارتفعت الدرجة"><input type="checkbox" name="{{../prefix}}.mods.{{@index}}.flat" {{checked flat}}> ثابت</label>{{/if}}
+    {{#if @root.editable}}<button type="button" class="icon" data-action="dropRow" data-path="{{../prefix}}.mods" data-index="{{@index}}" aria-label="حذف">×</button>{{/if}}</div>
+  {{/each}}
+</div>
+<div class="rows"><header><h4>يفعل من نفسه</h4>{{#if @root.editable}}<button type="button" class="link" data-action="addRow" data-path="{{prefix}}.ticks">+ حدث</button>{{/if}}</header>
+  {{#each effect.ticks}}
+  <div class="row event"><select name="{{../prefix}}.ticks.{{@index}}.on" aria-label="متى">{{selectOptions @root.D.EVENTS selected=on}}</select>
+    <select name="{{../prefix}}.ticks.{{@index}}.kind" aria-label="الحدث">{{selectOptions @root.D.TICKS selected=kind}}</select>
+    <select name="{{../prefix}}.ticks.{{@index}}.who" aria-label="على من" data-tooltip="الطرف الآخر: من ضربه، أو من ضربه هو، أو من وضع التأثير">{{selectOptions @root.D.WHOM selected=who}}</select>
+    {{#if (or (eq kind "effect") (eq kind "remove") (eq kind "ability"))}}<input type="text" name="{{../prefix}}.ticks.{{@index}}.name" value="{{name}}" list="{{@root.uid}}-{{#if (eq kind "ability")}}abilities{{else}}effects{{/if}}" placeholder="{{#if (eq kind "remove")}}اسم التأثير، أو فارغ ليزول هذا{{else}}{{#if (eq kind "ability")}}اسم القدرة{{else}}اسم التأثير{{/if}}{{/if}}" aria-label="الاسم">
+    {{else}}<input type="text" class="formula" name="{{../prefix}}.ticks.{{@index}}.amount" value="{{amount}}" aria-label="المقدار" data-tooltip="مثل 1d6 + [الجسد]. و[الضرر] هو ضرر الضربة نفسها">
+    {{#if (eq kind "damage")}}<input type="text" name="{{../prefix}}.ticks.{{@index}}.type" value="{{type}}" list="{{@root.uid}}-types" placeholder="نوع الضرر" aria-label="نوع الضرر">{{/if}}
+    {{#if (or (eq kind "gain") (eq kind "lose") (eq kind "temp") (eq kind "damage"))}}<select name="{{../prefix}}.ticks.{{@index}}.resource" aria-label="المورد">{{selectOptions @root.resourceNames selected=resource}}</select>{{/if}}{{/if}}
+    {{#if (gt ../effect.stack 1)}}<label class="at">من الدرجة <input type="text" inputmode="numeric" class="num" data-min="1" name="{{../prefix}}.ticks.{{@index}}.at" value="{{at}}"></label><label class="check" data-tooltip="يبقى كما هو مهما ارتفعت الدرجة"><input type="checkbox" name="{{../prefix}}.ticks.{{@index}}.flat" {{checked flat}}> ثابت</label>{{/if}}
+    {{#if @root.editable}}<button type="button" class="icon" data-action="dropRow" data-path="{{../prefix}}.ticks" data-index="{{@index}}" aria-label="حذف">×</button>{{/if}}</div>
+  {{/each}}
+</div>
+{{#unless passive}}
+<details data-fold="{{prefix}}.time" {{#if (or effect.rounds effect.hits effect.shake.on (gt effect.stack 1))}}open{{/if}}><summary>كم يدوم؟</summary><div class="fields">
+  <label>المدة بالجولات <input type="text" inputmode="numeric" class="num" data-min="0" name="{{prefix}}.rounds" value="{{effect.rounds}}"><small>صفر حتى يُزال</small></label>
+  <label>ينتهي بعد ضربات <input type="text" inputmode="numeric" class="num" data-min="0" name="{{prefix}}.hits" value="{{effect.hits}}"><small>صفر بلا حد</small></label>
+  <label>درجته حين يُطبَّق <input type="text" inputmode="numeric" class="num" data-min="1" name="{{prefix}}.level" value="{{effect.level}}"><small>نزيف بدرجة 2 يعني 2d6</small></label>
+  <label>أعلى درجة <input type="text" inputmode="numeric" class="num" data-min="1" name="{{prefix}}.stack" value="{{effect.stack}}"><small>1 يعني بلا درجات</small></label>
+  <label>يُحسب في <select name="{{prefix}}.timing">{{selectOptions @root.D.TIMINGS selected=effect.timing}}</select></label>
+  <label class="check"><input type="checkbox" name="{{prefix}}.shake.on" {{checked effect.shake.on}}> يرمي كل دور ليتخلص منه</label>
+  {{#if effect.shake.on}}<label>يرمي <select name="{{prefix}}.shake.stat">{{selectOptions @root.saves selected=effect.shake.stat}}</select></label>
+  <label>الصعوبة <input type="text" inputmode="numeric" class="num" data-min="0" name="{{prefix}}.shake.dc" value="{{effect.shake.dc}}"><small>صفر من القدرة</small></label>{{/if}}
+</div></details>
+{{else}}{{#if effect.ticks.length}}<div class="fields"><label>يُحسب في <select name="{{prefix}}.timing">{{selectOptions @root.D.TIMINGS selected=effect.timing}}</select></label></div>{{/if}}{{/unless}}
+<details data-fold="{{prefix}}.look" {{#if (or effect.status effect.look.img effect.look.light effect.look.sense (not (eq effect.look.scale 1)) (not (eq effect.look.alpha 1)))}}open{{/if}}><summary>كيف يبدو على الخريطة؟</summary><div class="fields">
+  <label>حالة من فاوندري <select name="{{prefix}}.status"><option value="">بلا حالة</option>{{selectOptions @root.D.STATUSES selected=effect.status}}</select></label>
+  <label>حجم الرمز × <input type="text" inputmode="decimal" class="num" data-min="0.2" name="{{prefix}}.look.scale" value="{{effect.look.scale}}"></label>
+  <label>ظهوره من 0 إلى 1 <input type="text" inputmode="decimal" class="num" data-min="0" name="{{prefix}}.look.alpha" value="{{effect.look.alpha}}"></label>
+  <label>ضوء حوله <input type="text" inputmode="numeric" class="num" data-min="0" name="{{prefix}}.look.light" value="{{effect.look.light}}"></label>
+  {{#if effect.look.light}}<label>لون الضوء <input type="color" name="{{prefix}}.look.color" value="{{#if effect.look.color}}{{effect.look.color}}{{else}}#ffd9a0{{/if}}"></label>{{/if}}
+  <label>يحس بمن حوله حتى <input type="text" inputmode="numeric" class="num" data-min="0" name="{{prefix}}.look.sense" value="{{effect.look.sense}}"><small>بالأقدام، ولو خلف جدار</small></label>
+  <label class="grow">صورة أخرى للرمز <span class="pick"><input type="text" dir="ltr" name="{{prefix}}.look.img" value="{{effect.look.img}}" placeholder="صورته المعتادة">{{#if @root.editable}}<button type="button" class="icon" data-action="pickImage" data-path="{{prefix}}.look.img" aria-label="اختر صورة"><i class="fa-solid fa-image"></i></button>{{/if}}</span></label>
+</div></details>
+<details data-fold="{{prefix}}.gate" {{#if effect.gate.percent}}open{{/if}}><summary>يعمل بشرط؟</summary><div class="fields">
+  <label>فقط إذا بلغ <select name="{{prefix}}.gate.resource">{{selectOptions @root.resourceNames selected=effect.gate.resource}}</select></label>
+  <label>نسبة أو أقل ٪ <input type="text" inputmode="numeric" class="num" data-min="0" name="{{prefix}}.gate.percent" value="{{effect.gate.percent}}"><small>صفر يعني دائمًا</small></label>
+</div></details>

@@ -1,0 +1,19 @@
+<div class="effects" dir="rtl">
+  <header class="who">{{#each who}}<span><img src="{{img}}" alt=""> {{name}}</span>{{else}}<p class="quiet">اختر رمزًا أو أكثر على الخريطة، وتبقى هذه النافذة معك.</p>{{/each}}</header>
+  {{#if now}}<div class="now">{{#each now}}<span class="worn" data-tip="{{uuid}}"><button type="button" data-action="open" data-uuid="{{uuid}}"><img src="{{img}}" alt=""> {{name}}{{#if left}} <small>بقي {{left}}</small>{{/if}}{{#if of}} <small>{{of}}</small>{{/if}}</button>{{#if levels}}<button type="button" class="glyph step" data-action="less" data-uuid="{{uuid}}" data-tooltip="درجة أقل" aria-label="درجة أقل: {{name}}"><i class="fa-solid fa-minus"></i></button><button type="button" class="glyph step" data-action="more" data-uuid="{{uuid}}" data-tooltip="درجة أعلى" aria-label="درجة أعلى: {{name}}" {{#if top}}disabled{{/if}}><i class="fa-solid fa-plus"></i></button>{{/if}}<button type="button" class="glyph" data-action="drop" data-uuid="{{uuid}}" aria-label="إزالة {{name}}"><i class="fa-solid fa-xmark"></i></button></span>{{/each}}</div>{{/if}}
+  {{#if who}}
+  <section class="quick"><h4>تأثير سريع</h4>
+    <div class="fields"><label>على <select name="key">{{#each reach}}<optgroup label="{{label}}">{{#each list}}<option value="{{id}}" {{#if on}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}</select></label>
+      <label>لمدة <select name="rounds">{{#each lengths}}<option value="{{id}}" {{#if on}}selected{{/if}}>{{label}}</option>{{/each}}</select></label></div>
+    <label class="why">السبب <input type="text" name="name" value="{{named}}" placeholder="اختياري، ويظهر بجانب الرقم عند الرمي" autocomplete="off" maxlength="40"></label>
+    <div class="amounts" dir="ltr">{{#each amounts}}<button type="button" data-action="quick" data-value="{{n}}" data-side="{{side}}">{{text}}</button>{{/each}}</div>
+    <div class="amounts dice" dir="ltr">{{#each dice}}<button type="button" data-action="quick" data-dice="1" data-value="{{n}}" data-side="{{side}}"><i class="fa-solid fa-dice-d20"></i> <bdi>{{text}}</bdi></button>{{/each}}</div>
+    <p class="quiet">الأرقام للأغلب، والنرد لما هو قوي حقًا.</p>
+  </section>
+  <p class="quiet">نقرة تضيف التأثير، وكل نقرة بعدها ترفع درجته. يمين الفأرة يحذفه.</p>
+  <div class="conditions">
+    {{#each groups}}<section><h4>{{label}}</h4><div>{{#each list}}<button type="button" class="condition{{#if on}} on{{/if}}{{#if some}} some{{/if}}" data-action="toggle" data-index="{{index}}" data-tip="c{{index}}" aria-pressed="{{on}}"><img src="{{img}}" alt=""><span>{{name}}</span>{{#if level}}<b class="level">{{level}}</b>{{/if}}</button>{{/each}}</div></section>{{/each}}
+  </div>
+  <footer><button type="button" class="link" data-action="custom"><i class="fa-solid fa-plus"></i> تأثير من الصفر</button></footer>
+  {{/if}}
+</div>

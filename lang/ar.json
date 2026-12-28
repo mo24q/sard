@@ -1,0 +1,29 @@
+{
+  "TYPES": {
+    "Actor": {
+      "hero": "بطل",
+      "character": "شخصية",
+      "group": "مجموعة"
+    },
+    "Item": {
+      "ability": "قدرة",
+      "effect": "تأثير",
+      "skillPack": "حزمة مهارات",
+      "rune": "غائرة",
+      "gesture": "إيماءة",
+      "inflection": "متغير",
+      "art": "فن",
+      "technique": "تقنية",
+      "knack": "متغير قتالي"
+    },
+    "ActiveEffect": {
+      "state": "حالة من سرد"
+    },
+    "ChatMessage": {
+      "usage": "استخدام قدرة"
+    },
+    "RegionBehavior": {
+      "zone": "منطقة من سرد"
+    }
+  }
+}

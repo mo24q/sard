@@ -1,0 +1,58 @@
+<div class="bar{{#unless name}} idle{{/unless}}">
+  {{#if name}}
+  <div class="bar-top" dir="rtl">
+    <h1>{{name}}</h1>
+    {{#each effects}}<button type="button" class="bar-state{{#if off}} off{{/if}}" data-action="openState" data-id="{{id}}" data-tip="{{id}}" aria-label="{{name}}"><img src="{{img}}" alt="">{{#if left}}<b>{{left}}</b>{{/if}}{{#if count}}<b class="count">{{count}}</b>{{/if}}</button>{{/each}}
+    {{#each held}}<button type="button" class="bar-state held" data-action="release" data-hold="{{id}}" data-tip="{{id}}" aria-label="أطفئ {{name}}"><img src="{{img}}" alt=""><b>{{cost}}</b><i class="fa-solid fa-power-off"></i></button>{{/each}}
+  </div>
+  <div class="bar-face{{#if down}} down{{/if}}">
+    <button type="button" class="arch" data-action="sheet" data-tooltip="افتح ورقة {{name}}، وباليمين لتكبير الصورة"><img src="{{img}}" alt=""></button>
+    {{> "systems/sard/templates/parts/guards.hbs"}}
+  </div>
+  <div class="bar-life" dir="rtl">{{> "systems/sard/templates/parts/vitals.hbs"}}</div>
+  {{#if death}}{{> "systems/sard/templates/parts/death.hbs"}}{{/if}}
+  <div class="bar-rolls" dir="rtl">
+    {{#each statBlocks}}<button type="button" class="medal {{id}}" data-action="stat" data-stat="{{id}}" data-tooltip="{{why}}" aria-label="ارم {{label}}"><b class="{{shift}}" dir="ltr">{{bonus}}</b><span>{{label}}</span></button>{{/each}}
+    {{#unless extra}}<button type="button" class="pill wide{{#if skillsOpen}} on{{/if}}" data-action="skills">المهارات</button>{{/unless}}
+  </div>
+  {{#if groups}}
+  <div class="bar-slots">
+    {{#each groups}}
+    <div class="bar-group {{id}}" style="--n: {{columns}}">
+      {{#each list}}
+      <button type="button" class="slot draggable {{action}}{{#if blocked}} blocked{{/if}}{{#if spent}} spent{{/if}}" data-action="use" data-id="{{id}}" data-tip="{{id}}" aria-label="{{name}}">
+        <img src="{{img}}" alt="" draggable="false">
+        {{#if marked}}<i class="fa-solid fa-check slot-tick"></i>{{/if}}
+        {{#if hotkey}}<kbd>{{hotkey}}</kbd>{{/if}}
+        {{#if costs}}<span class="slot-costs">{{#each costs}}<i class="cost {{resource}}">{{amount}}</i>{{/each}}</span>{{/if}}
+        {{#if uses}}<span class="slot-uses">{{uses.value}}</span>{{/if}}
+        {{#if wait}}<b class="wait">{{wait}}</b>{{/if}}
+      </button>
+      {{/each}}
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+  {{#if combat}}
+  <div class="bar-turn" dir="rtl">
+    <div class="economy">{{#each economy}}<button type="button" class="mark {{id}}{{#if spent}} gone{{/if}}" data-action="economy" data-kind="{{id}}" data-tooltip="{{label}}: {{#if spent}}استُهلك هذا الدور{{else}}متاح{{/if}}" aria-label="{{label}}"></button>{{/each}}</div>
+    {{#if (eq combat "roll")}}<button type="button" class="turn-button" data-action="initiative">ارم المبادرة</button>
+    {{else if (eq combat "mine")}}<button type="button" class="turn-button mine" data-action="endTurn">أنهِ الدور</button>
+    {{else}}<p class="turn-wait"><small>الدور الآن</small>{{turnName}}</p>{{/if}}
+  </div>
+  {{/if}}
+  <div class="bar-tools">
+    <button type="button" class="glyph" data-action="rest" data-tooltip="راحة" aria-label="راحة"><i class="fa-solid fa-campground"></i></button>
+    <button type="button" class="glyph" data-action="effects" data-tooltip="التأثيرات" aria-label="التأثيرات"><i class="fa-solid fa-person-rays"></i></button>
+    <button type="button" class="glyph" data-action="drafts" data-tooltip="المسودات" aria-label="المسودات"><i class="fa-solid fa-feather"></i></button>
+    <button type="button" class="glyph{{#if macros}} on{{/if}}" data-action="macros" data-tooltip="وحدات الماكرو" aria-label="وحدات الماكرو"><i class="fa-solid fa-code"></i></button>
+  </div>
+  {{#if skillsOpen}}
+  <div class="bar-skills" dir="rtl">
+    {{#each statBlocks}}<div><h2>{{label}}</h2>{{#each skills}}<div class="skill-line">{{> "systems/sard/templates/parts/tick.hbs"}}<button type="button" class="skill{{#if save}} save{{/if}}" data-action="skill" data-id="{{id}}" data-stat="{{stat}}" data-tooltip="{{why}}{{#if save}}. دفاع: من يهاجمه يحتاج 10 + هذا الرقم{{/if}}"><span>{{name}}</span><b class="{{shift}}" dir="ltr">{{bonus}}</b></button></div>{{/each}}</div>{{/each}}
+  </div>
+  {{/if}}
+  {{else}}
+  <p dir="rtl">اختر رمزًا ليظهر شريطه هنا</p><button type="button" class="glyph{{#if macros}} on{{/if}}" data-action="macros" data-tooltip="وحدات الماكرو" aria-label="وحدات الماكرو"><i class="fa-solid fa-code"></i></button>
+  {{/if}}
+</div>

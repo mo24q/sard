@@ -1,0 +1,9 @@
+<div class="sheet scroll" dir="rtl">
+  <header class="masthead"><button type="button" class="portrait" data-action="image" aria-label="تغيير الصورة"><img src="{{img}}" alt=""></button>
+    <input type="text" class="title" name="name" value="{{name}}" aria-label="الاسم"></header>
+  {{#if applied}}<div class="fields">{{#if system.rounds}}<label>الجولات المتبقية <input type="text" inputmode="numeric" class="num" data-min="0" name="system.left" value="{{system.left}}"></label>{{/if}}{{#if (gt system.stack 1)}}<label>درجته الآن <input type="text" inputmode="numeric" class="num" data-min="1" name="system.count" value="{{system.count}}"></label>{{/if}}</div>
+  {{else}}<p class="hint">اسحبه إلى ورقة شخصية ليؤثر عليها، أو إلى محرر قدرة لتطبقه القدرة.</p>{{/if}}
+  <textarea name="system.description" placeholder="ماذا يرى اللاعبون؟" aria-label="الوصف">{{system.description}}</textarea>
+  {{> "systems/sard/templates/parts/effect-fields.hbs"}}
+  {{> "systems/sard/templates/parts/options.hbs"}}
+</div>

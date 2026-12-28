@@ -1,0 +1,29 @@
+<div class="sheet book{{#if granting}} granting{{/if}}" dir="rtl" style="--rune: {{accent}}">
+  <main class="book-shelves scroll">
+    {{#each shelves}}
+    <section class="shelf {{type}}">
+      <header><h2>{{label}}</h2>{{#if note}}<small>{{note}}</small>{{/if}}{{#if @root.granting}}{{#if list.length}}<button type="button" class="link" data-action="all" data-type="{{type}}">الكل</button>{{/if}}{{/if}}</header>
+      <div class="tiles">{{#each list}}
+        <div class="tile-box"><button type="button" class="tile{{#if on}} on{{/if}}{{#if unfit}} unfit{{/if}}{{#if locked}} locked{{/if}}{{#if mastered}} mastered{{/if}}" style="--rune: {{color}}" data-action="pick" data-type="{{type}}" data-name="{{name}}" data-tip="{{key}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"{{#if unfit}} aria-disabled="true"{{/if}}>
+          <span class="tile-art"><img src="{{img}}" alt="" draggable="false"></span><span class="tile-name">{{name}}{{#if times}} <b dir="ltr">×{{times}}</b>{{/if}}</span>{{#if cost}}<small class="cost mana">{{{cost}}}</small>{{/if}}
+        </button>{{#if star}}<button type="button" class="star{{#if mastered}} on{{/if}}" data-action="master" data-type="{{type}}" data-name="{{name}}" aria-pressed="{{#if mastered}}true{{else}}false{{/if}}" data-tooltip="{{#if mastered}}يتقنها. انقر لتسحب إتقانه{{else}}لا يتقنها. الإتقان يفتح أثر الحسم، والوجه المقلوب لغوائر الشفاء{{/if}}" aria-label="الإتقان: {{name}}"><i class="fa-solid fa-star"></i></button>{{/if}}</div>{{else}}<p class="quiet">{{#if @root.granting}}لا شيء في المكتبة من هذا النوع.{{else}}لا يعرف منها شيئًا بعد.{{/if}}</p>{{/each}}</div>
+    </section>
+    {{/each}}
+  </main>
+  <aside class="book-side">
+    {{#if granting}}
+    <div class="book-note"><p>المضيء يعرفه {{who}}. انقر لتعطيه أو تأخذ منه، ويصل التغيير في الحال.</p>
+      <button type="button" class="primary" data-action="grant"><i class="fa-solid fa-check"></i> تم الاختيار</button><p class="quiet">أول غائرة تأتي معها قدرة «إلقاء» والإيماءات التي يعرفها كل ملقٍ. والنجمة على الغائرة إتقانها. وباليمين تفتح أي واحد لتقرأه أو تعدّله.</p></div>
+    {{else if ready}}
+    {{#if saved}}<div class="kept">{{#each saved}}<button type="button" class="pill{{#if on}} on{{/if}}" data-action="recall" data-id="{{id}}"><img src="{{img}}" alt="">{{name}}</button>{{/each}}</div>{{/if}}
+    <div class="book-preview scroll">{{{preview}}}</div>
+    {{#if faces}}<div class="choice"><button type="button" class="{{#unless dark}}on{{/unless}}" data-action="turn" data-dark="0">تشفي</button><button type="button" class="{{#if dark}}on{{/if}}" data-action="turn" data-dark="1">تؤذي</button></div>{{/if}}
+    {{#if kinds}}<div class="choice">{{#each kinds}}<button type="button" class="{{#if on}}on{{/if}}" data-action="kind" data-kind="{{name}}">{{name}}</button>{{/each}}</div>{{/if}}
+    <div class="surge"><header><h2>{{#if free}}الشدة{{else}}شدة المانا{{/if}}</h2><small>{{#if free}}الثمن حتى {{mana}}، ولا يُدفع{{else if blocked}}عنده {{mana}}{{else}}يبقى {{left}} من {{mana}}{{/if}}</small></header>
+      <div class="pips">{{#each pips}}<button type="button" class="pip{{#if on}} on{{/if}}{{#if now}} now{{/if}}" data-action="power" data-power="{{n}}" {{#if far}}disabled{{/if}} aria-label="شدة {{n}}" data-tooltip="شدة {{n}}: ثمنها {{cost}}"><b>{{n}}</b><small>{{cost}}</small></button>{{/each}}</div></div>
+    <footer><button type="button" class="primary" data-action="cast" {{#if blocked}}disabled{{/if}} {{#unless castable}}disabled data-tooltip="تحتاج قدرة «إلقاء». أعطه أي غائرة فتأتي معها"{{/unless}}><span>{{#if answering}}رد بها{{else}}ألقِها{{/if}}</span><b class="price">{{#if free}}بلا ثمن{{else}}{{price}} مانا{{/if}}</b></button>
+      <button type="button" class="pill" data-action="keep" data-tooltip="احفظها: تصير قدرة مستقلة في ورقته وشريطه" aria-label="احفظها"><i class="fa-solid fa-bookmark"></i></button>
+      {{#if gm}}<button type="button" class="pill" data-action="grant" data-tooltip="اختر ما يعرفه {{who}}" aria-label="اختر ما يعرفه"><i class="fa-solid fa-hand-holding-hand"></i></button>{{/if}}</footer>
+    {{else}}<div class="book-note"><p>{{who}} لا يعرف ما يكفي ليلقي. يحتاج غائرة وإيماءة على الأقل.</p>{{#if gm}}<button type="button" class="primary" data-action="grant">اختر ما يعرفه</button>{{/if}}</div>{{/if}}
+  </aside>
+</div>

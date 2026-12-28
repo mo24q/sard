@@ -1,0 +1,220 @@
+[
+  {
+    "name": "كائنات السحر",
+    "color": "#4c3a6b",
+    "items": [
+      {
+        "name": "زائر ناشئ",
+        "type": "character",
+        "img": "icons/magic/unholy/orb-hands-pink.webp",
+        "items": [
+          {
+            "name": "لمسة الزائر",
+            "type": "ability",
+            "img": "icons/magic/unholy/hand-claw-glow-orange.webp",
+            "system": {
+              "description": "تضرب بمادة الغائرة التي نُسجت منها.",
+              "target": {
+                "kind": "single",
+                "range": 5
+              },
+              "check": {
+                "kind": "attack",
+                "skill": "السحر",
+                "stat": "mind",
+                "against": "either"
+              },
+              "steps": [
+                {
+                  "kind": "damage",
+                  "when": "success",
+                  "amount": "1d6 + 1",
+                  "type": "روحي"
+                }
+              ],
+              "motion": "auto"
+            },
+            "effects": []
+          }
+        ],
+        "prototypeToken": {
+          "name": "زائر ناشئ",
+          "actorLink": false,
+          "disposition": -1,
+          "texture": {
+            "src": "icons/magic/unholy/orb-hands-pink.webp"
+          },
+          "displayBars": 40,
+          "displayName": 20
+        },
+        "system": {
+          "role": "mob",
+          "stats": {
+            "body": 1,
+            "soul": 1,
+            "mind": 2
+          },
+          "saves": {},
+          "speed": 30,
+          "skills": {
+            "skill00000000000": {
+              "name": "السحر",
+              "stat": "mind",
+              "points": 3
+            }
+          },
+          "init": 1,
+          "drafts": {
+            "draft00000000000": {
+              "title": "السيرة",
+              "body": "كائن من سحر. يأخذ اسمه وصورته ونوع ضرره من الغائرة.",
+              "time": 9
+            }
+          },
+          "resources": {
+            "health": {
+              "value": 8,
+              "max": 8
+            },
+            "sanity": {
+              "value": 10,
+              "max": 10
+            },
+            "mana": {
+              "value": 0,
+              "max": 0
+            },
+            "luck": {
+              "value": 3,
+              "max": 3
+            }
+          }
+        }
+      },
+      {
+        "name": "زائر منسوج",
+        "type": "character",
+        "img": "icons/magic/movement/portal-vortex-orange.webp",
+        "items": [
+          {
+            "name": "قبضة الزائر",
+            "type": "ability",
+            "img": "icons/magic/unholy/hand-claw-glow-orange.webp",
+            "system": {
+              "description": "تضرب بمادة الغائرة التي نُسجت منها.",
+              "target": {
+                "kind": "single",
+                "range": 5
+              },
+              "check": {
+                "kind": "attack",
+                "skill": "السحر",
+                "stat": "mind",
+                "against": "either"
+              },
+              "steps": [
+                {
+                  "kind": "damage",
+                  "when": "success",
+                  "amount": "1d8 + 2",
+                  "type": "روحي"
+                }
+              ],
+              "motion": "auto"
+            },
+            "effects": []
+          },
+          {
+            "name": "نفحة الزائر",
+            "type": "ability",
+            "img": "icons/magic/unholy/hand-claw-glow-orange.webp",
+            "system": {
+              "description": "تنفخ مادتها على من أمامها، ثم ترتاح دورين.",
+              "target": {
+                "kind": "cone",
+                "size": 15,
+                "angle": 60,
+                "side": "foes"
+              },
+              "check": {
+                "kind": "attack",
+                "skill": "السحر",
+                "stat": "mind",
+                "against": "mind"
+              },
+              "steps": [
+                {
+                  "kind": "damage",
+                  "when": "graze",
+                  "amount": "2d6",
+                  "type": "روحي"
+                }
+              ],
+              "cooldown": {
+                "rounds": 2
+              },
+              "motion": "spin"
+            },
+            "effects": []
+          }
+        ],
+        "prototypeToken": {
+          "name": "زائر منسوج",
+          "actorLink": false,
+          "disposition": -1,
+          "texture": {
+            "src": "icons/magic/movement/portal-vortex-orange.webp"
+          },
+          "displayBars": 40,
+          "displayName": 20
+        },
+        "system": {
+          "role": "mob",
+          "stats": {
+            "body": 3,
+            "soul": 2,
+            "mind": 3
+          },
+          "saves": {
+            "body": 1,
+            "mind": 1
+          },
+          "speed": 40,
+          "skills": {
+            "skill00000000000": {
+              "name": "السحر",
+              "stat": "mind",
+              "points": 4
+            }
+          },
+          "init": 3,
+          "drafts": {
+            "draft00000000000": {
+              "title": "السيرة",
+              "body": "يجيب من ضخ مانا كثيرة في زائره.",
+              "time": 9
+            }
+          },
+          "resources": {
+            "health": {
+              "value": 20,
+              "max": 20
+            },
+            "sanity": {
+              "value": 10,
+              "max": 10
+            },
+            "mana": {
+              "value": 0,
+              "max": 0
+            },
+            "luck": {
+              "value": 3,
+              "max": 3
+            }
+          }
+        }
+      }
+    ]
+  }
+]

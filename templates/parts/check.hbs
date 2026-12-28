@@ -1,0 +1,8 @@
+<div class="check{{#if check.judged}} {{#if check.success}}pass{{else}}fail{{/if}}{{/if}}{{#if (eq check.grade 2)}} best{{/if}}{{#if (eq check.grade -1)}} worst{{/if}}">
+  <span class="medal"><b dir="ltr">{{check.total}}</b></span>
+  <div class="check-text"><b>{{check.label}}{{#if check.judged}} <em>{{#if (eq check.grade 2)}}نجاح حاسم{{else if (eq check.grade -1)}}إخفاق حرج{{else if check.success}}نجاح{{else if check.evaded}}إفلات حاسم{{else}}فشل{{/if}}</em>{{/if}}</b>
+    <small>{{#if (or check.dc check.vs)}}ضد {{check.vs}} {{check.dc}}{{#if check.shifts}} ({{check.shifts}}){{/if}}{{/if}}</small>{{#if check.dodge}}<small class="dodged"><i class="fa-solid fa-clover"></i> دفع {{check.dodge}} من حظه فارتفعت الصعوبة</small>{{/if}}
+    {{#if check.pushed}}<small class="pushed">أُعيد رميها، وكانت {{check.first}}{{#unless check.judged}}. إن لم تنجح فهي إخفاق حرج{{/unless}}</small>{{/if}}</div>
+  <span class="dice{{#if check.best}} nat20{{/if}}{{#if check.worst}} nat1{{/if}}" dir="ltr">{{#each check.dice}}<i class="die{{#unless kept}} dropped{{/unless}}">{{n}}</i>{{/each}}{{#if check.bonus}}<b{{#if check.why}} data-tooltip="{{check.why}}"{{/if}}>{{#if (gt check.bonus 0)}}+{{/if}}{{check.bonus}}</b>{{/if}}{{#if check.extra}}<b>{{#if (gt check.extra 0)}}+{{/if}}{{check.extra}}</b>{{/if}}{{#if check.luck}}<b class="lucky" data-tooltip="من الحظ">+{{check.luck}}<i class="fa-solid fa-clover"></i></b>{{/if}}</span>
+  {{#if check.told}}<div class="told">{{#each check.told}}<span class="{{kind}}" data-tone="{{tone}}">{{#if (eq kind "edge")}}<i class="fa-solid fa-dice-d20"></i>{{/if}}{{text}}</span>{{/each}}</div>{{/if}}
+</div>

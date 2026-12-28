@@ -1,0 +1,52 @@
+<div class="sheet crowd" dir="rtl">
+  <nav>{{#each tabs}}<button type="button" data-action="page" data-page="{{id}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</nav>
+  {{#if empty}}<p class="quiet">افتح خريطة أولًا.</p>{{/if}}
+
+  {{#if tokens}}
+  <div class="crowd-find"><input type="text" name="query" value="{{query}}" placeholder="ابحث باسم الرمز أو مجموعته" autocomplete="off"><span>{{#each filters}}<button type="button" class="pill" data-action="filter" data-filter="{{id}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</span></div>
+  <div class="crowd-list">
+    {{#each groups}}<section>
+      <header>{{#if name}}<button type="button" class="link" data-action="band" data-band="{{name}}" data-tooltip="حددهم كلهم"><i class="fa-solid fa-people-group"></i> {{name}}</button>{{else}}<h4>بلا مجموعة</h4>{{/if}}<small>{{count}}</small></header>
+      <ul>{{#each list}}<li><button type="button" class="crowd-one" data-action="pick" data-id="{{id}}" aria-pressed="{{on}}"><img src="{{img}}" alt="" loading="lazy"><span>{{name}}{{#if veiled}}<small>عند اللاعبين: {{shown}}</small>{{/if}}</span>{{#if veiled}}<i class="fa-solid fa-masks-theater" data-tooltip="محجوب"></i>{{/if}}{{#if hidden}}<i class="fa-solid fa-eye-slash" data-tooltip="مخفي"></i>{{/if}}</button></li>{{/each}}</ul>
+    </section>{{else}}<p class="quiet">لا أحد هنا.</p>{{/each}}
+  </div>
+  <footer class="crowd-tools">
+    <p><b>{{count}}</b> محدد من {{whole}} <button type="button" class="link" data-action="all">حدد المعروض</button><button type="button" class="link" data-action="none">ألغ التحديد</button></p>
+    <div><h4>للاعبين</h4><span><button type="button" data-action="veil"><i class="fa-solid fa-masks-theater"></i> احجب</button><button type="button" data-action="unveil"><i class="fa-solid fa-face-smile"></i> اكشف</button><button type="button" data-action="face"><i class="fa-solid fa-user-tag"></i> من هو؟</button><button type="button" data-action="call">اسمه عندهم</button><button type="button" data-action="hide">أخف</button><button type="button" data-action="show">أظهر</button></span></div>
+    <div><h4>المكان</h4><span><button type="button" data-action="carry"><i class="fa-solid fa-person-walking-luggage"></i> انتقال</button><button type="button" data-action="gather">اجمعهم هنا</button></span></div>
+    <div><h4>معًا</h4><span><button type="button" data-action="name">سمّ المجموعة</button><button type="button" data-action="talk"><i class="fa-solid fa-comments"></i> حوار</button></span></div>
+  </footer>
+  {{/if}}
+
+  {{#if talkTab}}
+  <div class="crowd-list"><ul>{{#each talks}}<li class="crowd-row{{#if on}} on{{/if}}">
+    <button type="button" class="glyph" data-action="play" data-id="{{id}}" aria-label="{{#if on}}أوقف{{else}}شغّل{{/if}} {{name}}" data-tooltip="{{#if on}}أوقفه{{else}}شغّله من أوله{{/if}}"><i class="fa-solid {{#if on}}fa-pause{{else}}fa-play{{/if}}"></i></button>
+    <span><b>{{name}}</b><small>{{who}} · {{lines}} أسطر{{#if lost}} · بعضهم غادر الخريطة{{/if}}</small></span>
+    <button type="button" class="glyph" data-action="edit" data-id="{{id}}" aria-label="عدّل {{name}}"><i class="fa-solid fa-pen"></i></button><button type="button" class="glyph" data-action="drop" data-kind="talks" data-id="{{id}}" aria-label="احذف {{name}}"><i class="fa-solid fa-trash"></i></button></li>
+  {{else}}<li class="quiet">لا حوارات في هذه الخريطة. حدد من يتكلمون ثم اكتب ما يقولون، ويعيدونه وحدهم. يصمتون وقت القتال والإيقاف.</li>{{/each}}</ul></div>
+  <footer class="crowd-tools"><button type="button" class="primary" data-action="talk" {{#unless count}}disabled{{/unless}}><i class="fa-solid fa-plus"></i> {{#if count}}حوار للمحددين ({{count}}){{else}}حدد رموزًا لتكتب حوارهم{{/if}}</button></footer>
+  {{/if}}
+
+  {{#if draft}}
+  <div class="crowd-list crowd-draft">
+    <input type="text" data-draft="name" value="{{draft.name}}" maxlength="60" placeholder="اسم الحوار، لك وحدك" autocomplete="off">
+    <div class="crowd-how"><label>من يتكلم <select data-draft="order">{{#each orders}}<option value="{{id}}" {{#if on}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>بين كل سطر وسطر <select data-draft="gap">{{#each gaps}}<option value="{{id}}" {{#if on}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      {{#unless random}}<label>يعيدونه بعد <select data-draft="rest">{{#each rests}}<option value="{{id}}" {{#if on}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/unless}}
+      <label>يسمعه <select data-draft="reach">{{#each reaches}}<option value="{{id}}" {{#if on}}selected{{/if}}>{{label}}</option>{{/each}}</select></label></div>
+    {{#if random}}<p class="quiet">يقولها: {{who}}</p><p class="crowd-ready">جمل جاهزة: {{#each ready}}<button type="button" class="pill" data-action="ready" data-set="{{this}}">{{this}}</button>{{/each}}</p>{{/if}}
+    <ol>{{#each lines}}<li data-line="{{index}}">{{#unless ../random}}<select aria-label="المتكلم">{{#each who}}<option value="{{id}}" {{#if on}}selected{{/if}}>{{name}}</option>{{/each}}</select>{{/unless}}<input type="text" value="{{text}}" maxlength="200" placeholder="ماذا يقول؟" autocomplete="off"><button type="button" class="glyph" data-action="unline" data-index="{{index}}" aria-label="احذف السطر"><i class="fa-solid fa-xmark"></i></button></li>{{/each}}</ol>
+    <button type="button" class="link" data-action="line"><i class="fa-solid fa-plus"></i> سطر</button>
+    <p class="quiet">Enter يضيف سطرًا لمن يرد. والصق عدة أسطر معًا فتتوزع عليهم.</p>
+  </div>
+  <footer class="crowd-tools"><span><button type="button" class="primary" data-action="save">احفظ وشغّل</button><button type="button" data-action="cancel">تراجع</button></span></footer>
+  {{/if}}
+
+  {{#if spotTab}}
+  <div class="crowd-list"><ul>{{#each spots}}<li class="crowd-row">
+    <button type="button" class="crowd-go" data-action="go" data-id="{{id}}" data-tooltip="اذهب إليه"><i class="fa-solid fa-location-dot"></i> <b>{{name}}</b></button>
+    <button type="button" class="glyph" data-action="here" data-id="{{id}}" aria-label="اجمع المحددين في {{name}}" data-tooltip="اجمع المحددين هنا"><i class="fa-solid fa-people-arrows"></i></button><button type="button" class="glyph" data-action="look" data-id="{{id}}" aria-label="وجّه اللاعبين إلى {{name}}" data-tooltip="وجّه شاشات اللاعبين إليه"><i class="fa-solid fa-eye"></i></button><button type="button" class="glyph" data-action="drop" data-kind="spots" data-id="{{id}}" aria-label="احذف {{name}}"><i class="fa-solid fa-trash"></i></button></li>
+  {{else}}<li class="quiet">لا مواضع بعد. احفظ الأماكن المهمة في الخريطة الكبيرة، مثل البوابة والسوق، لتقفز إليها، ولتجمع فيها الرموز.</li>{{/each}}</ul></div>
+  <footer class="crowd-tools"><button type="button" class="primary" data-action="spot"><i class="fa-solid fa-plus"></i> موضع جديد</button></footer>
+  {{/if}}
+</div>

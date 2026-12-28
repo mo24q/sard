@@ -1,0 +1,22 @@
+<div class="throw">
+  <header><span class="arch"><img src="{{img}}" alt=""></span>
+    <div><h2>{{title}}</h2><p>{{note}}</p></div>
+    <span class="medal"><b dir="ltr" data-show="bonus"></b></span></header>
+  {{#if several}}
+  <fieldset class="throw-stats"><legend>{{legend}}</legend>{{#each choices}}<label><input type="radio" name="choice" value="{{id}}" {{checked first}}><span>{{label}} <b dir="ltr">{{bonus}}</b></span></label>{{/each}}</fieldset>
+  {{/if}}
+  <div class="throw-parts"><div data-show="parts"></div>{{#if hint}}<p class="quiet">{{hint}}</p>{{/if}}</div>
+  <div class="throw-line"><span>زيادة أو نقص للموقف<small>رقم أو نرد مثل <span dir="ltr">1d4</span></small></span>
+    <div class="stepper" dir="ltr"><button type="button" data-add="-1" aria-label="أنقص">−</button><input type="text" name="extra" value="0" autocomplete="off" aria-label="زيادة أو نقص للموقف"><button type="button" data-add="1" aria-label="زد">+</button></div></div>
+  <fieldset class="throw-edge">
+    <div class="ends"><span>عقوبة</span><small>نرد آخر، للأشياء القوية</small><span>أفضلية</span></div>
+    <div class="levels" dir="ltr">{{#each levels}}<label data-side="{{side}}" data-size="{{size}}"><input type="radio" name="edge" value="{{n}}" {{checked (eq n 0)}}><span>{{text}}</span></label>{{/each}}</div>
+  </fieldset>
+  {{#if free}}
+  <div class="throw-line"><span>الصعوبة<small>اختيارية</small></span>
+    <div class="chips">{{#each ease}}<button type="button" data-dc="{{n}}">{{label}} {{n}}</button>{{/each}}<input type="text" inputmode="numeric" name="dc" autocomplete="off" aria-label="الصعوبة"></div></div>
+  <div class="throw-line"><span>من يراها؟</span>
+    <div class="modes">{{#each modes}}<label data-tooltip="{{label}}"><input type="radio" name="mode" value="{{id}}" {{checked on}} aria-label="{{label}}"><span><i class="fa-solid {{icon}}"></i></span></label>{{/each}}</div></div>
+  {{else}}{{#if dc}}<div class="throw-line"><span>{{vs}}{{#if shifts}}<small>{{shifts}}</small>{{/if}}</span><b class="fixed-dc">{{dc}}</b></div>{{/if}}{{/if}}
+  <footer><code dir="ltr" data-show="formula"></code><div class="odds" data-show="odds" hidden><i></i><span>فرصة النجاح <b></b></span></div></footer>
+</div>

@@ -1,0 +1,8 @@
+<div class="death{{#if death.dead}} dead{{/if}}{{#if death.stable}} stable{{/if}}" dir="rtl">
+  <b><i class="fa-solid fa-skull"></i> {{death.label}}</b>
+  {{#unless death.dead}}
+  <span class="marks wins" data-tooltip="نجاحات رميات الموت. ثلاثة ويستقر">{{#each death.wins}}<button type="button" class="{{#if on}}on{{/if}}" data-action="deathMark" data-kind="{{kind}}" data-n="{{n}}" aria-label="نجاح {{n}}"></button>{{/each}}</span>
+  <span class="marks fails" data-tooltip="الإخفاقات. إن امتلأت الخمس مات. الداكنة إصاباته السابقة من جروح وجنون وشروخ">{{#each death.fails}}<button type="button" {{#if old}}disabled{{/if}} class="{{#if on}}on{{/if}}{{#if old}} old{{/if}}" data-action="deathMark" data-kind="{{kind}}" data-n="{{n}}" aria-label="إخفاق {{n}}"></button>{{/each}}</span>
+  {{/unless}}
+  {{#if death.rolling}}<button type="button" class="pill" data-action="death"><i class="fa-solid fa-dice-d20"></i> رمية الموت</button>{{/if}}
+</div>

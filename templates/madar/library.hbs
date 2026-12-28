@@ -1,0 +1,8 @@
+<section class="madar-library" dir="rtl">
+  <div class="madar-find"><i class="fa-solid fa-magnifying-glass"></i><input type="search" data-query value="{{query}}" placeholder="ابحث: أورك شايب دولي" aria-label="بحث"><button type="button" class="glyph" data-action="random" data-tooltip="شخصية عشوائية من المعروض" aria-label="عشوائي"><i class="fa-solid fa-dice"></i></button><label class="pill" data-tooltip="تُحفظ في المجلد كما هي. ويمكن سحبها إلى هنا"><i class="fa-solid fa-upload"></i> من جهازك<input type="file" data-store accept="image/*" multiple hidden></label><button type="button" class="pill new" data-action="pages" data-tooltip="للصور المختارة، أو لكل المعروض"><i class="fa-solid fa-user-plus"></i> اصنع صفحات</button></div>
+  <div class="madar-shelves">{{#each shelves}}<button type="button" data-action="shelf" data-shelf="{{id}}" data-tooltip="{{note}}"><b>0</b><span>{{label}}</span></button>{{/each}}</div>
+  <div class="madar-grid">
+    {{#each rows}}<button type="button" class="madar-tile s{{shelf}}{{#if on}} on{{/if}}{{#if picked}} picked{{/if}}" data-action="choose" data-file="{{file}}" draggable="true"><img src="{{file}}" alt="" loading="lazy" draggable="false"><b>{{name}}</b><small>{{info}}</small>{{#if where}}<em>{{where}}</em>{{/if}}{{#if actor}}<i class="fa-solid fa-link" data-tooltip="صفحته: {{role}}"></i>{{/if}}</button>{{/each}}
+    {{#if trouble}}<p class="quiet">{{trouble}}</p>{{else if empty}}<p class="quiet">لا صور في هذا المجلد. اختر مجلدًا آخر من الأعلى، أو اصنع أول رمز في الاستوديو.</p>{{/if}}
+  </div>
+</section>

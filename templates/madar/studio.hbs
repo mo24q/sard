@@ -1,0 +1,23 @@
+<section class="madar-studio" dir="rtl">
+  <div class="madar-queue">
+    <label class="pill new"><i class="fa-solid fa-plus"></i> أضف صورًا<input type="file" data-shots accept="image/*" multiple hidden></label>
+    {{#each shots}}<button type="button" class="{{#if on}}on{{/if}}" data-action="shot" data-index="{{i}}"><img src="{{url}}" alt=""><span>{{name}}<small>{{state}}</small></span></button>{{/each}}
+    {{#if shots}}<button type="button" class="pill" data-action="clear">أفرغ القائمة</button>{{/if}}
+  </div>
+  <div class="madar-work">
+    <div class="madar-stage{{#unless photo}} idle{{/unless}}"><canvas width="640" height="640"></canvas>{{#unless photo}}<p><b>أسقط الصور هنا</b><small>ثم حرّكها بالسحب، وكبّرها بالعجلة</small></p>{{/unless}}</div>
+    <div class="madar-tools"><button type="button" class="glyph" data-action="turn" data-tooltip="دوّر" aria-label="دوّر"><i class="fa-solid fa-rotate-right"></i></button><input type="range" data-zoom min="-2.3" max="1.79" step="0.01" value="0" aria-label="التكبير"><button type="button" class="glyph" data-action="reset" data-tooltip="أعد الضبط" aria-label="أعد الضبط"><i class="fa-solid fa-expand"></i></button></div>
+    <div class="madar-save"><button type="button" class="man" data-action="export" data-which="0" {{disabled (not photo)}}><small>احفظ رجلًا</small><b>{{man}}</b></button><button type="button" class="pill" data-action="skip" {{disabled (not photo)}}>تخطَّ</button><button type="button" class="woman" data-action="export" data-which="1" {{disabled (not photo)}}><small>احفظ امرأة</small><b>{{woman}}</b></button></div>
+  </div>
+  <div class="madar-options">
+    <h3>الإطار</h3>
+    <div class="madar-rims">{{#each rims}}<button type="button" class="{{#if on}}on{{/if}}" data-action="rim" data-index="{{i}}"><canvas width="128" height="128" data-rim="{{i}}"></canvas><span>{{title}}</span></button>{{/each}}</div>
+    <label class="pill{{#if custom}} on{{/if}}">إطار PNG من عندك<input type="file" data-rim-file accept="image/png" hidden></label>
+    <h3>الحفظ</h3>
+    <label>المقاس <select data-option="size">{{selectOptions sizes selected=o.size}}</select></label>
+    <label>الصيغة <select data-option="type">{{selectOptions types selected=o.type}}</select></label>
+    <label class="check"><input type="checkbox" data-option="page" {{checked o.page}}> أنشئ صفحة مع كل صورة</label>
+    <label>نوعها <select data-option="role">{{selectOptions roles selected=o.role}}</select></label>
+    <button type="button" class="pill" data-action="names"><i class="fa-solid fa-list"></i> قوائم الأسماء</button>
+  </div>
+</section>

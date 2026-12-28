@@ -1,0 +1,1 @@
+import{registerDock,sendAway}from"./shared-7.mjs";import"./shared-3.mjs";import"./shared-9.mjs";import"./shared-10.mjs";import"./shared-2.mjs";import"./shared-4.mjs";import"./shared-6.mjs";import"./shared-1.mjs";export{registerDock,sendAway};

@@ -1,0 +1,41 @@
+<div class="group-body sheet" dir="rtl">
+  <div class="group-main">
+    <header class="group-head"><button type="button" class="group-face" data-action="image" aria-label="صورة المجموعة" {{disabled (not editable)}}><img src="{{img}}" alt=""></button><input type="text" class="hero-name" name="name" value="{{name}}" aria-label="اسم المجموعة" {{disabled (not editable)}}>
+      {{#if editable}}<button type="button" class="pill" data-action="heroes"><i class="fa-solid fa-shield-halved"></i> أضف الأبطال</button><button type="button" class="pill" data-action="tokens"><i class="fa-solid fa-location-dot"></i> أضف المحدد على الخريطة</button>{{/if}}{{#if gm}}{{#if members}}<button type="button" class="pill" data-action="place" data-tooltip="أو اسحب المجموعة من القائمة إلى المكان الذي تريده"><i class="fa-solid fa-map-pin"></i> ضعهم على الخريطة</button>{{/if}}{{/if}}</header>
+    {{#if members}}
+    <section class="group-sums">
+      <div class="wide"><span>إجمالي الصحة</span><b dir="ltr">{{whole.value}}<small>/{{whole.max}}</small></b><i class="group-bar"><i style="width: {{whole.percent}}%"></i></i></div>
+      <div class="gold" data-tooltip="متوسط ما يضربون به في جولة بلا أي مورد، بعد حساب الإصابة والحاسم ضد {{#if against}}الخصم المختار{{else}}دفاعات 14{{/if}}"><span>ضرر مجاني بالجولة</span><b>{{whole.free.due}}</b><em>لو أصاب كله بلا حاسم: {{whole.free.raw}}</em></div>
+      <div data-tooltip="أفضل ما عندهم مع صرف الموارد، بالحساب نفسه"><span>أقصى ضرر بالجولة</span><b>{{whole.burst.due}}</b><em>لو أصاب كله بلا حاسم: {{whole.burst.raw}}</em></div>
+      {{#each guards}}<div class="{{#if weak}}weak{{/if}}" data-tooltip="ما يحتاجه من يهاجم به، في المتوسط"><span>{{label}}{{#if weak}} · الأضعف{{/if}}</span><b>{{dc}}</b><em>من {{low}} إلى {{high}}</em></div>{{/each}}
+      <div><span>أبطؤهم</span><b>{{whole.slow}}</b><em>قدم</em></div>
+    </section>
+    <section class="group-tools">
+      <label>الصحة للكل <input type="text" data-all dir="ltr" placeholder="-7" aria-label="الصحة للكل"></label><button type="button" class="pill" data-action="all">طبّق</button>
+      <span class="gap"></span>
+      <label>ضد <select data-against>{{selectOptions rivals selected=against}}</select></label>
+      {{#if fight}}<p>مواجهة <b>{{fight.word}}</b>: يسقطون الخصم في {{fight.win}}، ويسقطون في {{fight.lose}}</p>{{/if}}
+    </section>
+    <section class="group-cards">
+      {{#each members}}<article data-member="{{id}}" class="{{role}}">
+        <header><button type="button" class="group-face" data-action="open" aria-label="افتح {{name}}"><img src="{{img}}" alt="" loading="lazy"></button><div><h3>{{name}}</h3><p>{{roleName}}{{#if card}} · {{card}}{{/if}}</p></div>
+          {{#if @root.editable}}{{#if many}}<span class="group-count"><button type="button" class="glyph" data-action="count" data-by="-1" aria-label="أنقص"><i class="fa-solid fa-minus"></i></button><b>×{{count}}</b><button type="button" class="glyph" data-action="count" data-by="1" aria-label="زد"><i class="fa-solid fa-plus"></i></button></span>{{/if}}
+          <button type="button" class="glyph" data-action="drop" data-tooltip="أخرجه من المجموعة" aria-label="أخرج {{name}}"><i class="fa-solid fa-xmark"></i></button>{{else}}{{#if many}}<b class="group-count">×{{count}}</b>{{/if}}{{/if}}</header>
+        {{> "systems/sard/templates/parts/vitals.hbs"}}
+        <dl><div><dt>الإصابة</dt><dd dir="ltr">{{hit}}</dd></div><div><dt>المبادرة</dt><dd dir="ltr">{{init}}</dd></div><div><dt>السرعة</dt><dd>{{speed}}</dd></div></dl>
+        <dl>{{#each stats}}<div><dt>{{label}}</dt><dd dir="ltr">{{value}}</dd></div>{{/each}}{{#each guards}}<div class="soft" data-tooltip="ما يحتاجه من يهاجم به"><dt>{{label}}</dt><dd>{{dc}}</dd></div>{{/each}}</dl>
+        <p class="group-hit" data-tooltip="{{freeFrom}}"><span>ضرر مجاني</span><b>{{free.due}}</b><small>{{freeFrom}}</small></p>
+        {{#if more}}<p class="group-hit burst" data-tooltip="{{burstFrom}}"><span>بالموارد</span><b>{{burst.due}}</b><small>{{burstFrom}}</small></p>{{/if}}
+        {{#if (or wards.length states.length counters.length)}}<footer>{{#each states}}<img src="{{img}}" alt="{{name}}" data-tooltip="{{name}}">{{/each}}{{#each wards}}<span class="ward">{{name}} <b dir="ltr">{{value}}</b></span>{{/each}}{{#each counters}}<span class="ward">{{name}} <b>{{value}}</b></span>{{/each}}</footer>{{/if}}
+      </article>{{/each}}
+    </section>
+    <section class="group-notes">
+      {{#if boss}}<div><h3>زعيم مناسب لهم <select data-rounds aria-label="الجولات"><option value="3" {{#if (eq rounds 3)}}selected{{/if}}>3 جولات</option><option value="4" {{#if (eq rounds 4)}}selected{{/if}}>4 جولات</option><option value="6" {{#if (eq rounds 6)}}selected{{/if}}>6 جولات</option></select></h3><p>الصحة <b>{{boss.health}}</b>، ودفاعاته قرابة <b>{{boss.dc}}</b>، وضرره في الجولة على الجميع قرابة <b>{{boss.damage}}</b>. تقدير يفترض أن الكل يهاجم كل جولة، ويصرف موارده في نصف الجولات.</p></div>{{/if}}
+      {{#if whole.types}}<div><h3>أنواع ضررهم</h3><p>{{#each whole.types}}<span class="ward">{{this}}</span> {{/each}}</p></div>{{/if}}
+      {{#if whole.healers}}<div><h3>من يشفي أو يحمي</h3><p>{{#each whole.healers}}<span class="ward">{{this}}</span> {{/each}}</p></div>{{/if}}
+      {{#if talents}}<div class="full"><h3>الأفضل في كل مهارة</h3><p>{{#each talents}}<span class="ward">{{name}} <b dir="ltr">{{value}}</b> {{who}}</span> {{/each}}</p></div>{{/if}}
+    </section>
+    {{else}}<p class="quiet">اسحب شخصيات أو مجلدًا كاملًا أو مجموعة أخرى إلى هنا{{#if editable}}، أو استعمل الزرين أعلاه{{/if}}.</p>{{/if}}
+    {{#if (or editable system.notes)}}<label class="group-text">ملاحظات <textarea name="system.notes" rows="4" placeholder="من هم، وما يجمعهم، وما تنساه عنهم" {{disabled (not editable)}}>{{system.notes}}</textarea></label>{{/if}}
+  </div>
+</div>

@@ -1,0 +1,134 @@
+{
+  "id": "sard",
+  "title": "سرد",
+  "description": "نظام عربي حر لأي عالم، يبني فيه الراوي واللاعب قدرات مركبة دون كود وتُنفذ على الخريطة.",
+  "version": "3.16.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "url": "https://github.com/mo24q/sard",
+  "manifest": "https://raw.githubusercontent.com/mo24q/sard/main/system.json",
+  "download": "https://github.com/mo24q/sard/archive/refs/tags/v3.16.0.zip",
+  "readme": "https://github.com/mo24q/sard#readme",
+  "bugs": "https://github.com/mo24q/sard/issues",
+  "authors": [
+    {
+      "name": "Mohammed"
+    }
+  ],
+  "esmodules": [
+    "dist/sard.mjs"
+  ],
+  "styles": [
+    {
+      "src": "dist/sard.css",
+      "layer": "system"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "ar",
+      "name": "العربية",
+      "path": "lang/ar.json"
+    },
+    {
+      "lang": "en",
+      "name": "العربية",
+      "path": "lang/ar.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "hero": {},
+      "character": {},
+      "group": {}
+    },
+    "Item": {
+      "ability": {},
+      "effect": {},
+      "skillPack": {},
+      "rune": {},
+      "gesture": {},
+      "inflection": {},
+      "art": {},
+      "technique": {},
+      "knack": {}
+    },
+    "ActiveEffect": {
+      "state": {}
+    },
+    "ChatMessage": {
+      "usage": {}
+    },
+    "RegionBehavior": {
+      "zone": {}
+    }
+  },
+  "grid": {
+    "type": 1,
+    "distance": 5,
+    "units": "قدم"
+  },
+  "primaryTokenAttribute": "resources.health",
+  "secondaryTokenAttribute": "resources.mana",
+  "packs": [
+    {
+      "name": "characters",
+      "label": "كائنات سرد",
+      "path": "packs/characters",
+      "type": "Actor",
+      "system": "sard",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "abilities",
+      "label": "قدرات وتأثيرات سرد",
+      "path": "packs/abilities",
+      "type": "Item",
+      "system": "sard",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "arcana",
+      "label": "غوائر سرد",
+      "path": "packs/arcana",
+      "type": "Item",
+      "system": "sard",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "arms",
+      "label": "فنون سرد",
+      "path": "packs/arms",
+      "type": "Item",
+      "system": "sard",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "سرد",
+      "sorting": "m",
+      "color": "#5b4a3a",
+      "packs": [
+        "characters",
+        "abilities",
+        "arcana",
+        "arms"
+      ]
+    }
+  ]
+}

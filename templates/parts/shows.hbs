@@ -1,0 +1,23 @@
+<section class="block steps shows">
+  <header><h2>ما يُرى ويُسمع</h2></header>
+  {{#each system.shows}}
+  <article class="step">
+    <header><select name="system.shows.{{@index}}.at" aria-label="أين">{{selectOptions @root.D.PLACES selected=at}}</select>
+      {{#if @root.woven}}<select name="system.shows.{{@index}}.shape" aria-label="مع أي إيماءة">{{selectOptions @root.D.SHAPES selected=shape}}</select><select name="system.shows.{{@index}}.face" aria-label="مع أي وجه">{{selectOptions @root.D.FACES selected=face}}</select>{{/if}}
+      {{#if @root.system.options}}<select name="system.shows.{{@index}}.option" aria-label="مع الخيار">{{selectOptions @root.optionChoices selected=option}}</select>{{/if}}
+      {{#if @root.editable}}<span class="tools"><button type="button" class="icon" data-action="copyRow" data-path="system.shows" data-index="{{@index}}" aria-label="كرر">⧉</button>
+        <button type="button" class="icon" data-action="dropRow" data-path="system.shows" data-index="{{@index}}" aria-label="احذف">×</button></span>{{/if}}</header>
+    <label class="file"><span>صورة أو فيديو</span><input type="text" dir="ltr" name="system.shows.{{@index}}.img" value="{{img}}" data-tooltip-text="{{img}}">{{#if @root.editable}}<button type="button" class="icon" data-action="pickFile" data-path="system.shows" data-index="{{@index}}" data-field="img" aria-label="اختر صورة أو فيديو"><i class="fa-solid fa-film"></i></button>{{/if}}</label>
+    <label class="file"><span>صوت</span><input type="text" dir="ltr" name="system.shows.{{@index}}.sound" value="{{sound}}" data-tooltip-text="{{sound}}">{{#if @root.editable}}<button type="button" class="icon" data-action="pickFile" data-path="system.shows" data-index="{{@index}}" data-field="sound" aria-label="اختر صوتًا"><i class="fa-solid fa-music"></i></button>{{/if}}</label>
+    <div class="fields">
+      <label>الحجم <input type="text" inputmode="decimal" class="num" name="system.shows.{{@index}}.scale" value="{{scale}}"></label>
+      <label>علو الصوت <input type="text" inputmode="decimal" class="num" name="system.shows.{{@index}}.volume" value="{{volume}}"></label>
+      <label>يتأخر <input type="text" inputmode="numeric" class="num" data-min="0" name="system.shows.{{@index}}.delay" value="{{delay}}"></label>
+      <label>يقص من أوله <input type="text" inputmode="numeric" class="num" data-min="0" name="system.shows.{{@index}}.from" value="{{from}}"></label>
+      <label>يدوم <input type="text" inputmode="numeric" class="num" data-min="0" name="system.shows.{{@index}}.length" value="{{length}}"><small>صفر كله</small></label>
+    </div>
+  </article>
+  {{/each}}
+  {{#if editable}}<button type="button" class="primary wide" data-action="addRow" data-path="system.shows">+ صورة أو صوت</button>
+  <p class="hint">الأوقات بالمللي ثانية. اكتب <code dir="ltr">[1-5]</code> مكان رقم في اسم الملف ليتغير كل مرة. القذائف المرسومة بأطوال مثل <code dir="ltr">_30ft_</code> يُختار طولها حسب المسافة. والملف المفقود يُتجاوز، ولا يوقف القدرة.</p>{{/if}}
+</section>

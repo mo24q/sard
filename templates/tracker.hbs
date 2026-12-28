@@ -1,0 +1,24 @@
+<div class="fight" dir="rtl">
+  {{#if fighting}}
+  {{#if started}}<div class="round" aria-label="الجولة {{round}}"><b>{{round}}</b><span>الجولة</span></div>{{/if}}
+  <ol class="row{{#if crowded}} crowded{{/if}}">
+    {{#each now}}{{> "systems/sard/templates/parts/fighter.hbs"}}{{/each}}
+    {{#if next}}<li class="lap" data-tooltip="الجولة {{nextRound}}" aria-label="الجولة {{nextRound}}"><b>{{nextRound}}</b></li>{{/if}}
+    {{#each next}}{{> "systems/sard/templates/parts/fighter.hbs"}}{{/each}}
+    {{#if empty}}<li class="quiet">اسحب الشخصيات إلى هنا، أو أضفهم من الزر</li>{{/if}}
+  </ol>
+  {{#if gm}}
+  <div class="lead">
+    {{#if started}}
+    <button type="button" class="glyph" data-action="previous" data-tooltip="الدور السابق" aria-label="الدور السابق"><i class="fa-solid fa-chevron-right"></i></button>
+    <button type="button" class="glyph go" data-action="next" data-tooltip="الدور التالي" aria-label="الدور التالي"><i class="fa-solid fa-chevron-left"></i></button>
+    {{else}}<button type="button" class="turn-button" data-action="start">ابدأ</button>{{/if}}
+    <button type="button" class="glyph{{#if waiting}} go{{/if}}" data-action="roll" data-tooltip="ارم مبادرة من لم يرم" aria-label="ارم مبادرة من لم يرم"{{#unless waiting}} disabled{{/unless}}><i class="fa-solid fa-dice-d20"></i></button>
+    <button type="button" class="glyph" data-action="add" data-tooltip="أدخل أحدًا إلى القتال" aria-label="أدخل أحدًا إلى القتال"><i class="fa-solid fa-user-plus"></i></button>
+    <button type="button" class="glyph danger" data-action="end" data-tooltip="أنهِ القتال" aria-label="أنهِ القتال"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  {{/if}}
+  {{else if gm}}
+  <button type="button" class="call" data-action="add"><i class="fa-solid fa-swords"></i> ابدأ قتالًا</button>
+  {{/if}}
+</div>

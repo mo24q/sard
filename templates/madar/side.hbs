@@ -1,0 +1,25 @@
+<aside class="madar-side" dir="rtl">
+  {{#if many}}
+  <h2 class="madar-many">{{picked}} صور مختارة</h2>
+  <p class="quiet">الأوسمة التي تختارها هنا تُكتب عليها كلها، وتبقى أسماؤها وما لم تختره.</p>
+  {{#each many}}<div class="madar-field"><h3>{{label}}</h3>
+    {{#if free}}<input type="text" data-many="{{id}}" value="{{value}}" placeholder="كما هو" aria-label="{{label}}">{{/if}}
+    {{#if options}}<div class="madar-tags">{{#each options}}<button type="button" class="pill{{#if on}} on{{/if}}" data-action="stamp" data-field="{{../id}}" data-value="{{t}}">{{t}}</button>{{/each}}</div>{{/if}}
+  </div>{{/each}}
+  <footer><div><button type="button" class="pill new" data-action="stampAll"><i class="fa-solid fa-tags"></i> وسمها كلها</button><button type="button" class="pill" data-action="pages">اصنع صفحاتها</button></div><div><button type="button" class="pill" data-action="pickAll">اختر كل المعروض</button><button type="button" class="pill" data-action="unpick">ألغِ الاختيار</button></div></footer>
+  {{else if row}}
+  <div class="madar-portrait"><img src="{{row.file}}" alt=""></div>
+  <input type="text" class="hero-name" data-name value="{{draft.name}}" aria-label="الاسم">
+  {{#each fields}}<div class="madar-field"><h3>{{label}}</h3>
+    {{#if free}}<input type="text" data-free="{{id}}" value="{{value}}" placeholder="{{label}}" aria-label="{{label}}">{{/if}}
+    {{#if options}}<div class="madar-tags">{{#each options}}<button type="button" class="pill{{#if on}} on{{/if}}" data-action="tag" data-field="{{../id}}" data-value="{{t}}">{{t}}</button>{{/each}}</div>{{/if}}
+  </div>{{/each}}
+  <footer>
+    <p class="madar-proposed"><bdi data-proposed>{{proposed}}</bdi></p>
+    <div><button type="button" class="pill new" data-action="save"><i class="fa-solid fa-check"></i> احفظ والتالي</button><button type="button" class="pill" data-action="next">تخطَّ</button><button type="button" class="pill" data-action="repeat" {{disabled (not canRepeat)}}>كرر الأوسمة</button><button type="button" class="glyph" data-action="undo" data-tooltip="تراجع عن آخر تسمية" aria-label="تراجع" {{disabled (not canUndo)}}><i class="fa-solid fa-rotate-left"></i></button></div>
+    <label class="check"><input type="checkbox" data-sticky {{checked sticky}}> ثبّت الأوسمة للصور الجديدة</label>
+    <p class="madar-hint">Ctrl أو Shift مع النقر لاختيار عدة صور</p>
+    <div>{{#if linked}}<button type="button" class="pill on" data-action="page"><i class="fa-solid fa-link"></i> افتح صفحته</button>{{else}}<button type="button" class="pill" data-action="page" data-role="npc">صفحة شخصية</button><button type="button" class="pill" data-action="page" data-role="mob">صفحة عشوائي</button><button type="button" class="pill" data-action="tie">اربطها بصفحة</button>{{/if}}</div>
+  </footer>
+  {{else}}<p class="quiet">اختر صورة لتظهر أوسمتها هنا.</p>{{/if}}
+</aside>

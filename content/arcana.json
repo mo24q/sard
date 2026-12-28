@@ -1,0 +1,1639 @@
+[
+  {
+    "name": "الغوائر",
+    "color": "#4c3a6b",
+    "items": [
+      {
+        "name": "اللهب",
+        "type": "rune",
+        "img": "icons/magic/fire/flame-burning-embers-yellow.webp",
+        "system": {
+          "description": "نار تأكل ما تلمسه وتعلق به.",
+          "color": "#ff8a3c",
+          "types": "نار",
+          "against": "mind",
+          "stat": "mind",
+          "opposed": "الصقيع",
+          "mark": {
+            "name": "احتراق",
+            "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+            "description": "نار تأكله كل دور حتى تنطفئ: 1d6 لكل درجة.",
+            "status": "burning",
+            "timing": "start",
+            "stack": 10,
+            "rounds": 3,
+            "look": {
+              "light": 10,
+              "color": "#ff8a3c"
+            },
+            "shake": {
+              "on": true,
+              "stat": "mind",
+              "dc": 12
+            },
+            "ticks": [
+              {
+                "on": "turn",
+                "kind": "damage",
+                "amount": "1d6",
+                "type": "نار"
+              }
+            ],
+            "level": 1
+          },
+          "boon": {
+            "name": "جمر",
+            "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+            "description": "ضرره بالنار أشد، وكل من يضربه يلسعه الجمر.",
+            "stack": 4,
+            "look": {
+              "light": 15
+            },
+            "mods": [
+              {
+                "kind": "extra",
+                "key": "نار",
+                "value": 2
+              }
+            ],
+            "ticks": [
+              {
+                "on": "hit",
+                "who": "other",
+                "kind": "damage",
+                "amount": "1d4",
+                "type": "نار",
+                "flat": true
+              }
+            ]
+          },
+          "haze": {
+            "name": "هواء خانق",
+            "img": "icons/magic/fire/flame-burning-embers-yellow.webp",
+            "description": "الحر يحرق صدره: النار تؤذيه أكثر، وعيناه تدمعان.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "resist",
+                "key": "نار",
+                "value": -1
+              },
+              {
+                "kind": "roll",
+                "key": "الإدراك",
+                "value": -2,
+                "flat": true
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت اللهب",
+            "img": "icons/magic/fire/elemental-fire-flying.webp"
+          }
+        }
+      },
+      {
+        "name": "الصقيع",
+        "type": "rune",
+        "img": "icons/magic/water/snowflake-ice-blue-white.webp",
+        "system": {
+          "description": "برد يبطئ الدم ويوقف الأطراف.",
+          "color": "#7cc7ff",
+          "types": "برد",
+          "against": "body",
+          "stat": "mind",
+          "opposed": "اللهب",
+          "mark": {
+            "name": "متجمد",
+            "img": "icons/magic/water/barrier-ice-water-cube.webp",
+            "description": "صقيع يؤلمه 1d4 لكل درجة، ونصف سرعته.",
+            "status": "frozen",
+            "timing": "start",
+            "stack": 10,
+            "rounds": 2,
+            "mods": [
+              {
+                "kind": "pace",
+                "value": 50,
+                "flat": true
+              }
+            ],
+            "ticks": [
+              {
+                "on": "turn",
+                "kind": "damage",
+                "amount": "1d4",
+                "type": "برد"
+              }
+            ],
+            "level": 1
+          },
+          "boon": {
+            "name": "قشرة جليد",
+            "img": "icons/magic/water/barrier-ice-water-cube.webp",
+            "description": "قشرة تخفف كل ضربة، ومن يضربه يلسعه البرد.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "resist",
+                "key": "",
+                "value": 1
+              }
+            ],
+            "ticks": [
+              {
+                "on": "hurt",
+                "who": "other",
+                "kind": "damage",
+                "amount": "1d4",
+                "type": "برد",
+                "flat": true
+              }
+            ]
+          },
+          "haze": {
+            "name": "أرض جليد",
+            "img": "icons/magic/water/snowflake-ice-blue-white.webp",
+            "description": "الأرض تتجمد تحته، فنصف سرعته.",
+            "mods": [
+              {
+                "kind": "pace",
+                "value": 50
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت الصقيع",
+            "img": "icons/magic/water/water-elemental-blue-teeth.webp"
+          }
+        }
+      },
+      {
+        "name": "العاصفة",
+        "type": "rune",
+        "img": "icons/magic/lightning/bolt-strike-blue.webp",
+        "system": {
+          "description": "برق يصل قبل أن يُسمع صوته.",
+          "color": "#8fb4ff",
+          "types": "برق",
+          "against": "mind",
+          "stat": "mind",
+          "opposed": "الأرض",
+          "mark": {
+            "name": "مشتت",
+            "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+            "description": "لا ردة له. الدرجة الثانية: و−2 على هجومه. الثالثة: و−1 على كل رمية.",
+            "status": "daze",
+            "timing": "end",
+            "stack": 3,
+            "rounds": 1,
+            "mods": [
+              {
+                "kind": "ban",
+                "key": "ردة"
+              },
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -2,
+                "at": 2,
+                "flat": true
+              },
+              {
+                "kind": "roll",
+                "key": "",
+                "value": -1,
+                "at": 3,
+                "flat": true
+              }
+            ],
+            "level": 2
+          },
+          "boon": {
+            "name": "ركوب الريح",
+            "img": "icons/magic/air/wind-tornado-cyclone-white.webp",
+            "description": "الريح تحمله: يطير، ويسرع عشر أقدام لكل درجة، واستجابته +2.",
+            "stack": 4,
+            "status": "fly",
+            "mods": [
+              {
+                "kind": "speed",
+                "value": 10
+              },
+              {
+                "kind": "roll",
+                "key": "الاستجابة",
+                "value": 2,
+                "flat": true
+              }
+            ]
+          },
+          "haze": {
+            "name": "هواء مشحون",
+            "img": "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+            "description": "شعره واقف وعضلاته تتشنج، فلا ردة له.",
+            "mods": [
+              {
+                "kind": "ban",
+                "key": "ردة"
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت العاصفة",
+            "img": "icons/magic/lightning/orb-ball-spiral-blue.webp"
+          }
+        }
+      },
+      {
+        "name": "الأرض",
+        "type": "rune",
+        "img": "icons/magic/earth/projectile-spiked-stone-boulder-green.webp",
+        "system": {
+          "description": "حجر وعصارة تنخر الدروع والعظم.",
+          "color": "#8fbf5a",
+          "types": "حمض، ساحق",
+          "against": "mind",
+          "stat": "soul",
+          "opposed": "العاصفة",
+          "mark": {
+            "name": "نخر",
+            "img": "icons/magic/acid/dissolve-pool-bubbles.webp",
+            "description": "جلده ودرعه يتآكلان: كل ضرر يصيبه يزيد نقطتين.",
+            "rounds": 3,
+            "timing": "end",
+            "mods": [
+              {
+                "kind": "resist",
+                "key": "",
+                "value": -2
+              }
+            ]
+          },
+          "boon": {
+            "name": "صلابة",
+            "img": "icons/magic/defensive/armor-stone-skin.webp",
+            "description": "جلده حجر: يخفف كل ضربة نقطتين، ونقطة لكل درجة بعد الأولى، وتحمّله +2، لكنه أبطأ خمس أقدام.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "resist",
+                "key": "",
+                "value": 1
+              },
+              {
+                "kind": "resist",
+                "key": "",
+                "value": 1,
+                "flat": true
+              },
+              {
+                "kind": "roll",
+                "key": "التحمل",
+                "value": 2,
+                "flat": true
+              },
+              {
+                "kind": "speed",
+                "value": -5,
+                "flat": true
+              }
+            ]
+          },
+          "haze": {
+            "name": "وحل",
+            "img": "icons/magic/earth/projectile-spiked-stone-boulder-green.webp",
+            "description": "الأرض تبتلع قدميه: عشر أقدام أقل لكل درجة.",
+            "stack": 3,
+            "mods": [
+              {
+                "kind": "speed",
+                "value": -10
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت الأرض",
+            "img": "icons/magic/earth/strike-body-stone-crumble.webp"
+          }
+        }
+      },
+      {
+        "name": "الحياة",
+        "type": "rune",
+        "img": "icons/magic/life/heart-cross-strong-green.webp",
+        "system": {
+          "description": "دفء يرد العافية. من يتقنها يعرف كيف يقلبها سقمًا.",
+          "color": "#7fe08a",
+          "way": "heal",
+          "dark": "سم",
+          "against": "body",
+          "stat": "soul",
+          "opposed": "الموت",
+          "mark": {
+            "name": "يتعافى",
+            "img": "icons/magic/life/heart-cross-green.webp",
+            "description": "يستعيد 1d6 من صحته لكل درجة، كل دور.",
+            "status": "regen",
+            "timing": "start",
+            "stack": 10,
+            "rounds": 3,
+            "ticks": [
+              {
+                "on": "turn",
+                "kind": "heal",
+                "amount": "1d6"
+              }
+            ],
+            "level": 1
+          },
+          "darkMark": {
+            "name": "مسموم",
+            "img": "icons/magic/death/skull-poison-green.webp",
+            "description": "سم يسري: 1d4 لكل درجة، و−2 على الهجوم.",
+            "status": "poison",
+            "timing": "start",
+            "stack": 10,
+            "rounds": 3,
+            "shake": {
+              "on": true,
+              "stat": "body",
+              "dc": 12
+            },
+            "mods": [
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -2,
+                "flat": true
+              }
+            ],
+            "ticks": [
+              {
+                "on": "turn",
+                "kind": "damage",
+                "amount": "1d4",
+                "type": "سم"
+              }
+            ],
+            "level": 1
+          },
+          "boon": {
+            "name": "عافية",
+            "img": "icons/magic/life/heart-cross-strong-green.webp",
+            "description": "جسده نقي: لا يثبت فيه سم ولا نزيف.",
+            "mods": [
+              {
+                "kind": "immune",
+                "key": "مسموم"
+              },
+              {
+                "kind": "immune",
+                "key": "نزيف"
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت الحياة",
+            "img": "icons/magic/nature/leaf-glow-green.webp"
+          }
+        }
+      },
+      {
+        "name": "الموت",
+        "type": "rune",
+        "img": "icons/magic/death/skull-energy-light-purple.webp",
+        "system": {
+          "description": "ظل يسحب الدفء من الأحياء.",
+          "color": "#a77bd6",
+          "types": "ظلام",
+          "against": "body",
+          "stat": "soul",
+          "opposed": "الحياة",
+          "mark": {
+            "name": "ذبول",
+            "img": "icons/magic/death/hand-withered-gray.webp",
+            "description": "الحياة تتسرب منه كل دور، وضربته أضعف بنقطتين.",
+            "rounds": 3,
+            "mods": [
+              {
+                "kind": "extra",
+                "key": "",
+                "value": -2
+              }
+            ],
+            "ticks": [
+              {
+                "on": "turn",
+                "kind": "damage",
+                "amount": "1d4",
+                "type": "ظلام"
+              }
+            ]
+          },
+          "boon": {
+            "name": "ارتواء",
+            "img": "icons/magic/unholy/hand-claw-glow-orange.webp",
+            "description": "كل ضربة يضربها ترد له شيئًا من حياة خصمه، ومن الدرجة الثالثة ضعفه.",
+            "stack": 4,
+            "ticks": [
+              {
+                "on": "hit",
+                "kind": "heal",
+                "amount": "1d4",
+                "at": 1,
+                "flat": true
+              },
+              {
+                "on": "hit",
+                "kind": "heal",
+                "amount": "1d4",
+                "at": 3,
+                "flat": true
+              }
+            ]
+          },
+          "haze": {
+            "name": "برد القبور",
+            "img": "icons/magic/death/undead-ghost-scream-teal.webp",
+            "description": "القوة تخرج من يديه: ضرره أقل بنقطة لكل درجة.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "extra",
+                "key": "",
+                "value": -1
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت الموت",
+            "img": "icons/magic/death/undead-ghost-scream-teal.webp"
+          }
+        }
+      },
+      {
+        "name": "السكينة",
+        "type": "rune",
+        "img": "icons/magic/holy/meditation-chi-focus-blue.webp",
+        "system": {
+          "description": "هدوء يجمع العقل المبعثر. من يتقنها يعرف كيف يتركه وحيدًا.",
+          "color": "#8fd9e0",
+          "way": "heal",
+          "resource": "sanity",
+          "dark": "روحي",
+          "against": "soul",
+          "stat": "soul",
+          "opposed": "العدم",
+          "mark": {
+            "name": "طمأنينة",
+            "img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
+            "description": "نفسه ثابتة: يسترد رشده كل دور، و+2 على عزيمته.",
+            "rounds": 3,
+            "mods": [
+              {
+                "kind": "roll",
+                "key": "العزيمة",
+                "value": 2
+              }
+            ],
+            "ticks": [
+              {
+                "on": "turn",
+                "kind": "gain",
+                "amount": "1d4",
+                "resource": "sanity"
+              }
+            ]
+          },
+          "darkMark": {
+            "name": "وحشة",
+            "img": "icons/magic/control/fear-fright-white.webp",
+            "description": "كأن الجميع تخلوا عنه: يخسر رشده كل دور.",
+            "rounds": 3,
+            "shake": {
+              "on": true,
+              "stat": "soul",
+              "dc": 12
+            },
+            "ticks": [
+              {
+                "on": "turn",
+                "kind": "lose",
+                "amount": "1d4",
+                "resource": "sanity"
+              }
+            ]
+          },
+          "boon": {
+            "name": "ثبات",
+            "img": "icons/magic/holy/meditation-chi-focus-blue.webp",
+            "description": "لا يدخل الخوف قلبه، وعزيمته +2.",
+            "mods": [
+              {
+                "kind": "immune",
+                "key": "خائف"
+              },
+              {
+                "kind": "roll",
+                "key": "العزيمة",
+                "value": 2
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت السكينة",
+            "img": "icons/magic/holy/angel-winged-humanoid-blue.webp"
+          }
+        }
+      },
+      {
+        "name": "العدم",
+        "type": "rune",
+        "img": "icons/magic/unholy/orb-glowing-purple.webp",
+        "system": {
+          "description": "فراغ ينسى فيه العقل نفسه.",
+          "color": "#7a5bd0",
+          "types": "روحي",
+          "resource": "sanity",
+          "against": "soul",
+          "stat": "mind",
+          "opposed": "السكينة",
+          "mark": {
+            "name": "هاوية",
+            "img": "icons/magic/air/wind-vortex-swirl-purple.webp",
+            "description": "ينظر إلى الفراغ فيرتجف: −2 على كل رمية، وماناه تتسرب.",
+            "rounds": 2,
+            "mods": [
+              {
+                "kind": "roll",
+                "key": "",
+                "value": -2
+              }
+            ],
+            "ticks": [
+              {
+                "on": "turn",
+                "kind": "lose",
+                "amount": "2",
+                "resource": "mana"
+              }
+            ]
+          },
+          "boon": {
+            "name": "فراغ",
+            "img": "icons/magic/unholy/orb-glowing-purple.webp",
+            "description": "السحر يغرق فيه: يخف عليه ربع الضرر السحري لكل درجة، حتى ثلاثة أرباعه.",
+            "stack": 3,
+            "mods": [
+              {
+                "kind": "taken",
+                "key": "سحر",
+                "value": 75
+              }
+            ]
+          },
+          "haze": {
+            "name": "صمت",
+            "img": "icons/magic/control/debuff-chains-ropes-blue.webp",
+            "description": "الكلمات تضيع قبل أن تكتمل: كل سحر يكلفه نقطة زيادة لكل درجة، ومن الثالثة لا يخرج منه سحر.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "cost",
+                "key": "سحر",
+                "value": 1
+              },
+              {
+                "kind": "ban",
+                "key": "سحر",
+                "at": 3,
+                "flat": true
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت العدم",
+            "img": "icons/magic/unholy/silhouette-robe-evil-power.webp"
+          }
+        }
+      },
+      {
+        "name": "السيطرة",
+        "type": "rune",
+        "img": "icons/magic/control/control-influence-puppet.webp",
+        "system": {
+          "description": "خيوط لا تُرى تمسك بالإرادة.",
+          "color": "#f08bc0",
+          "types": "نفسي",
+          "resource": "sanity",
+          "against": "soul",
+          "stat": "soul",
+          "opposed": "الزخم",
+          "mark": {
+            "name": "خيوط الدمية",
+            "img": "icons/magic/control/debuff-energy-hold-pink.webp",
+            "description": "جسده ليس له: لا يتحرك، و−4 على هجومه. يحاول الإفلات كل دور.",
+            "rounds": 3,
+            "timing": "end",
+            "shake": {
+              "on": true,
+              "stat": "soul",
+              "dc": 12
+            },
+            "mods": [
+              {
+                "kind": "pace",
+                "value": 0
+              },
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -4
+              }
+            ]
+          },
+          "boon": {
+            "name": "هيبة",
+            "img": "icons/magic/control/control-influence-puppet.webp",
+            "description": "إرادته له وحده: لا يُفتن ولا يرتبك، ومن يضربه تنغرز في عقله شوكة، ومن الدرجة الثالثة شوكتان.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "immune",
+                "key": "مفتون"
+              },
+              {
+                "kind": "immune",
+                "key": "مرتبك"
+              },
+              {
+                "kind": "roll",
+                "key": "الإقناع",
+                "value": 2,
+                "flat": true
+              }
+            ],
+            "ticks": [
+              {
+                "on": "hurt",
+                "who": "other",
+                "kind": "damage",
+                "amount": "1d4",
+                "type": "نفسي",
+                "resource": "sanity",
+                "at": 1,
+                "flat": true
+              },
+              {
+                "on": "hurt",
+                "who": "other",
+                "kind": "damage",
+                "amount": "1d4",
+                "type": "نفسي",
+                "resource": "sanity",
+                "at": 3,
+                "flat": true
+              }
+            ]
+          },
+          "haze": {
+            "name": "همس",
+            "img": "icons/magic/sonic/projectile-sound-rings-wave.webp",
+            "description": "أصوات تقنعه أن يستسلم: عزيمته أقل بنقطة لكل درجة.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "roll",
+                "key": "العزيمة",
+                "value": -1
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت السيطرة",
+            "img": "icons/magic/control/fear-fright-mask-orange.webp"
+          }
+        }
+      },
+      {
+        "name": "الزخم",
+        "type": "rune",
+        "img": "icons/magic/sonic/explosion-shock-wave-teal.webp",
+        "system": {
+          "description": "قوة خام بلا نار ولا برد: تسحق أو تثقب أو تقطع.",
+          "color": "#d9c9a0",
+          "types": "ساحق، ثاقب، قاطع",
+          "against": "either",
+          "stat": "body",
+          "opposed": "السيطرة",
+          "mark": {
+            "name": "نزيف",
+            "img": "icons/skills/wounds/injury-triple-slash-bleed.webp",
+            "description": "يخسر 1d6 لكل درجة في نهاية كل دور، حتى يُضمَّد أو يستعيد شيئًا من صحته.",
+            "status": "bleeding",
+            "timing": "end",
+            "stack": 10,
+            "shake": {
+              "on": true,
+              "stat": "body",
+              "dc": 12
+            },
+            "ticks": [
+              {
+                "on": "turn",
+                "kind": "damage",
+                "amount": "1d6"
+              }
+            ],
+            "level": 1,
+            "rounds": 3
+          },
+          "boon": {
+            "name": "اندفاع",
+            "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+            "description": "كل حركة وراءها وزن: يزيد كل ضرر يسببه نقطة لكل درجة، وسرعته خمس أقدام.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "extra",
+                "key": "",
+                "value": 1
+              },
+              {
+                "kind": "speed",
+                "value": 5,
+                "flat": true
+              }
+            ]
+          },
+          "haze": {
+            "name": "ضغط",
+            "img": "icons/magic/sonic/explosion-shock-wave-teal.webp",
+            "description": "قوة تدفع يده عن هدفها: هجومه أقل بنقطة لكل درجة.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -1
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت الزخم",
+            "img": "icons/magic/air/wind-tornado-cyclone-white.webp"
+          }
+        }
+      },
+      {
+        "name": "الضياء",
+        "type": "rune",
+        "img": "icons/magic/light/explosion-star-glow-yellow.webp",
+        "system": {
+          "description": "نور يكشف ويحرق.",
+          "color": "#ffe07a",
+          "types": "نور",
+          "against": "mind",
+          "stat": "soul",
+          "opposed": "الوهم",
+          "mark": {
+            "name": "وهج",
+            "img": "icons/magic/light/beam-rays-yellow.webp",
+            "description": "عيناه لا تريان إلا البياض: يهاجم بعقوبة، و+2 لمن يهاجمه.",
+            "rounds": 1,
+            "timing": "end",
+            "look": {
+              "light": 20,
+              "color": "#ffe07a"
+            },
+            "mods": [
+              {
+                "kind": "edge",
+                "key": "الهجوم",
+                "value": -1
+              },
+              {
+                "kind": "aimed",
+                "value": 2
+              }
+            ]
+          },
+          "boon": {
+            "name": "بصيرة",
+            "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+            "description": "يضيء ما حوله ويحس بمن حوله حتى عشرين قدمًا ولو خلف جدار، ولا يُعمى، وهجومه أدق بنقطة لكل درجة.",
+            "stack": 4,
+            "look": {
+              "light": 30,
+              "sense": 20
+            },
+            "mods": [
+              {
+                "kind": "immune",
+                "key": "أعمى"
+              },
+              {
+                "kind": "roll",
+                "key": "الإدراك",
+                "value": 2,
+                "flat": true
+              },
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": 1
+              }
+            ]
+          },
+          "haze": {
+            "name": "نور فاضح",
+            "img": "icons/magic/light/beam-rays-yellow.webp",
+            "description": "لا ظل يختبئ فيه: لا يختفي، ومن الدرجة الثانية +2 لكل من يهاجمه.",
+            "stack": 4,
+            "look": {
+              "light": 10
+            },
+            "mods": [
+              {
+                "kind": "immune",
+                "key": "مخفي"
+              },
+              {
+                "kind": "roll",
+                "key": "التخفي",
+                "value": -4,
+                "flat": true
+              },
+              {
+                "kind": "aimed",
+                "value": 2,
+                "at": 2,
+                "flat": true
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت الضياء",
+            "img": "icons/magic/light/orbs-firefly-hand-yellow.webp"
+          }
+        }
+      },
+      {
+        "name": "الوهم",
+        "type": "rune",
+        "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+        "system": {
+          "description": "صور كاذبة يصدقها العقل فتؤذيه.",
+          "color": "#c78bf0",
+          "types": "نفسي",
+          "resource": "sanity",
+          "against": "soul",
+          "stat": "mind",
+          "opposed": "الضياء",
+          "mark": {
+            "name": "سراب",
+            "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+            "description": "لا يعرف أي الصور حقيقي: −4 على هجومه وإدراكه حتى يفيق.",
+            "rounds": 2,
+            "timing": "end",
+            "shake": {
+              "on": true,
+              "stat": "soul",
+              "dc": 12
+            },
+            "mods": [
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -4
+              },
+              {
+                "kind": "roll",
+                "key": "الإدراك",
+                "value": -4
+              }
+            ]
+          },
+          "boon": {
+            "name": "تخفٍّ",
+            "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+            "description": "لا تراه العين: يهاجم بأفضلية، ومن يهاجمه بعقوبة، و+4 على تخفيه. ينكشف إذا ضرب.",
+            "status": "invisible",
+            "look": {
+              "alpha": 0.4
+            },
+            "mods": [
+              {
+                "kind": "edge",
+                "key": "الهجوم",
+                "value": 1
+              },
+              {
+                "kind": "exposed",
+                "value": -1
+              },
+              {
+                "kind": "roll",
+                "key": "التخفي",
+                "value": 4
+              }
+            ],
+            "ticks": [
+              {
+                "on": "hit",
+                "kind": "remove"
+              }
+            ]
+          },
+          "haze": {
+            "name": "ضباب",
+            "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+            "description": "لا يعرف أين يضرب: −2 على الهجوم، ومن الدرجة الثالثة −4.",
+            "stack": 4,
+            "mods": [
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -2,
+                "flat": true
+              },
+              {
+                "kind": "roll",
+                "key": "الهجوم",
+                "value": -2,
+                "at": 3,
+                "flat": true
+              }
+            ]
+          },
+          "spirit": {
+            "name": "عفريت الوهم",
+            "img": "icons/magic/perception/silhouette-stealth-shadow.webp"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "الإيماءات",
+    "color": "#33506b",
+    "items": [
+      {
+        "name": "لمسة",
+        "type": "gesture",
+        "img": "icons/magic/light/hand-sparks-glow-yellow.webp",
+        "system": {
+          "description": "تضع يدك فيمر السحر منها. يصدها الأعلى من التحمل والاستجابة.",
+          "word": "لمسة",
+          "basic": true,
+          "against": "either",
+          "dice": "1d10",
+          "per": "1d10",
+          "target": {
+            "kind": "single",
+            "range": 5
+          }
+        }
+      },
+      {
+        "name": "سهم",
+        "type": "gesture",
+        "img": "icons/magic/fire/projectile-arrow-fire-orange.webp",
+        "system": {
+          "description": "خيط سحر ينطلق إلى هدف بعيد، فلا يفلت منه إلا السريع.",
+          "word": "سهم",
+          "against": "mind",
+          "dice": "1d8",
+          "per": "1d8",
+          "target": {
+            "kind": "single",
+            "range": 60
+          }
+        }
+      },
+      {
+        "name": "همسة",
+        "type": "gesture",
+        "img": "icons/magic/sonic/projectile-sound-rings-wave.webp",
+        "system": {
+          "description": "كلمة تصل إلى هدف قريب ولا يصدها إلا جسد يحتمل. ومن صمد ناله نصفها.",
+          "word": "همسة",
+          "against": "body",
+          "dice": "1d8",
+          "per": "1d8",
+          "check": "graze",
+          "target": {
+            "kind": "single",
+            "range": 15
+          }
+        }
+      },
+      {
+        "name": "مروحة",
+        "type": "gesture",
+        "img": "icons/magic/movement/chevrons-down-yellow.webp",
+        "system": {
+          "description": "كف مفتوحة تمسح ما أمامك.",
+          "word": "مروحة",
+          "dice": "1d6",
+          "per": "1d6",
+          "check": "graze",
+          "target": {
+            "kind": "cone",
+            "size": 10,
+            "angle": 120
+          }
+        }
+      },
+      {
+        "name": "شعاع",
+        "type": "gesture",
+        "img": "icons/magic/light/beam-rays-orange.webp",
+        "system": {
+          "description": "خط مستقيم يخترق كل من يقف فيه.",
+          "word": "شعاع",
+          "dice": "1d6",
+          "per": "1d6",
+          "check": "graze",
+          "target": {
+            "kind": "line",
+            "size": 30,
+            "width": 5
+          }
+        }
+      },
+      {
+        "name": "نفث",
+        "type": "gesture",
+        "img": "icons/magic/fire/blast-jet-stream-embers-red.webp",
+        "system": {
+          "description": "مخروط واسع يخرج من يديك.",
+          "word": "نفث",
+          "cost": 2,
+          "dice": "2d6",
+          "per": "1d6",
+          "check": "graze",
+          "target": {
+            "kind": "cone",
+            "size": 30,
+            "angle": 60
+          }
+        }
+      },
+      {
+        "name": "انفجار",
+        "type": "gesture",
+        "img": "icons/magic/fire/explosion-fireball-medium-orange.webp",
+        "system": {
+          "description": "كرة تنفجر حيث تشير، ولا تفرق بين صديق وعدو.",
+          "word": "انفجار",
+          "cost": 2,
+          "dice": "2d6",
+          "per": "1d6",
+          "check": "graze",
+          "target": {
+            "kind": "circle",
+            "range": 60,
+            "size": 10,
+            "spareSelf": false
+          }
+        }
+      },
+      {
+        "name": "نبضة",
+        "type": "gesture",
+        "img": "icons/magic/light/explosion-star-blue.webp",
+        "system": {
+          "description": "موجة تخرج منك إلى كل من حولك.",
+          "word": "نبضة",
+          "dice": "1d6",
+          "per": "1d6",
+          "check": "graze",
+          "target": {
+            "kind": "burst",
+            "size": 10
+          }
+        }
+      },
+      {
+        "name": "موجة",
+        "type": "gesture",
+        "img": "icons/magic/water/wave-water-blue.webp",
+        "system": {
+          "description": "جدار عريض يندفع أمامك.",
+          "word": "موجة",
+          "cost": 2,
+          "dice": "2d6",
+          "per": "1d6",
+          "check": "graze",
+          "target": {
+            "kind": "line",
+            "size": 20,
+            "width": 15
+          }
+        }
+      },
+      {
+        "name": "خطوة",
+        "type": "gesture",
+        "img": "icons/magic/movement/trail-streak-impact-blue.webp",
+        "system": {
+          "description": "تعبر مع السحر، ويصيب خصومك في طريقك.",
+          "word": "خطوة",
+          "action": "bonus",
+          "dice": "1d4",
+          "per": "1d4",
+          "check": "graze",
+          "move": true,
+          "target": {
+            "kind": "dash",
+            "size": 20,
+            "width": 5,
+            "side": "foes"
+          }
+        }
+      },
+      {
+        "name": "هالة",
+        "type": "gesture",
+        "img": "icons/magic/control/silhouette-aura-energy.webp",
+        "system": {
+          "description": "دائرة تتحرك معك. تؤذي خصومك كل دور وتترك عليهم طبع الغائرة ما داموا فيها، أو تشفي حلفاءك إن كانت شفاء. ومع الانقلاب تعطي حلفاءك نعمتها.",
+          "word": "هالة",
+          "form": "aura",
+          "cost": 2,
+          "dice": "1d4",
+          "per": "1d4",
+          "rounds": 3,
+          "upkeep": 25,
+          "most": 4,
+          "bonus": false,
+          "check": "none",
+          "target": {
+            "kind": "burst",
+            "size": 15
+          }
+        }
+      },
+      {
+        "name": "هيئة",
+        "type": "gesture",
+        "img": "icons/magic/unholy/silhouette-light-fire-blue.webp",
+        "system": {
+          "description": "تلبس الغائرة: تأخذ نعمتها وتقاوم ضررها، أو تتعافى بها كل دور.",
+          "word": "هيئة",
+          "bane": "لعنة",
+          "form": "aspect",
+          "action": "bonus",
+          "cost": 1,
+          "dice": "1d4",
+          "per": "1d4",
+          "value": 2,
+          "step": 2,
+          "rounds": 5,
+          "upkeep": 25,
+          "most": 4,
+          "bonus": false,
+          "check": "none",
+          "target": {
+            "kind": "self"
+          }
+        }
+      },
+      {
+        "name": "حمى",
+        "type": "gesture",
+        "img": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
+        "system": {
+          "description": "درع يخفف كل ضربة جولة كاملة، ويصد ضعف ذلك من نوع غائرته. وإن كانت شفاء فصحة أو رشد مؤقت.",
+          "word": "حمى",
+          "form": "ward",
+          "action": "bonus",
+          "dice": "1d8",
+          "per": "1d8",
+          "value": 4,
+          "step": 3,
+          "rounds": 1,
+          "upkeep": 25,
+          "most": 4,
+          "check": "none",
+          "target": {
+            "kind": "self"
+          }
+        }
+      },
+      {
+        "name": "نصل",
+        "type": "gesture",
+        "img": "icons/magic/fire/dagger-rune-enchant-flame-orange.webp",
+        "system": {
+          "description": "تشحن سلاحك، فتحمل ضربتك التالية السحر كله.",
+          "word": "نصل",
+          "form": "weapon",
+          "action": "bonus",
+          "dice": "1d6",
+          "per": "1d6",
+          "rounds": 2,
+          "check": "none",
+          "target": {
+            "kind": "self"
+          }
+        }
+      },
+      {
+        "name": "زائر",
+        "type": "gesture",
+        "img": "icons/magic/movement/portal-vortex-orange.webp",
+        "system": {
+          "description": "تفتح بابًا لكائن من الغائرة يقاتل معك. كل درجة تزيد صحته وضربته ودقته، ومن الثالثة يجيبك كائن أعظم ينفث مادته.",
+          "word": "زائر",
+          "form": "summon",
+          "cost": 1,
+          "dice": "10",
+          "per": "10",
+          "step": 2,
+          "rounds": 5,
+          "upkeep": 25,
+          "most": 4,
+          "bonus": false,
+          "check": "none",
+          "creature": "زائر ناشئ",
+          "elder": "زائر منسوج",
+          "elderAt": 3,
+          "target": {
+            "kind": "point",
+            "range": 30
+          }
+        }
+      },
+      {
+        "name": "قبضة",
+        "type": "gesture",
+        "img": "icons/magic/control/debuff-energy-hold-pink.webp",
+        "system": {
+          "description": "تمسك به الغائرة نفسها: من أصابته لبس أثرها من غير حسم ولا إتقان. كل درجة ترفع الأثر، فإن بلغ أعلاه أو لم تكن له درجات وصلت إلى هدف آخر، وصار التخلص منه أصعب.",
+          "word": "قبضة",
+          "form": "control",
+          "cost": 2,
+          "upkeep": 25,
+          "dice": "",
+          "per": "",
+          "bonus": false,
+          "most": 4,
+          "target": {
+            "kind": "single",
+            "range": 30
+          }
+        }
+      },
+      {
+        "name": "سور",
+        "type": "gesture",
+        "img": "icons/magic/defensive/barrier-shield-dome-deflect-teal.webp",
+        "system": {
+          "description": "ترسم جدارًا من الغائرة يمنع المرور والرؤية، ويمس من يقف عنده كل دور: خصمك إن آذت، وحليفك إن شفت.",
+          "word": "سور",
+          "form": "wall",
+          "cost": 2,
+          "value": 15,
+          "step": 10,
+          "dice": "1d4",
+          "per": "1d4",
+          "rounds": 3,
+          "upkeep": 25,
+          "bonus": false,
+          "most": 4,
+          "check": "none",
+          "target": {
+            "kind": "path",
+            "range": 30,
+            "size": 15,
+            "width": 10
+          }
+        }
+      },
+      {
+        "name": "عبور",
+        "type": "gesture",
+        "img": "icons/magic/movement/portal-vortex-orange.webp",
+        "system": {
+          "description": "تختفي هنا وتظهر هناك. كل درجة تزيد خمس عشرة قدمًا.",
+          "word": "عبور",
+          "form": "blink",
+          "action": "bonus",
+          "cost": 1,
+          "value": 30,
+          "step": 15,
+          "dice": "",
+          "per": "",
+          "bonus": false,
+          "most": 4,
+          "check": "none",
+          "target": {
+            "kind": "point",
+            "range": 30
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "المتغيرات",
+    "color": "#2f5b41",
+    "items": [
+      {
+        "name": "الدقة",
+        "type": "inflection",
+        "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
+        "system": {
+          "description": "+2 على رميتها.",
+          "phrase": "بدقة",
+          "cost": 1,
+          "share": 25,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "aim",
+              "value": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "الدمار",
+        "type": "inflection",
+        "img": "icons/magic/fire/explosion-mushroom-nuke-orange.webp",
+        "system": {
+          "description": "نردها الأول مرة أخرى، لكن ضبطها أصعب: −2 على رميتها.",
+          "phrase": "بدمار",
+          "cost": 1,
+          "share": 50,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "dice",
+              "value": 1
+            },
+            {
+              "kind": "aim",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "العجلة",
+        "type": "inflection",
+        "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+        "system": {
+          "description": "تُلقى نفلًا بدل الفعل.",
+          "phrase": "بعجلة",
+          "cost": 2,
+          "share": 100,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "quicker",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "الترقب",
+        "type": "inflection",
+        "img": "icons/magic/time/clock-spinning-gold-pink.webp",
+        "system": {
+          "description": "تُلقى ردة. حين تصيب ضربة تُعرض عليك في الحال، فتنسج ما تحتاجه وقتها.",
+          "phrase": "عند الخطر",
+          "cost": 1,
+          "share": 25,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "reaction",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "الإيثار",
+        "type": "inflection",
+        "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+        "system": {
+          "description": "ما كان لك وحدك يقع على حليف ضمن 30 قدمًا: حمى أو هيئة أو نصل. ومع الترقب تحميه لحظة يُضرب.",
+          "phrase": "لحليف",
+          "cost": 1,
+          "share": 25,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "gift",
+              "value": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "الامتداد",
+        "type": "inflection",
+        "img": "icons/magic/movement/trail-streak-pink.webp",
+        "system": {
+          "description": "ضعف المدى، أو مرة ونصف من الحجم لما يخرج منك.",
+          "phrase": "عن بُعد",
+          "cost": 1,
+          "share": 25,
+          "stack": 2,
+          "changes": [
+            {
+              "kind": "reach",
+              "value": 200
+            }
+          ]
+        }
+      },
+      {
+        "name": "التوأم",
+        "type": "inflection",
+        "img": "icons/magic/symbols/circled-gem-pink.webp",
+        "system": {
+          "description": "تصيب هدفًا آخر.",
+          "phrase": "لأكثر من واحد",
+          "cost": 2,
+          "share": 100,
+          "stack": 3,
+          "changes": [
+            {
+              "kind": "count",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "الدفعة",
+        "type": "inflection",
+        "img": "icons/magic/air/air-wave-gust-blue.webp",
+        "system": {
+          "description": "تدفع من تصيبه عشر أقدام.",
+          "phrase": "بدفعة",
+          "cost": 1,
+          "share": 0,
+          "stack": 3,
+          "changes": [
+            {
+              "kind": "push",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "name": "الجذبة",
+        "type": "inflection",
+        "img": "icons/magic/control/energy-stream-link-blue.webp",
+        "system": {
+          "description": "تسحب من تصيبه عشر أقدام.",
+          "phrase": "بجذبة",
+          "cost": 1,
+          "share": 0,
+          "stack": 3,
+          "changes": [
+            {
+              "kind": "pull",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "name": "الانتقاء",
+        "type": "inflection",
+        "img": "icons/magic/symbols/chevron-elipse-circle-blue.webp",
+        "system": {
+          "description": "تتجاوز حلفاءك.",
+          "phrase": "بانتقاء",
+          "cost": 1,
+          "share": 25,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "picky",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "الدوام",
+        "type": "inflection",
+        "img": "icons/magic/time/hourglass-yellow-green.webp",
+        "system": {
+          "description": "تبقى ثلاث جولات أطول، ما دمت تدفع ثمن استمرارها.",
+          "phrase": "بدوام",
+          "cost": 1,
+          "share": 25,
+          "stack": 2,
+          "changes": [
+            {
+              "kind": "rounds",
+              "value": 3
+            }
+          ]
+        }
+      },
+      {
+        "name": "المباغتة",
+        "type": "inflection",
+        "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+        "system": {
+          "description": "تلقيها وعدوك بجانبك، فلا يضربك من عنده مهارة تعاقب من يلقي السحر.",
+          "phrase": "بأمان",
+          "cost": 1,
+          "share": 0,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "safe",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "الثبات",
+        "type": "inflection",
+        "img": "icons/magic/symbols/cog-shield-white-blue.webp",
+        "system": {
+          "description": "من يحاول إبطالها يرمي بعقوبتين.",
+          "phrase": "بثبات",
+          "cost": 1,
+          "share": 0,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "guard",
+              "value": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "الانقلاب",
+        "type": "inflection",
+        "img": "icons/magic/holy/yin-yang-balance-symbol.webp",
+        "system": {
+          "description": "تنقلب إلى ضدها: الشفاء يؤذي، والهيئة تصبح لعنة، والهالة تعطي حلفاءك نعمتها، والضرر يطفئ ما يشبهه عن حلفائك.",
+          "phrase": "بانقلاب",
+          "cost": 0,
+          "share": 0,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "invert",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "الاقتصاد",
+        "type": "inflection",
+        "img": "icons/magic/time/hourglass-tilted-gray.webp",
+        "system": {
+          "description": "مانا أقل، و−2 على رميتها. كررها لتوفر أكثر وتخسر أكثر.",
+          "phrase": "باقتصاد",
+          "cost": -1,
+          "share": -20,
+          "stack": 3,
+          "changes": [
+            {
+              "kind": "aim",
+              "value": -2
+            }
+          ]
+        }
+      },
+      {
+        "name": "الانكشاف",
+        "type": "inflection",
+        "img": "icons/skills/melee/shield-damaged-broken-gold.webp",
+        "system": {
+          "description": "مانا أقل، لكن +2 لكل من يهاجمك حتى دورك القادم.",
+          "phrase": "بانكشاف",
+          "cost": -1,
+          "share": -20,
+          "stack": 1,
+          "changes": [
+            {
+              "kind": "bare",
+              "value": 1
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

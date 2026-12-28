@@ -1,0 +1,15 @@
+<div class="vitals">
+  {{#each vitals}}
+  <div class="vital {{id}}{{#if low}} low{{/if}}{{#if temp}} has-temp{{/if}}" data-vital="{{id}}" data-sum="{{sum}}" style="--p: {{percent}}; --t: {{tempPercent}}">
+    <div class="gauge">
+      <label class="track" data-tooltip="{{label}}: اكتب ‎-7 للنقص، ‎+5 للزيادة، أو رقمًا جديدًا">
+        <i class="trail"></i><i class="fill"></i><i class="extra"></i>
+        <span class="vital-name">{{label}}</span>
+        <span class="figures" dir="ltr"><input type="text" inputmode="text" data-field="value" value="{{value}}" aria-label="{{label}}" autocomplete="off">{{#if @root.editing}}<span>/</span><input type="text" inputmode="numeric" class="num vital-max" data-min="0" name="system.resources.{{id}}.max" value="{{base}}" aria-label="أقصى {{label}}" data-tooltip="الأقصى">{{else}}<span>/ {{max}}</span>{{/if}}</span>
+      </label>
+      <label class="temp" data-tooltip="{{label}} مؤقتة، تُستنزف أولًا"><input type="text" inputmode="text" data-field="temp" value="{{#if temp}}{{temp}}{{/if}}" placeholder="مؤقت" aria-label="{{label}} مؤقتة" autocomplete="off"></label>
+      {{#if heavy}}<button type="button" class="burden{{#if burden}} on{{/if}}" data-burden data-tooltip="{{burdenLabel}} ({{burden}}): انقر للزيادة، وباليمين للنقص، ومع Shift لرمية من جدوله" aria-label="{{burdenLabel}} {{burden}}"><i class="fa-solid {{icon}}"></i><b>{{burden}}</b></button>{{/if}}
+    </div>
+  </div>
+  {{/each}}
+</div>

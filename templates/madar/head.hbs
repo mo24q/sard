@@ -1,0 +1,6 @@
+<header class="madar-head" dir="rtl">
+  <nav><button type="button" class="{{#if (eq tab "library")}}active{{/if}}" data-action="go" data-tab="library"><i class="fa-solid fa-address-card"></i> المكتبة</button><button type="button" class="{{#if (eq tab "studio")}}active{{/if}}" data-action="go" data-tab="studio"><i class="fa-solid fa-circle-notch"></i> الاستوديو</button></nav>
+  <button type="button" class="pill" data-action="folder" data-tooltip="مجلد الصور داخل Data"><i class="fa-solid fa-folder-open"></i> <bdi>{{folder}}</bdi></button>
+  <button type="button" class="pill{{#if deep}} on{{/if}}" data-action="deep" data-tooltip="يقرأ المجلدات التي داخله أيضًا"><i class="fa-solid fa-folder-tree"></i> الفرعية</button>
+  <button type="button" class="glyph" data-action="reload" data-tooltip="حدّث، وابحث عن الصور التي تغير اسمها" aria-label="حدّث"><i class="fa-solid fa-rotate"></i></button>
+</header>
