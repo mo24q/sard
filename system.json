@@ -9,7 +9,7 @@
   },
   "url": "https://github.com/mo24q/sard",
   "manifest": "https://raw.githubusercontent.com/mo24q/sard/main/system.json",
-  "download": "https://github.com/mo24q/sard/archive/refs/tags/v3.16.0.zip",
+  "download": "https://github.com/mo24q/sard/archive/refs/heads/main.zip",
   "readme": "https://github.com/mo24q/sard#readme",
   "bugs": "https://github.com/mo24q/sard/issues",
   "authors": [
